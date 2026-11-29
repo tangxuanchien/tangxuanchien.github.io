@@ -5,7 +5,7 @@
   "status": "testing",
   "order": 70,
   "play": {
-    "track": "closed",
+    "track": "production",
     "version": "2 (1.0.0)",
     "version_code": 2
   },
