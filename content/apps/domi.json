@@ -40,14 +40,15 @@
   "screenshots": [
     "/assets/img/domi/shot-1.webp",
     "/assets/img/domi/shot-2.webp",
-    "/assets/img/domi/shot-3.webp"
+    "/assets/img/domi/shot-3.webp",
+    "/assets/img/domi/shot-4.webp"
   ],
   "privacy": "content/legal/domi-privacy.html",
   "terms": "content/legal/domi-terms.html",
   "play": {
     "track": "production",
-    "version": "6 (1.0.1)",
-    "version_code": 6
+    "version": "1.0.2",
+    "version_code": 7
   },
   "play_images": {
     "icon": "7d6cb3c2ffb7cb59268777f397e7462044add760",
@@ -59,19 +60,20 @@
     ]
   },
   "store_images": {
-    "icon": "https://play-lh.googleusercontent.com/o_TREQuKkK5pi55M4C_WyB-iVmg6ogezP8CS5vb8eLeAxAFkFq8LcIt0TZdqnNGzjBTRZP8r9xHWzZ4T6gK66Bw",
-    "header": "https://play-lh.googleusercontent.com/_1OL33dQ9IL6ssVLL0WdaPIAZqNxK38WsXTczuywssjID4-_cUMS4kry8P4p8D1LR0QrLTR6xYHO_LBKtqaAYA",
+    "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZifO7DEKAjIkvUD3ZiJO0Q8rnL81tqcVxwUF5p0XhC0MgWf0NJjR7Xaa-UsNr_Fi3xrheq9nClLaV3nuecb0Gn7SG1gfet",
+    "header": "https://play-lh.googleusercontent.com/pcsb/AEecpha_n_PN8Aiq_R_CarHD8AZ1mDDqy1cIDmR1bwdbpQnENp_FtntVl-UUmzTZ7Jg1fknRCwKE64SY1lWGaWCgoIdY-6-Y6tQ",
     "screenshots": [
-      "https://play-lh.googleusercontent.com/NreYYRORHB-NDzibCALurm7XL710ohJjMMlfTfN6QezJwQRNDjICq3Po9uGvrF6AANw3AF8CqYgv_7f9dTW9JA",
-      "https://play-lh.googleusercontent.com/IGSOqdoASwJZeR37Wata2NyMO_GiLjouQo3PEV-h4lRJgZgOY_awEUx3oM86yPnO13E9wqTjkyfV9tKH4XXK",
-      "https://play-lh.googleusercontent.com/foiEH9ktgoOnsnU1s4Xr3hbvBrbhP7RpRYSnhAXePNJK5ImYY-TTwO-vkfoLl_g-llkvC_KPBb9xqniZTD3n1Q"
+      "https://play-lh.googleusercontent.com/pcsb/AEecphZALgxsaZbLv4N7y2tkxnYF6cPwsskF30c5lRrx5VqsMPVlWmSTwu7KHOHtMTb8y1ogQDTSkmRNByMTURXqSWPf79P1UQ",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphZb92nnr4nsc360TcXBtTTZDPXmkHpJqN_SbwxlhL_TbWkHiUH1Eo7EXZdd3ADXzlvnExUXlxxyi1PBAs88QiW0ZiM4",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphap4ZKFKD1LPPkNEzjz-bv4Gt54gQp5OzMt3vh4dOm_Ri2U741c7rzq0xEqLUhjnHFnB-irWzW0fKv4qygS4iut-Zd6t8Y",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphY9W6Q89_EUcyOQXsibKF7nJnsfQ4LYGjrfRfL1UIGvR5fX5kcdUn9Wj-zhOk2YwX7GzD5je4l1kAfGzOi35XMJH60fRLE"
     ]
   },
   "installs": "100+",
-  "install_count": 125,
+  "install_count": 133,
   "play_stats": {
-    "date": "2026-11-27",
-    "active_installs": 79,
+    "date": "2026-11-28",
+    "active_installs": 78,
     "total_installs": 0
   }
 }
