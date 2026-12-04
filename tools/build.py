@@ -206,7 +206,8 @@ def asset_version(rel: str) -> str:
     return hashlib.sha1(data).hexdigest()[:8]
 
 
-def page(title: str, desc: str, body: str, path: str, image: str = "/assets/img/og.png") -> str:
+def page(title: str, desc: str, body: str, path: str, image: str = "/assets/img/og.png",
+         head: str = "", scripts: str = "") -> str:
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -225,14 +226,14 @@ def page(title: str, desc: str, body: str, path: str, image: str = "/assets/img/
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,600..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css?v={asset_version("assets/css/site.css")}">
-<script>(function(){{document.documentElement.classList.add('js');try{{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang');if(!l)l=(navigator.language||'').toLowerCase().indexOf('vi')===0?'vi':'en';document.documentElement.lang=l}}catch(e){{}}}})();</script>
+{head}<script>(function(){{document.documentElement.classList.add('js');try{{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang');if(!l)l=(navigator.language||'').toLowerCase().indexOf('vi')===0?'vi':'en';document.documentElement.lang=l}}catch(e){{}}}})();</script>
 </head>
 <body>
 {nav()}
 {body}
 {footer()}
 <script src="/assets/js/site.js?v={asset_version("assets/js/site.js")}" defer></script>
-</body>
+{scripts}</body>
 </html>
 """
 
@@ -277,149 +278,103 @@ def footer() -> str:
 </footer>"""
 
 
-def app_card(a) -> str:
-    b = banner(a)
-    cover = (f'<a class="card-cover" href="/apps/{a["slug"]}/" tabindex="-1" aria-hidden="true"><img src="{b}" alt="" loading="lazy" width="1024" height="500"></a>'
-             if b else '<div class="card-cover card-cover-empty"></div>')
-    return f"""<article class="card app-card rv">
-  {cover}
-  <div class="card-top">
-    <span class="chip">{t(a["category"])}</span>{status_pill(a)}
-  </div>
-  <a class="app-icon-wrap" href="/apps/{a["slug"]}/"><img class="app-icon" src="{a["icon"]}" alt="{esc(a["short"])} icon" width="80" height="80" loading="lazy"></a>
-  <h3><a href="/apps/{a["slug"]}/">{esc(a["short"])}</a></h3>
-  <p class="muted">{t(a["tagline"])}</p>
-  <div class="card-bottom">
-    <a class="link" href="/apps/{a["slug"]}/">{t(("Details", "Chi tiết"))} {ARROW}</a>
-    {play_button(a)}
-  </div>
-</article>"""
+def cat_slug(name: str) -> str:
+    import re
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
-def home_note(n_live: int, n: int):
-    if n_live == n:
-        return ("All our apps are on Google Play.", "Tất cả ứng dụng của chúng tôi đã có trên Google Play.")
-    if n_live * 2 > n:
-        return (f"{n_live} of our {n} apps are on Google Play, the rest are on the way.",
-                f"{n_live}/{n} ứng dụng đã có trên Google Play, các ứng dụng còn lại sắp ra mắt.")
-    return ("Most of our apps are in testing on Google Play right now. Check back soon.",
-            "Phần lớn ứng dụng đang trong giai đoạn thử nghiệm trên Google Play. Hãy quay lại sớm nhé.")
+def status_tag(a) -> str:
+    if a["status"] == "live":
+        return f'<span class="hm-tag hm-ok">{t(("On Google Play", "Đã lên Google Play"))}</span>'
+    return f'<span class="hm-tag hm-wait">{t(("In testing", "Đang thử nghiệm"))}</span>'
+
+
+def home_item(a, big: bool = False) -> str:
+    """One app on the home page: a banner card when big, else a compact row."""
+    n = int(a.get("install_count") or 0)
+    tags = status_tag(a) + f'<span class="hm-tag">{t(a["category"])}</span>'
+    if a["status"] == "live" and n:
+        tags += f'<span class="hm-tag">{fmt_count(n)} {t(("installs", "lượt cài"))}</span>'
+    text = (f'<div class="hm-txt"><h3>{esc(a["short"])}</h3><div class="hm-desc">{t(a["tagline"])}</div>'
+            f'<div class="hm-tags">{tags}</div></div>')
+    art = banner(a) if big else ""
+    if art:
+        inner = (f'<div class="hm-art"><img src="{art}" alt="" loading="lazy" width="1024" height="500"></div>'
+                 f'<div class="hm-foot"><img class="hm-icon" src="{a["icon"]}" alt="" width="64" height="64" loading="lazy">{text}</div>')
+    else:
+        inner = f'<img class="hm-icon" src="{a["icon"]}" alt="" width="72" height="72" loading="lazy">{text}'
+    get = ""
+    if a["status"] == "live":
+        get = (f'<a class="hm-get" href="{play_url(a)}" target="_blank" rel="noopener" '
+               f'aria-label="Get {esc(a["short"])} on Google Play">{PLAY_SVG}</a>')
+    return (f'<li class="hm-item{" hm-big" if art else ""}" data-st="{"live" if a["status"] == "live" else "testing"}" '
+            f'data-cat="{cat_slug(a["category"][0])}"><a class="hm-main" href="/apps/{a["slug"]}/">{inner}</a>{get}</li>')
 
 
 def home() -> str:
-    # Apps already on Google Play come first; "order" still applies inside each group.
-    apps = sorted(APPS, key=lambda a: a["status"] != "live")
-    cluster = "".join(
-        f'<img src="{a["icon"]}" alt="" width="112" height="112" style="--i:{i}">'
-        for i, a in enumerate(apps)
-    )
-    cards = "\n".join(app_card(a) for a in apps)
-    n = len(APPS)
-    live = [a for a in apps if a["status"] == "live"]
+    live = sorted((a for a in APPS if a["status"] == "live"), key=lambda a: -int(a.get("install_count") or 0))
+    rest = [a for a in APPS if a["status"] != "live"]
+    featured, more = live[:4], live[4:] + rest
     total_installs = sum(int(a.get("install_count") or 0) for a in live)
-    rows = "".join(
-        f'<a class="inst-row rv" href="/apps/{a["slug"]}/"><img src="{a["icon"]}" alt="" width="44" height="44" loading="lazy">'
-        f'<span class="inst-name">{esc(a["short"])}</span>'
-        f'<span class="inst-num"><strong data-count="{int(a.get("install_count") or 0)}">{fmt_count(int(a.get("install_count") or 0))}</strong> {t(("installs", "lượt cài"))}</span></a>'
-        for a in sorted(live, key=lambda a: -int(a.get("install_count") or 0))
+
+    # Icons around the title; on wide screens with a mouse hero3d.js turns them into 3D blocks.
+    spots = [(4, 18), (13, 52), (3, 76), (18, 8), (82, 10), (90, 44), (79, 70), (93, 80)]
+    floats = "".join(
+        f'<span class="hm-fl" style="left:{x}%;top:{y}%;--z:{i % 3 + 1}"><img src="{a["icon"]}" alt="" style="--d:{i * -0.9:.1f}s"></span>'
+        for i, (a, (x, y)) in enumerate(zip(live + rest, spots))
     )
-    installs_list = (
-        f'<div class="installs"><h3>{t(("Installs by app", "Lượt cài theo từng app"))}</h3>'
-        f'<div class="inst-grid">{rows}</div>'
-        f'<p class="inst-note">{t(("Live figures from Google Play, updated every few hours.", "Số liệu từ Google Play, cập nhật vài giờ một lần."))}</p></div>'
-        if rows else ""
-    )
+    facts = [f'<span>{len(APPS)} {t(("apps and games", "ứng dụng và game"))}</span>',
+             f'<span>{len(live)} {t(("on Google Play", "đã lên Google Play"))}</span>']
+    if total_installs:
+        facts.append(f'<span>{fmt_count(total_installs)} {t(("installs", "lượt cài"))}</span>')
+    # "App" is the fallback for apps without a category, so it gets no filter.
+    cats = sorted({a["category"] for a in APPS if a["category"][0] != "App"})
+    filters = [("all", ("All", "Tất cả")), ("live", ("On Google Play", "Đã lên Google Play")),
+               ("testing", ("In testing", "Đang thử nghiệm"))] + [(cat_slug(c[0]), c) for c in cats]
     chips = "".join(
-        f'<a class="mq-item" href="/apps/{a["slug"]}/"><img src="{a["icon"]}" alt="" width="40" height="40" loading="lazy"><span>{esc(a["short"])}</span></a>'
-        for a in apps
+        f'<button type="button" class="hm-chip" data-f="{key}" aria-pressed="{"true" if key == "all" else "false"}">{t(label)}</button>'
+        for key, label in filters
     )
-    marquee = (f'<div class="marquee" aria-label="Our apps"><div class="mq-track">'
-               f'<div class="mq-set">{chips}</div><div class="mq-set" aria-hidden="true">{chips}</div></div></div>')
-    featured = "".join(
-        f"""<section class="section container featured">
-  <div class="feat card rv">
-    <div class="feat-copy">
-      <p class="eyebrow"><span class="dots"></span>{t(("Now on Google Play", "Đã có trên Google Play"))}</p>
-      <div class="feat-head"><img class="app-icon" src="{a["icon"]}" alt="" width="72" height="72"><h2>{esc(a["name"])}</h2></div>
-      <p class="lead">{t(a.get("about", a["tagline"]))}</p>
-      {app_facts(a)}
-      <ul class="ticks">{"".join(f"<li>{t(f)}</li>" for f in a["features"][:4])}</ul>
-      <div class="hero-cta">{play_button(a, big=True)}<a class="link link-underline" href="/apps/{a["slug"]}/">{t(("Learn more", "Xem thêm"))} {ARROW}</a></div>
-    </div>
-    <div class="feat-shots">{shots_strip(a)}</div>
-  </div>
-</section>"""
-        for a in live
+
+    def block(key: str, title, apps, big: bool = False) -> str:
+        if not apps:
+            return ""
+        items = "".join(home_item(a, big) for a in apps)
+        cls = ' class="hm-featured"' if big else ""
+        return f'<section id="hm-{key}"{cls}><h2>{t(title)}</h2><ul class="hm-list">{items}</ul></section>'
+
+    values = "".join(
+        f'<div><h3>{t(title)}</h3><p class="muted">{t(text)}</p></div>'
+        for title, text in [
+            (("Privacy first", "Quyền riêng tư trước tiên"), ("Your photos and progress stay on your device.", "Ảnh và tiến độ của bạn nằm trên máy bạn.")),
+            (("Works offline", "Chạy được offline"), ("Wherever we can, apps run fully on-device.", "Khi có thể, app chạy hoàn toàn trên máy.")),
+            (("Small & polished", "Nhỏ gọn & chỉn chu"), ("Fewer features, done well.", "Ít tính năng nhưng làm kỹ.")),
+        ]
     )
-    body = f"""<main>
-<section class="hero container intro">
-  <div class="hero-copy">
-    <h1>{t(("Small apps,", "Ứng dụng nhỏ,"))}<br><em>{t(("made with care", "làm bằng tâm huyết"))}</em></h1>
-    <p class="lead">{t(("TXC Labs is an independent studio building camera, creative and game apps for users around the world: simple, fast and respectful of your privacy.", "TXC Labs là studio độc lập làm ứng dụng camera, sáng tạo và game cho người dùng trên toàn thế giới: đơn giản, nhanh và tôn trọng quyền riêng tư của bạn."))}</p>
-    <div class="hero-cta">
-      <a class="btn btn-dark btn-lg" href="#apps">{t(("Explore apps", "Khám phá ứng dụng"))}<span class="btn-ico">{ARROW}</span></a>
-      <a class="link link-underline" href="{DEV_URL}" target="_blank" rel="noopener">{t(("Our Google Play page", "Trang Google Play của chúng tôi"))} {ARROW}</a>
-    </div>
-  </div>
-  <div class="hero-art" aria-hidden="true"><div class="cluster">{cluster}</div></div>
-</section>
-{marquee}
-{featured}
-
-<section id="apps" class="section container">
-  <div class="section-head rv">
-    <div>
-      <p class="eyebrow"><span class="dots"></span>{t(("Our apps", "Sản phẩm"))}</p>
-      <h2>{t(("Apps we're", "Những app chúng tôi"))} <em>{t(("building", "đang làm"))}</em></h2>
-    </div>
-    <p class="muted section-note">{t(home_note(len(live), n))}</p>
-  </div>
-  <div class="grid">
-{cards}
+    body = f"""<main class="hm">
+<section class="hm-hero">
+  <div class="hm-float" aria-hidden="true">{floats}</div>
+  <div class="hm-intro">
+    <h1>{t(("Small apps,", "Ứng dụng nhỏ,"))} <em>{t(("made with care", "làm bằng tâm huyết"))}</em></h1>
+    <p class="hm-lead">{t(("TXC Labs is an independent studio building camera, creative and game apps for users around the world.", "TXC Labs là studio độc lập làm ứng dụng camera, sáng tạo và game cho người dùng trên toàn thế giới."))}</p>
+    <p class="hm-facts">{"".join(facts)}</p>
+    <div class="hm-chips" role="group" aria-label="Filter apps">{chips}</div>
   </div>
 </section>
-
-<section id="about" class="band">
-  <div class="container band-in">
-    <p class="eyebrow eyebrow-light"><span class="dots"></span>{t(("About", "Giới thiệu"))}</p>
-    <h2>{t(("Made for everyone,", "Làm cho mọi người,"))} <em>{t(("everywhere", "ở mọi nơi"))}</em></h2>
-    <div class="stats">
-      <div class="rv"><strong data-count="{total_installs}">{fmt_count(total_installs)}</strong><span>{t(("total installs across our live apps", "tổng lượt cài của các app đã phát hành"))}</span></div>
-      <div class="rv"><strong data-count="{n}">{n}</strong><span>{t(("apps and games", "ứng dụng và game"))}</span></div>
-      <div class="rv"><strong data-count="{len(live)}">{len(live)}</strong><span>{t(("live on Google Play, more coming soon", "đã lên Google Play, thêm nhiều app sắp ra mắt"))}</span></div>
-      <div class="rv"><strong class="word">{t(("Global", "Toàn cầu"))}</strong><span>{t(("built for users worldwide", "hướng tới người dùng khắp thế giới"))}</span></div>
-    </div>
-    {installs_list}
-  </div>
-</section>
-
-<section class="section container">
-  <div class="section-head rv">
-    <div>
-      <p class="eyebrow"><span class="dots"></span>{t(("How we work", "Cách chúng tôi làm"))}</p>
-      <h2>{t(("Three things we", "Ba điều chúng tôi"))} <em>{t(("care about", "luôn giữ"))}</em></h2>
-    </div>
-  </div>
-  <div class="values">
-    <div class="card value rv"><span class="num">01</span><h3>{t(("Privacy first", "Quyền riêng tư trước tiên"))}</h3><p class="muted">{t(("Your photos and progress stay on your device. We only collect what an app truly needs, and say so plainly.", "Ảnh và tiến độ của bạn nằm trên máy bạn. Chúng tôi chỉ thu thập những gì app thực sự cần và nói rõ điều đó."))}</p></div>
-    <div class="card value rv"><span class="num">02</span><h3>{t(("Works offline", "Chạy được offline"))}</h3><p class="muted">{t(("Wherever we can, apps run fully on-device, so they're quick and work without a connection.", "Khi có thể, app chạy hoàn toàn trên máy để nhanh và dùng được cả khi không có mạng."))}</p></div>
-    <div class="card value rv"><span class="num">03</span><h3>{t(("Small & polished", "Nhỏ gọn & chỉn chu"))}</h3><p class="muted">{t(("Fewer features, done well: smooth motion, clear screens and a light install size.", "Ít tính năng nhưng làm kỹ: chuyển động mượt, màn hình rõ ràng và dung lượng nhẹ."))}</p></div>
-  </div>
-</section>
-
-<section id="contact" class="section container">
-  <div class="cta card rv">
-    <div>
-      <h2>{t(("Let's", "Hãy"))} <em>{t(("talk", "trò chuyện"))}</em></h2>
-      <p class="muted">{t(("Feedback, bug reports or partnership ideas: we read every email.", "Góp ý, báo lỗi hay ý tưởng hợp tác: chúng tôi đọc mọi email."))}</p>
-    </div>
-    <a class="btn btn-dark btn-lg" href="mailto:{EMAIL}">{MAIL}{EMAIL}</a>
-  </div>
-</section>
+<div class="hm-wrap" id="apps">
+{block("feat", ("Featured", "Nổi bật"), featured, big=True)}
+{block("more", ("More apps", "Ứng dụng khác"), more)}
+<section id="hm-res" aria-live="polite" hidden><h2></h2><ul class="hm-list"></ul></section>
+<section class="hm-vals" id="about">{values}</section>
+<section class="hm-cta" id="contact"><h2>{t(("Let's talk", "Hãy trò chuyện"))}</h2><a class="btn btn-dark btn-lg" href="mailto:{EMAIL}">{MAIL}{t(("Email us", "Gửi email"))}</a></section>
+</div>
 </main>"""
     return page(f"{BRAND} — Independent mobile apps",
                 f"{BRAND} builds camera, creative and game apps for Android: {', '.join(a['short'] for a in live or APPS)}.",
-                body, "/")
+                body, "/",
+                head=f'<link rel="stylesheet" href="/assets/css/home.css?v={asset_version("assets/css/home.css")}">\n',
+                scripts=(f'<script src="/assets/js/home.js?v={asset_version("assets/js/home.js")}" defer></script>\n'
+                         f'<script type="module" src="/assets/js/hero3d.js?v={asset_version("assets/js/hero3d.js")}"></script>\n'))
 
 
 def app_page(a) -> str:
