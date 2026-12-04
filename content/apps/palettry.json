@@ -1,0 +1,78 @@
+{
+  "name": "Palettry: Themes & Widgets",
+  "short": "Palettry",
+  "package": "com.txclabs.themewidget",
+  "status": "testing",
+  "order": 80,
+  "play": {
+    "track": "closed",
+    "version": "2 (1.0.0)",
+    "version_code": 2
+  },
+  "icon": "/assets/img/palettry/icon.webp",
+  "screenshots": [
+    "/assets/img/palettry/shot-1.webp",
+    "/assets/img/palettry/shot-2.webp",
+    "/assets/img/palettry/shot-3.webp",
+    "/assets/img/palettry/shot-4.webp",
+    "/assets/img/palettry/shot-5.webp",
+    "/assets/img/palettry/shot-6.webp"
+  ],
+  "landscape": false,
+  "play_images": {
+    "icon": "d91bab58fb3a456474543918c643347fe924ead7",
+    "header": "",
+    "screenshots": [
+      "2393fbed1099fbcf37a02960535635b11e60cc08",
+      "499a859cb8c2abcf6ed019634bc49e952c6e2dc3",
+      "779403c7b4476ac7388bcc9ae6722a70c214306a",
+      "a59f744af6806bb6a47a51b96297c850e8731c56",
+      "c9f7f5ad848c5d1efa9c629e02ca014a5b8f63a3",
+      "5d9bba48db6e2d2db2fd869d7e7dc8cc8d2e3411"
+    ]
+  },
+  "tagline": {
+    "en": "Matching wallpapers, app icons, battery widgets and control center styles.",
+    "vi": "Hình nền, icon ứng dụng, widget pin và giao diện control center đồng bộ."
+  },
+  "about": {
+    "en": "Give your phone a new look in a few steps. Palettry brings wallpapers and app icons that are designed to match, plus battery widgets and control center styles. APPLY A THEME IN THREE STEPS",
+    "vi": "Đổi diện mạo điện thoại chỉ với vài bước. Palettry có hình nền và icon ứng dụng được thiết kế đồng bộ, kèm widget pin và các kiểu control center. ÁP THEME TRONG 3 BƯỚC"
+  },
+  "features": [
+    {
+      "en": "Wallpaper: set it on the home screen, the lock screen or both.",
+      "vi": "Hình nền: đặt cho màn hình chính, màn hình khóa hoặc cả hai."
+    },
+    {
+      "en": "Icons: add themed shortcuts for the apps you have. You confirm each one.",
+      "vi": "Icon: thêm lối tắt theo theme cho các ứng dụng bạn có. Bạn xác nhận từng cái."
+    },
+    {
+      "en": "Widgets: add a battery widget.",
+      "vi": "Widget: thêm widget pin."
+    },
+    {
+      "en": "Themed icons are home screen shortcuts that open your apps. Your original icons stay on your phone, and your home screen may add a small badge.",
+      "vi": "Icon theo theme là lối tắt trên màn hình chính để mở ứng dụng. Icon gốc vẫn còn, và màn hình chính có thể gắn thêm huy hiệu nhỏ."
+    },
+    {
+      "en": "Some home screen apps do not support adding shortcuts or widgets. Some phones need you to allow it in settings first.",
+      "vi": "Một số màn hình chính không hỗ trợ thêm lối tắt hoặc widget. Một số máy cần cấp quyền trong cài đặt trước."
+    },
+    {
+      "en": "The app contains ads. A theme can be unlocked by watching a short ad.",
+      "vi": "Ứng dụng có quảng cáo. Có thể mở khóa theme bằng cách xem một quảng cáo ngắn."
+    },
+    {
+      "en": "The app is in English.",
+      "vi": "Giao diện ứng dụng bằng tiếng Anh."
+    }
+  ],
+  "note": {
+    "en": "Skip any step and come back to it later. 150+ THEMES Browse styles such as Neon, Dark, Pastel, Art and Cute. Preview a theme before you apply it and save your favorites. ICON NAME FONTS Choose a font style for the names under your new icons. BATTERY WIDGETS Pick a design in small, medium or large size. The widget shows your battery level on your home screen. CONTROL CENTER STYLES Pick a panel style, then swipe down near the top right corner to reach shortcuts such as media controls, flashlight, camera, alarms and calculator. ACCESSIBILITY SERVICE Control Center is optional and uses Android's AccessibilityService API only to show the panel over other apps and to take a screenshot when you tap the screenshot button. It does not read what is on your screen or what you type, and it does not collect or share any data. You can turn it off at any time in your phone's accessibility settings. Palettry is not an accessibility tool. GOOD TO KNOW",
+    "vi": "Bạn có thể bỏ qua bất kỳ bước nào và làm sau. HƠN 150 THEME Duyệt các phong cách Neon, Dark, Pastel, Art, Cute và nhiều hơn. Xem trước khi áp dụng và lưu theme yêu thích. KIỂU CHỮ TÊN ICON Chọn kiểu chữ cho tên dưới các icon mới. WIDGET PIN Chọn thiết kế cỡ nhỏ, vừa hoặc lớn. Widget hiển thị mức pin ngay trên màn hình chính. CONTROL CENTER Chọn một kiểu bảng điều khiển, rồi vuốt xuống gần góc trên bên phải để mở các lối tắt như điều khiển nhạc, đèn pin, máy ảnh, báo thức và máy tính. DỊCH VỤ TRỢ NĂNG Control Center là tính năng tùy chọn, chỉ dùng AccessibilityService API của Android để hiển thị bảng điều khiển trên ứng dụng khác và chụp màn hình khi bạn bấm nút chụp. Dịch vụ không đọc nội dung màn hình hay nội dung bạn gõ, không thu thập hay chia sẻ dữ liệu. Bạn có thể tắt bất kỳ lúc nào trong cài đặt trợ năng. Palettry không phải công cụ hỗ trợ tiếp cận. LƯU Ý"
+  },
+  "privacy": "content/legal/palettry-privacy.html",
+  "terms": "content/legal/palettry-terms.html"
+}

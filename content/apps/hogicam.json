@@ -44,7 +44,7 @@
     "/assets/img/hogicam/shot-4.webp"
   ],
   "privacy": "content/legal/hogicam-privacy.html",
-  "terms": "",
+  "terms": "content/legal/hogicam-terms.html",
   "play": {
     "track": "closed",
     "version": "4 (1.0.0)",
@@ -61,8 +61,8 @@
     ]
   },
   "play_stats": {
-    "date": "2026-11-29",
-    "active_installs": 31,
+    "date": "2026-11-30",
+    "active_installs": 30,
     "total_installs": 0
   }
 }

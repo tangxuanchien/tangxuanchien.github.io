@@ -1,0 +1,10 @@
+{
+  "hogicam": ["admob", "ump", "billing", "analytics", "crashlytics", "remote_config", "camera", "microphone"],
+  "colorumi": ["admob", "ump", "billing", "analytics", "crashlytics", "remote_config", "cdn:firebase hosting"],
+  "bitarcade": ["admob", "ump", "billing", "analytics", "remote_config"],
+  "java-pocket": ["admob", "ump", "billing", "remote_config"],
+  "domi": ["admob", "ump", "billing", "analytics", "remote_config", "camera", "cdn:cloudinary"],
+  "battery-buddy": ["admob", "ump", "billing", "analytics", "crashlytics", "remote_config", "overlay", "accessibility", "cdn:bunny"],
+  "ar-drawing": ["admob", "ump", "billing", "remote_config", "camera"],
+  "palettry": ["admob", "ump", "billing", "remote_config", "accessibility", "cdn:cloudinary"]
+}

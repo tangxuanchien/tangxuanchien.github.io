@@ -63,8 +63,8 @@
     "/assets/img/bitarcade/shot-3.webp",
     "/assets/img/bitarcade/shot-4.webp"
   ],
-  "privacy": "",
-  "terms": "",
+  "privacy": "content/legal/bitarcade-privacy.html",
+  "terms": "content/legal/bitarcade-terms.html",
   "store_images": {
     "icon": "https://play-lh.googleusercontent.com/GXYB0wrTj5SGYLmg06MO79hzM2Q7q_W8k8qoi0R9eB49eTkz4fZeU-4clVs6F1X3k-G57J4fjnz-LvAX2RIttg",
     "header": "https://play-lh.googleusercontent.com/uJwV3L9isQiVG5RzmTwV7uz6Nxk7IwqKeVxvSfZFEXiNSVEl4QRkNKve_HTYQO8fhQTJuIhWJ68DBxXZvHm-hw",
@@ -87,8 +87,8 @@
     "version_code": 8
   },
   "play_stats": {
-    "date": "2026-11-29",
-    "active_installs": 51,
+    "date": "2026-11-30",
+    "active_installs": 50,
     "total_installs": 0
   }
 }

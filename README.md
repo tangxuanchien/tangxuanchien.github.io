@@ -9,14 +9,16 @@ https://tangxuanchien.github.io/
 |---|---|
 | `index.html` | Home: hero, app grid, about, contact |
 | `apps/<slug>/` | App page (screenshots, highlights, legal links) |
-| `apps/<slug>/privacy/`, `apps/<slug>/terms/` | Privacy policy / terms (use these URLs in Play Console) |
+| `apps/<slug>/privacy/`, `apps/<slug>/terms/` | Official privacy policy / terms URLs (use these in Play Console and in the app); this site is the single source of legal text |
 | `app-ads.txt` | AdMob authorised sellers (`pub-2978360902369190`) — must stay at the site root |
-| `content/legal/<slug>-privacy.html` | Source text of each policy (HTML fragment) |
+| `content/legal/<slug>-privacy.html`, `<slug>-terms.html` | Source text of each policy (HTML fragment; bilingual files wrap `<section data-lang="en">` / `"vi"`) |
+| `content/legal/sdks.json` | SDKs/permissions each app declares; checked against the policies by `tools/check_legal.py` |
 | `assets/` | CSS, JS, icons, screenshots |
 | `content/apps/<slug>.json` | One file per app: names, texts (EN/VI), status, images, order |
 | `.pages.yml` | Pages CMS config (edit apps in the browser) |
 | `.github/workflows/build.yml` | Rebuilds on every push, daily, or on demand |
 | `tools/build.py` | Generator: all HTML above is produced from it |
+| `tools/check_legal.py` | Checks policies against `sdks.json` (not wired into CI yet, run it by hand) |
 
 ## Ways to update
 
@@ -28,6 +30,13 @@ https://tangxuanchien.github.io/
 3. **By hand:** edit `content/apps/*.json`, run the commands below, commit and push.
 
 Every 3 hours the Action also pulls Google Play data, so an app that goes public switches to "live" by itself.
+
+## New apps are added automatically
+
+`tools/discover_apps.py` (first step of the Action) adds any app of the developer account that has no file in
+`content/apps/` yet: published ones from the public developer page, testing ones from the Play reports bucket.
+A brand-new testing app that has no report yet can be added at once with `python tools/discover_apps.py <package>`.
+Set `"hidden": true` to keep one off the site. New apps still need a privacy policy and a `content/legal/sdks.json` entry.
 
 ## Pull data from Google Play
 
@@ -74,8 +83,15 @@ Without a key the script skips itself and the site uses public data only. Report
 
 1. Change app data in `content/apps/<slug>.json` (`"status": "live"` turns "Coming soon" into a Google Play button).
 2. Put images in `assets/img/<slug>/` (`icon.webp` 256px, `icon-128.png`, `shot-1.webp` …).
-3. Put policy text in `content/legal/<slug>-privacy.html` / `<slug>-terms.html`.
-4. Run `python tools/build.py` and commit the result.
+3. Put policy text in `content/legal/<slug>-privacy.html` / `<slug>-terms.html` and point to it from the app JSON
+   (`"privacy"`, `"terms"`). Single-language text is tagged `lang="en"`; set `"legal_lang": {"privacy": "vi"}` in the
+   app JSON for another language, or use `<section data-lang="en|vi">` blocks for bilingual text.
+4. Run `python -I tools/build.py`, then `python -I tools/check_legal.py` (exit 0 = policies match `sdks.json`), and commit the result.
+
+### When an app changes SDKs or permissions
+
+Update the policy text, update that app's entry in `content/legal/sdks.json`, then run `python -I tools/check_legal.py`.
+`check_legal.py` is **not** part of the CI workflow yet, so a failing check does not block deploys: run it by hand.
 
 Preview locally: `python -m http.server 8765` then open http://localhost:8765.
 

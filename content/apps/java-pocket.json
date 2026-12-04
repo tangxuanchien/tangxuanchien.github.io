@@ -20,6 +20,8 @@
     "/assets/img/java-pocket/shot-6.webp"
   ],
   "landscape": false,
+  "privacy": "content/legal/java-pocket-privacy.html",
+  "terms": "content/legal/java-pocket-terms.html",
   "play_images": {
     "icon": "94e5f0d690162ec8706645692dea0ab935556e57",
     "header": "20441df45ae40b404e62f449d9d3766bbdbf7ba1",
@@ -71,8 +73,8 @@
     "vi": "Game compatibility may vary. Java Pocket does not include game files; import games you have the right to use."
   },
   "play_stats": {
-    "date": "2026-11-29",
-    "active_installs": 42,
+    "date": "2026-11-30",
+    "active_installs": 39,
     "total_installs": 0
   }
 }

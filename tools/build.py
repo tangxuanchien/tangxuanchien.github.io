@@ -5,6 +5,11 @@ Usage (from the repo root):  python tools/build.py
 Edit APPS below to add an app or flip one to "live", then re-run.
 Legal text lives in content/legal/<slug>-privacy.html and <slug>-terms.html
 (HTML fragments, no <html>/<body>); a page is only generated when its file exists.
+Single-language legal text gets lang="en", or the code in "legal_lang": {"privacy": "vi"} of the app JSON;
+fragments with <section data-lang="en|vi"> are bilingual and get no lang attribute.
+Official policy URLs: /apps/<slug>/privacy/ and /apps/<slug>/terms/. When an app changes SDKs or permissions,
+update the policy text and content/legal/sdks.json, then run  python -I tools/check_legal.py
+(not wired into CI yet).
 Images live in assets/img/<slug>/ (icon.webp, icon-128.png, shot-1.webp ...).
 """
 from __future__ import annotations
@@ -420,7 +425,13 @@ def app_page(a) -> str:
         legal.append(f'<a class="legal-link" href="/apps/{a["slug"]}/privacy/">{t(("Privacy Policy", "Chính sách quyền riêng tư"))} {ARROW}</a>')
     if has_legal(a, "terms"):
         legal.append(f'<a class="legal-link" href="/apps/{a["slug"]}/terms/">{t(("Terms of Use", "Điều khoản sử dụng"))} {ARROW}</a>')
-    legal_html = "".join(legal) or f'<p class="muted">{t(("Policies will be published before release.", "Chính sách sẽ được đăng trước khi phát hành."))}</p>'
+    if legal:
+        legal_html = "".join(legal)
+    elif a["status"] == "live":
+        # live app without a policy: never promise "before release"; check_legal.py reports it as an error
+        legal_html = f'<p class="muted"><a href="mailto:{EMAIL}?subject={esc(a["short"])}%20privacy">{t(("Privacy questions: email us", "Câu hỏi về quyền riêng tư: gửi email cho chúng tôi"))}</a></p>'
+    else:
+        legal_html = f'<p class="muted">{t(("Policies will be published before release.", "Chính sách sẽ được đăng trước khi phát hành."))}</p>'
     pkg = f'<p class="muted small">Package: <code>{esc(a["package"])}</code></p>' if a["package"] else ""
     body = f"""<main>
 <section class="container app-hero">
@@ -450,9 +461,11 @@ def app_page(a) -> str:
 def legal_page(a, kind: str) -> str:
     content = legal_text(a, kind)
     label = ("Privacy Policy", "Chính sách quyền riêng tư") if kind == "privacy" else ("Terms of Use", "Điều khoản sử dụng")
+    # bilingual fragments (data-lang sections) are switched by CSS; single-language text declares its own lang
+    lang = "" if 'data-lang="' in content else f' lang="{esc((a.get("legal_lang") or {}).get(kind) or "en")}"'
     body = f"""<main class="container legal-wrap">
   <a class="crumb" href="/apps/{a["slug"]}/">← {esc(a["short"])}</a>
-  <article class="legal card">
+  <article class="legal card"{lang}>
 {content}
   </article>
 </main>"""

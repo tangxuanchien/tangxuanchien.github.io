@@ -1,0 +1,86 @@
+{
+  "name": "AR Drawing: Sketch Cartoon",
+  "short": "AR Drawing",
+  "package": "vn.ar.drawing",
+  "status": "live",
+  "order": 90,
+  "store_images": {
+    "icon": "https://play-lh.googleusercontent.com/F7T6iWrxiwatWs5MTtDMHaEu-mXynETEX8b1jlIzl1JQk7Y_5JTdYbhxJ8VdkB9jhrknutTTcQsq_MFiw3DX",
+    "header": "https://play-lh.googleusercontent.com/IWuD4EcuiystL78_Gusmo_bUieya9mV584341NGigX4X06zUEEmoSg6ioLTRBnW4eAw9LGy4NvM89NTIyBIw",
+    "screenshots": [
+      "https://play-lh.googleusercontent.com/5hcUuonerRn7z6yTkf4qiWqjM281DORCmzoiNQ2P5FAg6rVFWXkC0p7OOj6AXkhGYwO5OG6bTvNqNjOmNOqvmt4",
+      "https://play-lh.googleusercontent.com/75c14nu4V3V3tsyesQ55QeSOCG5O42qzo3s2o4dVjP3LW1cob78ElVpReMvc8K6J3jTHkrz4Q6Vk_yG5s_91ZQ",
+      "https://play-lh.googleusercontent.com/XswQJrBFE5S6RiQaQP0nkImW6YEowcqRagW66qsqTPu3B4cHsTUFjKAdgboyiFnlrTG8VgcBdj4uW3THhWWv",
+      "https://play-lh.googleusercontent.com/d2Zr0OTFymnsxt0AQ7GCZGsQMI6RCeHdfdqHM5iO_Yr9Tvoi_T2mkutg5L6vinEB47WYPhZDOwDa11QYFagIeA"
+    ]
+  },
+  "installs": "10+",
+  "install_count": 25,
+  "tagline": {
+    "en": "Trace cartoons with your camera, learn step by step, draw on paper or phone.",
+    "vi": "Dùng máy ảnh vẽ theo hình hoạt hình, học từng bước một, vẽ trên giấy hoặc điện thoại."
+  },
+  "category": {
+    "en": "Art & Design",
+    "vi": "Nghệ thuật và thiết kế"
+  },
+  "about": {
+    "en": "Turn your phone into a tracing light and draw cartoons that actually look right. AR Drawing shows a picture on top of your camera view (or lights it up under thin paper) so you can trace it onto real paper. No art skills needed: pick a drawing, follow the lines, and finish a sketch you are proud of. THREE WAYS TO DRAW",
+    "vi": "Biến điện thoại của bạn thành đèn vẽ và vẽ những bức tranh hoạt hình trông thật sống động. Vẽ AR hiển thị một hình ảnh trên màn hình camera (hoặc chiếu sáng hình ảnh dưới lớp giấy mỏng) để bạn có thể đồ lại lên giấy thật. Không cần kỹ năng vẽ: chỉ cần chọn một hình vẽ, theo các đường kẻ và hoàn thành bức phác thảo mà bạn tự hào. BA CÁCH VẼ"
+  },
+  "features": [
+    {
+      "en": "AR Draw: the camera shows the lines floating on your paper. Prop up your phone and trace.",
+      "vi": "Vẽ AR: camera hiển thị các đường kẻ nổi trên giấy. Đặt điện thoại lên và đồ lại."
+    },
+    {
+      "en": "Draw on paper: lay thin paper over the bright screen and trace without using the camera.",
+      "vi": "Vẽ trên giấy: đặt giấy mỏng lên màn hình sáng và đồ lại mà không cần dùng camera."
+    },
+    {
+      "en": "Draw on phone: trace with your finger right on the screen, with brush, eraser, colours, undo and redo.",
+      "vi": "Vẽ trên điện thoại: dùng ngón tay đồ lại trực tiếp trên màn hình, với cọ vẽ, tẩy, màu sắc, hoàn tác và làm lại."
+    },
+    {
+      "en": "Adjust opacity and size, mirror, lock the picture, and switch the light on",
+      "vi": "Điều chỉnh độ mờ và kích thước, lật ảnh, khóa ảnh và bật đèn"
+    },
+    {
+      "en": "Snap a photo of your finished drawing and keep it in My album",
+      "vi": "Chụp ảnh bản vẽ đã hoàn thành và lưu vào Album của tôi"
+    },
+    {
+      "en": "Save favourites, set a daily goal and see your drawing time",
+      "vi": "Lưu mục yêu thích, đặt mục tiêu hàng ngày và xem thời gian vẽ của bạn"
+    },
+    {
+      "en": "Works in 12 languages: English, Tiếng Việt, Español, Français, Deutsch, Português, Русский, 日本語, 한국어, 中文, हिन्दी, العربية",
+      "vi": "Hỗ trợ 12 ngôn ngữ: Tiếng Anh, Tiếng Việt, Tiếng Tây Ban Nha, Tiếng Pháp, Tiếng Đức, Tiếng Bồ Đào Nha, Tiếng Nga, Tiếng Nhật, Tiếng Hàn, Tiếng Trung, Tiếng Hindi, Tiếng Ả Rập"
+    }
+  ],
+  "note": {
+    "en": "LEARN ONE STEP AT A TIME Step-by-step lessons split every drawing into small, easy steps, from Easy to Hard, so even a first-timer finishes. Colour or Lines view helps you see what to draw next. 200 CARTOONS TO TRACE A sketchbook of cartoon characters, animal friends, fantasy, flowers and nature, outer space, sweet treats and vehicles. All drawings are public domain (CC0) from Openclipart, with the artists credited inside the app. TRACE YOUR OWN PHOTOS Pick any picture from your gallery, or share one to AR Drawing from another app, and turn it into an outline you can trace. FANCY LETTERING Type a name or a quote, choose from 23 hand-picked fonts (script, handwritten, fun and classic), and trace it for cards, gifts and journals. MADE FOR COMFORT PRIVACY The camera view is processed on your device and is never recorded or uploaded. Your photos and drawings stay on your phone. The app is free and shows ads; you can review your ad choices in Settings where required by your region. Read our Privacy Policy inside the app. Grab a pencil and some paper, and start tracing today.",
+    "vi": "HỌC TỪNG BƯỚC MỘT Các bài học từng bước chia mỗi bức vẽ thành các bước nhỏ, dễ dàng, từ Dễ đến Khó, vì vậy ngay cả người mới bắt đầu cũng có thể hoàn thành. Chế độ xem Màu sắc hoặc Đường kẻ giúp bạn biết nên vẽ gì tiếp theo. 200 HÌNH VẼ HOẠT HÌNH ĐỂ VẼ THEO Một cuốn sổ phác thảo các nhân vật hoạt hình, bạn bè động vật, thế giới tưởng tượng, hoa và thiên nhiên, không gian vũ trụ, đồ ngọt và phương tiện giao thông. Tất cả các hình vẽ đều thuộc phạm vi công cộng (CC0) từ Openclipart, với tên nghệ sĩ được ghi trong ứng dụng. VẼ THEO ẢNH CỦA RIÊNG BẠN Chọn bất kỳ hình ảnh nào từ thư viện của bạn, hoặc chia sẻ một hình ảnh lên AR Drawing từ ứng dụng khác, và biến nó thành một đường viền mà bạn có thể vẽ theo. VIẾT CHỮ ĐẸP MẮT Nhập tên hoặc câu trích dẫn, chọn từ 23 phông chữ được chọn lọc kỹ lưỡng (chữ viết tay, chữ viết thường, chữ viết vui nhộn và chữ viết cổ điển), và vẽ theo để làm thiệp, quà tặng và nhật ký. ĐƯỢC THIẾT KẾ CHO SỰ THOẢI MÁI BẢO MẬT Hình ảnh từ camera được xử lý trên thiết bị của bạn và không bao giờ được ghi lại hoặc tải lên. Ảnh và bản vẽ của bạn sẽ được lưu trữ trên điện thoại. Ứng dụng miễn phí và có hiển thị quảng cáo; bạn có thể xem lại lựa chọn quảng cáo của mình trong Cài đặt nếu khu vực của bạn yêu cầu. Vui lòng đọc Chính sách Bảo mật của chúng tôi trong ứng dụng. Hãy lấy bút chì và giấy, và bắt đầu vẽ theo mẫu ngay hôm nay."
+  },
+  "icon": "/assets/img/ar-drawing/icon.webp",
+  "banner": "/assets/img/ar-drawing/banner.webp",
+  "screenshots": [
+    "/assets/img/ar-drawing/shot-1.webp",
+    "/assets/img/ar-drawing/shot-2.webp",
+    "/assets/img/ar-drawing/shot-3.webp",
+    "/assets/img/ar-drawing/shot-4.webp"
+  ],
+  "landscape": false,
+  "play": {
+    "track": "production",
+    "version": "2 (1.0.0)",
+    "version_code": 2
+  },
+  "play_stats": {
+    "date": "2026-11-30",
+    "active_installs": 31,
+    "total_installs": 0
+  },
+  "privacy": "content/legal/ar-drawing-privacy.html",
+  "terms": "content/legal/ar-drawing-terms.html"
+}

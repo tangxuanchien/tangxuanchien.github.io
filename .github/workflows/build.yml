@@ -35,6 +35,14 @@ jobs:
       - name: Install tools
         run: pip install google-play-scraper==1.2.7 pillow google-auth==2.35.0 requests
 
+      # Adds a content/apps/<slug>.json for apps of the developer account that aren't listed yet.
+      - name: Discover new apps
+        run: python tools/discover_apps.py
+        continue-on-error: true
+        env:
+          PLAY_SERVICE_ACCOUNT: ${{ secrets.PLAY_SERVICE_ACCOUNT }}
+          PLAY_REPORTS_BUCKET: ${{ vars.PLAY_REPORTS_BUCKET }}
+
       - name: Pull Google Play data for live apps
         run: python tools/fetch_store.py
         continue-on-error: true
