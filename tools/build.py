@@ -296,14 +296,26 @@ def app_card(a) -> str:
 </article>"""
 
 
+def home_note(n_live: int, n: int):
+    if n_live == n:
+        return ("All our apps are on Google Play.", "Tất cả ứng dụng của chúng tôi đã có trên Google Play.")
+    if n_live * 2 > n:
+        return (f"{n_live} of our {n} apps are on Google Play, the rest are on the way.",
+                f"{n_live}/{n} ứng dụng đã có trên Google Play, các ứng dụng còn lại sắp ra mắt.")
+    return ("Most of our apps are in testing on Google Play right now. Check back soon.",
+            "Phần lớn ứng dụng đang trong giai đoạn thử nghiệm trên Google Play. Hãy quay lại sớm nhé.")
+
+
 def home() -> str:
+    # Apps already on Google Play come first; "order" still applies inside each group.
+    apps = sorted(APPS, key=lambda a: a["status"] != "live")
     cluster = "".join(
         f'<img src="{a["icon"]}" alt="" width="112" height="112" style="--i:{i}">'
-        for i, a in enumerate(APPS)
+        for i, a in enumerate(apps)
     )
-    cards = "\n".join(app_card(a) for a in APPS)
+    cards = "\n".join(app_card(a) for a in apps)
     n = len(APPS)
-    live = [a for a in APPS if a["status"] == "live"]
+    live = [a for a in apps if a["status"] == "live"]
     total_installs = sum(int(a.get("install_count") or 0) for a in live)
     rows = "".join(
         f'<a class="inst-row rv" href="/apps/{a["slug"]}/"><img src="{a["icon"]}" alt="" width="44" height="44" loading="lazy">'
@@ -319,7 +331,7 @@ def home() -> str:
     )
     chips = "".join(
         f'<a class="mq-item" href="/apps/{a["slug"]}/"><img src="{a["icon"]}" alt="" width="40" height="40" loading="lazy"><span>{esc(a["short"])}</span></a>'
-        for a in APPS
+        for a in apps
     )
     marquee = (f'<div class="marquee" aria-label="Our apps"><div class="mq-track">'
                f'<div class="mq-set">{chips}</div><div class="mq-set" aria-hidden="true">{chips}</div></div></div>')
@@ -360,7 +372,7 @@ def home() -> str:
       <p class="eyebrow"><span class="dots"></span>{t(("Our apps", "Sản phẩm"))}</p>
       <h2>{t(("Apps we're", "Những app chúng tôi"))} <em>{t(("building", "đang làm"))}</em></h2>
     </div>
-    <p class="muted section-note">{t(("Most of our apps are in testing on Google Play right now. Check back soon.", "Phần lớn ứng dụng đang trong giai đoạn thử nghiệm trên Google Play. Hãy quay lại sớm nhé."))}</p>
+    <p class="muted section-note">{t(home_note(len(live), n))}</p>
   </div>
   <div class="grid">
 {cards}
@@ -406,7 +418,7 @@ def home() -> str:
 </section>
 </main>"""
     return page(f"{BRAND} — Independent mobile apps",
-                "TXC Labs builds camera, creative and game apps for Android: Hogicam, Domi, Colorumi, Battery Buddy, BitArcade and Zodiac Shards.",
+                f"{BRAND} builds camera, creative and game apps for Android: {', '.join(a['short'] for a in live or APPS)}.",
                 body, "/")
 
 
