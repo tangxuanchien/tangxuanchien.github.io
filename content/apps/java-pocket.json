@@ -6,8 +6,8 @@
   "order": 70,
   "play": {
     "track": "production",
-    "version": "2 (1.0.0)",
-    "version_code": 2
+    "version": "3 (1.0.0)",
+    "version_code": 3
   },
   "icon": "/assets/img/java-pocket/icon.webp",
   "banner": "/assets/img/java-pocket/banner.webp",
