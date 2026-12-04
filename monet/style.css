@@ -127,6 +127,7 @@ td span{display:block}
 .tabs button.on{background:#e8f0fe;color:#185abc;border-color:#e8f0fe;font-weight:500}
 .btn:disabled{background:#dadce0;cursor:default}
 .rbtn:disabled,.chk button:disabled{color:#9aa0a6;cursor:default}
+.ver{position:fixed;right:10px;bottom:8px;z-index:20;background:#fff;border:1px solid #dadce0;border-radius:12px;padding:2px 10px;font-size:11px;color:#5f6368}
 .ic{display:block}
 header b{white-space:nowrap}
 #ref{white-space:nowrap}

@@ -16,7 +16,9 @@
   const local = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch { return null; } };
 
   let token = null, granted = false, tokenClient = null, data = null, extra = null, appFilter = "", tab = 0, seq = 0, picked = null;
-  const th = { ...C.DEFAULTS, ...(local("monet-th2") || {}) };
+  /* thresholds saved by the first version carry over, except the minimum requests, which now means "per week" */
+  const { minReq: _, ...oldTh } = local("monet-th") || {};
+  const th = { ...C.DEFAULTS, ...(local("monet-th2") || oldTh) };
   const savedFixes = local("monet-fixes");
   const fixes = Array.isArray(savedFixes) ? savedFixes : [];
 
