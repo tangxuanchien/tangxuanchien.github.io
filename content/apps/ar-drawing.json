@@ -6,16 +6,17 @@
   "order": 90,
   "store_images": {
     "icon": "https://play-lh.googleusercontent.com/F7T6iWrxiwatWs5MTtDMHaEu-mXynETEX8b1jlIzl1JQk7Y_5JTdYbhxJ8VdkB9jhrknutTTcQsq_MFiw3DX",
-    "header": "https://play-lh.googleusercontent.com/IWuD4EcuiystL78_Gusmo_bUieya9mV584341NGigX4X06zUEEmoSg6ioLTRBnW4eAw9LGy4NvM89NTIyBIw",
+    "header": "https://play-lh.googleusercontent.com/pcsb/AEecphYP2SKHsHanUFnCjy4GroX3yAm3ppSZmq5KHzuAnBmdeB5E0Wral-uj3VDK7RTH2t_B8jJRkzkQpVqKFclEtETalaQ1R6E",
     "screenshots": [
-      "https://play-lh.googleusercontent.com/5hcUuonerRn7z6yTkf4qiWqjM281DORCmzoiNQ2P5FAg6rVFWXkC0p7OOj6AXkhGYwO5OG6bTvNqNjOmNOqvmt4",
-      "https://play-lh.googleusercontent.com/75c14nu4V3V3tsyesQ55QeSOCG5O42qzo3s2o4dVjP3LW1cob78ElVpReMvc8K6J3jTHkrz4Q6Vk_yG5s_91ZQ",
-      "https://play-lh.googleusercontent.com/XswQJrBFE5S6RiQaQP0nkImW6YEowcqRagW66qsqTPu3B4cHsTUFjKAdgboyiFnlrTG8VgcBdj4uW3THhWWv",
-      "https://play-lh.googleusercontent.com/d2Zr0OTFymnsxt0AQ7GCZGsQMI6RCeHdfdqHM5iO_Yr9Tvoi_T2mkutg5L6vinEB47WYPhZDOwDa11QYFagIeA"
+      "https://play-lh.googleusercontent.com/pcsb/AEecphb6S9yX1CsekJuoSmSlEyke-y5ADnNzt7eT6YdPdRw772s92KMCmZGbF0cH7_9GwqfqmBcYtZRWzivxdbt2CMXDWuNX7BfE",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphYJthU06eHd9SsddiAddGlxy72ozdrbraWc4aO473PVAsAmEn9qjn3f1G7SxxNv6Gg3ll2VVPpLAaCCPqd8dsvu8TNJB1LQ",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphb0tdeifSHwWYiPKFDEkMpniqTMZmr2RhyXlUmvlND6dIGE6W2SudwKt4O5kpCYSnVYV_weTrGyEPJQO-zCYS1YQIGUbws",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphZDiHt0U7OLDSFkfF4db0lpT3ac-Qp9dCPKM1ajeqLStEvgQ53B82J3JdG_U4cc6Ee6oqq2rA2qAXCU_hyspt8-K4PAMSkR",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphZYqLVs6ulOFNa1EeHjnaE9bFmt6R6xn9OZmQ3qwE1lbgf4rgf-50F-B7Ab16k0stuQVJc3QEkRyaojBlIiPq1nS_qDxI7c"
     ]
   },
   "installs": "10+",
-  "install_count": 25,
+  "install_count": 33,
   "tagline": {
     "en": "Trace cartoons with your camera, learn step by step, draw on paper or phone.",
     "vi": "Dùng máy ảnh vẽ theo hình hoạt hình, học từng bước một, vẽ trên giấy hoặc điện thoại."
@@ -68,7 +69,8 @@
     "/assets/img/ar-drawing/shot-1.webp",
     "/assets/img/ar-drawing/shot-2.webp",
     "/assets/img/ar-drawing/shot-3.webp",
-    "/assets/img/ar-drawing/shot-4.webp"
+    "/assets/img/ar-drawing/shot-4.webp",
+    "/assets/img/ar-drawing/shot-5.webp"
   ],
   "landscape": false,
   "play": {
