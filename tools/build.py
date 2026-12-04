@@ -512,6 +512,10 @@ def main() -> None:
             if has_legal(a, kind):
                 write(f"apps/{a['slug']}/{kind}/index.html", legal_page(a, kind))
                 urls.append(f"/apps/{a['slug']}/{kind}/")
+    import json
+    # names and icons /monet shows for the apps AdMob returns; /monet itself is hand-written and not in the sitemap
+    write("monet/apps.json", json.dumps({a["package"]: {"short": a["short"], "icon": a["icon"]} for a in APPS if a.get("package")},
+                                        ensure_ascii=False, indent=2) + chr(10))
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 

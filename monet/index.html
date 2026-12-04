@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>TXC Labs Monet</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><b>TXC Labs · Monet</b><span class="sp"></span><span class="sub" id="upd" hidden></span><button class="link" id="ref" hidden>Làm mới</button><button class="avatar" id="out" title="Đăng xuất" aria-label="Đăng xuất" hidden>⎋</button></header>
+
+<div id="login"><div class="card"><h1>Theo dõi doanh thu</h1><p>Đăng nhập Gmail quản lý AdMob. Trang chỉ xin quyền đọc và không lưu số liệu lên máy chủ.</p><button class="btn" id="signin" disabled>Đăng nhập bằng Google</button><div class="err" id="loginerr" hidden></div></div></div>
+
+<div class="shell" id="dash" hidden>
+<nav><a class="on" href="#"><i>⌂</i>Trang chủ</a><a href="#warns"><i>!</i>Cảnh báo</a><a href="#apps"><i>▦</i>Ứng dụng</a><a href="#units"><i>▤</i>Đơn vị QC</a><a href="#break"><i>◐</i>So sánh</a><a href="#conf"><i>⚙</i>Ngưỡng</a></nav>
+<main>
+  <div class="title"><h1>Trang chủ</h1><a class="link" href="#warns" id="count"></a></div>
+  <div class="err" id="err" hidden></div>
+  <section class="earn"><h2>Tổng thu nhập ước tính</h2><div class="g4" id="earn"></div></section>
+  <select id="range" aria-label="Khoảng thời gian"><option value="7">7 ngày qua so với 7 ngày trước đó</option><option value="1">Hôm nay so với hôm qua</option><option value="30">30 ngày qua so với 30 ngày trước đó</option></select>
+
+  <section class="card" id="why"><h2 id="whyh">Vì sao thu nhập thay đổi</h2><p class="verdict" id="verdict"></p><div class="why" id="fx"></div>
+    <div class="foot sub">Thu nhập = yêu cầu × tỷ lệ so khớp × tỷ lệ hiển thị × eCPM / 1000. Phần đóng góp là ước tính.</div></section>
+
+  <div class="cols">
+    <section class="card"><h2>Hiệu quả hoạt động của quảng cáo</h2><div class="metrics" id="metrics"></div></section>
+    <section class="card" id="warns"><h2 id="warnh">Cần xử lý</h2><div id="wl"></div><div class="foot sub">7 ngày qua, xếp theo số tiền ước tính thiếu so với trung vị 14 ngày trước của chính đơn vị đó.</div></section>
+  </div>
+
+  <section class="card" id="apps"><h2>Hiệu suất ứng dụng</h2><div class="tw"><table id="at"></table></div></section>
+
+  <section class="card" id="units"><h2>Đơn vị quảng cáo (7 ngày qua)</h2><div class="tabs" id="ft"></div><div class="tw"><table id="ut"></table></div></section>
+
+  <section class="card" id="break"><h2>So theo phiên bản và quốc gia</h2>
+    <div class="tabs" id="bs"><button data-i="0">Theo phiên bản app</button><button data-i="1">Theo quốc gia</button></div>
+    <div class="tw"><table id="bt"></table></div></section>
+
+  <section class="card" id="conf"><h2>Ngưỡng cảnh báo</h2><div class="th">
+    <div><label for="t-match">Tỷ lệ so khớp dưới (%)</label><input id="t-match" type="number" min="0" max="100"></div>
+    <div><label for="t-show">Tỷ lệ hiển thị dưới (%)</label><input id="t-show" type="number" min="0" max="100"></div>
+    <div><label for="t-ecpm">eCPM giảm quá (%)</label><input id="t-ecpm" type="number" min="0" max="100"></div>
+    <div><label for="t-ctr">CTR banner trên (%)</label><input id="t-ctr" type="number" min="0" max="100" step="0.5"></div>
+    <div><label for="t-minReq">Chỉ xét khi yêu cầu từ</label><input id="t-minReq" type="number" min="1"></div></div>
+    <div class="foot sub">Mỗi đơn vị được so với trung vị 14 ngày trước của chính nó; các ngưỡng trên là mức sàn. Dưới số yêu cầu tối thiểu thì ghi “Chưa đủ dữ liệu”. Ngưỡng lưu trên trình duyệt của bạn.</div></section>
+</main>
+</div>
+
+<script src="config.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+<script src="https://accounts.google.com/gsi/client" async onload="Monet.gisReady()" onerror="Monet.gisFailed()"></script>
+</body>
+</html>

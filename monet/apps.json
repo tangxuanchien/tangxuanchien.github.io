@@ -1,0 +1,34 @@
+{
+  "vn.txclabs.digicam": {
+    "short": "Hogicam",
+    "icon": "/assets/img/hogicam/icon.webp"
+  },
+  "com.txclabs.photobooth": {
+    "short": "Domi",
+    "icon": "/assets/img/domi/icon.webp"
+  },
+  "com.txclabs.color": {
+    "short": "Colorumi",
+    "icon": "/assets/img/colorumi/icon.webp"
+  },
+  "com.txclabs.emoji.battery": {
+    "short": "Battery Buddy",
+    "icon": "/assets/img/battery-buddy/icon.webp"
+  },
+  "com.txclabs.gba": {
+    "short": "BitArcade",
+    "icon": "/assets/img/bitarcade/icon.webp"
+  },
+  "vn.txclabs.nokia": {
+    "short": "Java Pocket",
+    "icon": "/assets/img/java-pocket/icon.webp"
+  },
+  "com.txclabs.themewidget": {
+    "short": "Palettry",
+    "icon": "/assets/img/palettry/icon.webp"
+  },
+  "vn.ar.drawing": {
+    "short": "AR Drawing",
+    "icon": "/assets/img/ar-drawing/icon.webp"
+  }
+}
