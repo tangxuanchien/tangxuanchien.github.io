@@ -1,4 +1,5 @@
-// Hero 3D: each app icon is a rounded block that drops into a pile and reacts to the mouse (REF-10).
+// 3D pile: each app icon is a rounded block that drops to the bottom of the window and reacts to the mouse.
+// The canvas covers the whole window, so flying blocks are never cut off, and it lets clicks through.
 // Wide screens with a mouse only. Anywhere else the floating icons stay.
 const wide = matchMedia('(min-width:1000px) and (hover:hover) and (pointer:fine)').matches;
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -19,8 +20,11 @@ async function start() {
   const canvas = renderer.domElement;
   canvas.className = 'hm-3d';
   canvas.setAttribute('aria-hidden', 'true');
-  hero.appendChild(canvas);
-  hero.classList.add('hm-has3d');
+  const stage = document.createElement('div');
+  stage.className = 'hm-pile';
+  stage.appendChild(canvas);
+  document.body.appendChild(stage);
+  document.body.classList.add('hm-pile-on');
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 10, 6000);
@@ -28,10 +32,10 @@ async function start() {
   const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-0.4, 0.8, 1); scene.add(sun);
   const glow = new THREE.PointLight(0x7a9bff, 3, 700, 0); glow.position.set(0, 0, 220); scene.add(glow);
 
-  // World units are CSS pixels, origin in the middle of the hero.
+  // World units are CSS pixels, origin in the middle of the window.
   let W = 0, H = 0;
   function resize() {
-    W = hero.clientWidth; H = hero.clientHeight;
+    W = stage.clientWidth; H = stage.clientHeight;
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
     camera.position.set(0, 0, H / 2 / Math.tan(THREE.MathUtils.degToRad(15)));
@@ -63,7 +67,7 @@ async function start() {
     return new THREE.Color(`rgb(${r},${gr},${b})`);
   }
 
-  const SIZE = Math.max(96, Math.min(128, hero.clientWidth / 11));
+  const SIZE = Math.max(68, Math.min(84, W / 16));
   const DEPTH = SIZE * 0.34, R = SIZE * 0.54;
   const body = new THREE.ExtrudeGeometry(rounded(SIZE - 8, SIZE * 0.22), {
     depth: DEPTH - 8, bevelEnabled: true, bevelSize: 4, bevelThickness: 4, bevelSegments: 4, curveSegments: 12,
@@ -90,13 +94,13 @@ async function start() {
   });
 
   const mouse = { x: 0, y: 0, vx: 0, vy: 0, in: false };
-  hero.addEventListener('pointermove', (e) => {
-    const r = hero.getBoundingClientRect(), x = e.clientX - r.left - W / 2, y = H / 2 - (e.clientY - r.top);
+  addEventListener('pointermove', (e) => {
+    const r = stage.getBoundingClientRect(), x = e.clientX - r.left - W / 2, y = H / 2 - (e.clientY - r.top);
     if (mouse.in) { mouse.vx = x - mouse.x; mouse.vy = y - mouse.y; }
     mouse.x = x; mouse.y = y; mouse.in = true;
   });
-  hero.addEventListener('pointerleave', () => { mouse.in = false; });
-  hero.addEventListener('pointerdown', (e) => {
+  document.documentElement.addEventListener('pointerleave', () => { mouse.in = false; });
+  addEventListener('pointerdown', (e) => {
     if (e.target.closest('a,button')) return;
     for (const b of blocks) {
       const dx = b.x - mouse.x, dy = b.y - mouse.y, d = Math.hypot(dx, dy) || 1;
@@ -148,11 +152,9 @@ async function start() {
     glow.position.set(mouse.in ? mouse.x : 0, mouse.in ? mouse.y : 0, 220);
   }
 
-  let visible = true, last = 0;
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(hero);
+  let last = 0;
   renderer.setAnimationLoop((now) => {
     const dt = Math.min((now - last) / 1000 || 0.016, 0.033); last = now;
-    if (!visible) return;
     step(dt); renderer.render(scene, camera);
   });
   // For checks and screenshots when the tab is in the background.

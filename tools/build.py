@@ -363,7 +363,7 @@ def home() -> str:
 </section>
 <div class="hm-wrap" id="apps">
 {block("feat", ("Featured", "Nổi bật"), featured, big=True)}
-{block("more", ("More apps", "Ứng dụng khác"), more)}
+{block("more", ("More apps", "Ứng dụng khác"), more, big=True)}
 <section id="hm-res" aria-live="polite" hidden><h2></h2><ul class="hm-list"></ul></section>
 <section class="hm-vals" id="about">{values}</section>
 <section class="hm-cta" id="contact"><h2>{t(("Let's talk", "Hãy trò chuyện"))}</h2><a class="btn btn-dark btn-lg" href="mailto:{EMAIL}">{MAIL}{t(("Email us", "Gửi email"))}</a></section>
