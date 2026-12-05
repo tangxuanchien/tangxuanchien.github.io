@@ -75,8 +75,8 @@
   "landscape": false,
   "play": {
     "track": "production",
-    "version": "2 (1.0.0)",
-    "version_code": 2
+    "version": "1.0.1",
+    "version_code": 3
   },
   "play_stats": {
     "date": "2026-11-30",
