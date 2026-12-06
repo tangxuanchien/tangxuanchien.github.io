@@ -53,5 +53,10 @@
   ],
   "landscape": false,
   "privacy": "content/legal/magic-fingers-privacy.html",
-  "terms": "content/legal/magic-fingers-terms.html"
+  "terms": "content/legal/magic-fingers-terms.html",
+  "play_images": {
+    "icon": "",
+    "header": "",
+    "screenshots": []
+  }
 }

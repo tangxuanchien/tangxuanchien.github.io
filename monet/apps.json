@@ -30,5 +30,9 @@
   "vn.ar.drawing": {
     "short": "AR Drawing",
     "icon": "/assets/img/ar-drawing/icon.webp"
+  },
+  "com.txclabs.magic.fingers": {
+    "short": "Magic Fingers",
+    "icon": "/assets/img/magic-fingers/icon.webp"
   }
 }
