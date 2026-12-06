@@ -74,5 +74,10 @@
     "vi": "Bạn có thể bỏ qua bất kỳ bước nào và làm sau. HƠN 150 THEME Duyệt các phong cách Neon, Dark, Pastel, Art, Cute và nhiều hơn. Xem trước khi áp dụng và lưu theme yêu thích. KIỂU CHỮ TÊN ICON Chọn kiểu chữ cho tên dưới các icon mới. WIDGET PIN Chọn thiết kế cỡ nhỏ, vừa hoặc lớn. Widget hiển thị mức pin ngay trên màn hình chính. CONTROL CENTER Chọn một kiểu bảng điều khiển, rồi vuốt xuống gần góc trên bên phải để mở các lối tắt như điều khiển nhạc, đèn pin, máy ảnh, báo thức và máy tính. DỊCH VỤ TRỢ NĂNG Control Center là tính năng tùy chọn, chỉ dùng AccessibilityService API của Android để hiển thị bảng điều khiển trên ứng dụng khác và chụp màn hình khi bạn bấm nút chụp. Dịch vụ không đọc nội dung màn hình hay nội dung bạn gõ, không thu thập hay chia sẻ dữ liệu. Bạn có thể tắt bất kỳ lúc nào trong cài đặt trợ năng. Palettry không phải công cụ hỗ trợ tiếp cận. LƯU Ý"
   },
   "privacy": "content/legal/palettry-privacy.html",
-  "terms": "content/legal/palettry-terms.html"
+  "terms": "content/legal/palettry-terms.html",
+  "play_stats": {
+    "date": "2026-12-02",
+    "active_installs": 6,
+    "total_installs": 0
+  }
 }
