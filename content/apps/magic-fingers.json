@@ -55,8 +55,19 @@
   "privacy": "content/legal/magic-fingers-privacy.html",
   "terms": "content/legal/magic-fingers-terms.html",
   "play_images": {
-    "icon": "",
-    "header": "",
-    "screenshots": []
+    "icon": "71877364761d0d9e063b6712285e7ba43ef03bb4",
+    "header": "50eb94602d397d31cd98c28f16d6b08acddfbed9",
+    "screenshots": [
+      "c2e9b869feb2ab4db370c4a2a7f396383f548c03",
+      "99e94f901c51779c2651b33524658ad1e4f1d755",
+      "b8059d1dd39f6faed633bbfe93be1d6111800490",
+      "aadb511a79b02da48b38ad1c74b66639fd523a4b",
+      "42159b20cd69225941c34f5e2086d25a07b0d69b"
+    ]
+  },
+  "play": {
+    "track": "closed",
+    "version": "3 (1.0.0)",
+    "version_code": 3
   }
 }
