@@ -1,0 +1,57 @@
+{
+  "name": "Magic Fingers: AR control",
+  "short": "Magic Fingers",
+  "package": "com.txclabs.magic.fingers",
+  "status": "testing",
+  "order": 100,
+  "tagline": {
+    "en": "Frame it with your fingers: 37 live AR effects, magic power and cute finger pals.",
+    "vi": "Tạo khung bằng ngón tay: 37 hiệu ứng AR trực tiếp, sức mạnh phép thuật và bạn nhỏ đáng yêu."
+  },
+  "category": {
+    "en": "Photography",
+    "vi": "Chụp ảnh"
+  },
+  "about": {
+    "en": "Turn your hands into a magic camera. Magic Fingers tracks your fingers in real time and lets you create AR effects with simple gestures: no account, no sign-up, no internet needed.",
+    "vi": "Biến đôi tay của bạn thành chiếc camera phép thuật. Magic Fingers nhận diện ngón tay theo thời gian thực để tạo hiệu ứng AR bằng những cử chỉ đơn giản: không cần tài khoản, không cần đăng ký, không cần internet."
+  },
+  "features": [
+    {
+      "en": "Magic Lens: frame it with your thumbs and index fingers and fill it with 21 live styles",
+      "vi": "Magic Lens: tạo khung bằng ngón cái và ngón trỏ rồi lấp đầy bằng 21 phong cách trực tiếp"
+    },
+    {
+      "en": "Magic Power: summon energy, fire, frost, thunder and galaxy between your hands",
+      "vi": "Magic Power: triệu hồi năng lượng, lửa, băng, sấm sét và thiên hà giữa hai bàn tay"
+    },
+    {
+      "en": "Finger Pals: cute pals on every fingertip, from pets to space crew",
+      "vi": "Finger Pals: những người bạn nhỏ đáng yêu trên từng đầu ngón tay"
+    },
+    {
+      "en": "Take photos, record videos with sound, add your own music",
+      "vi": "Chụp ảnh, quay video có tiếng, thêm nhạc của riêng bạn"
+    },
+    {
+      "en": "Hand tracking runs fully on your device; your photos and videos stay on your phone",
+      "vi": "Nhận diện bàn tay chạy hoàn toàn trên máy; ảnh và video ở lại trong điện thoại"
+    },
+    {
+      "en": "Available in English and Tiếng Việt",
+      "vi": "Hỗ trợ English và Tiếng Việt"
+    }
+  ],
+  "icon": "/assets/img/magic-fingers/icon.webp",
+  "banner": "/assets/img/magic-fingers/banner.webp",
+  "screenshots": [
+    "/assets/img/magic-fingers/shot-1.webp",
+    "/assets/img/magic-fingers/shot-2.webp",
+    "/assets/img/magic-fingers/shot-3.webp",
+    "/assets/img/magic-fingers/shot-4.webp",
+    "/assets/img/magic-fingers/shot-5.webp"
+  ],
+  "landscape": false,
+  "privacy": "content/legal/magic-fingers-privacy.html",
+  "terms": "content/legal/magic-fingers-terms.html"
+}

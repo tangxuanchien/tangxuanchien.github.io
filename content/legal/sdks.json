@@ -6,5 +6,6 @@
   "domi": ["admob", "ump", "billing", "analytics", "remote_config", "camera", "cdn:cloudinary"],
   "battery-buddy": ["admob", "ump", "billing", "analytics", "crashlytics", "remote_config", "overlay", "accessibility", "cdn:bunny"],
   "ar-drawing": ["admob", "ump", "billing", "remote_config", "camera"],
-  "palettry": ["admob", "ump", "billing", "remote_config", "accessibility", "cdn:cloudinary"]
+  "palettry": ["admob", "ump", "billing", "remote_config", "accessibility", "cdn:cloudinary"],
+  "magic-fingers": ["camera", "microphone"]
 }
