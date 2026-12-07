@@ -70,15 +70,15 @@
     ]
   },
   "installs": "100+",
-  "install_count": 144,
+  "install_count": 147,
   "play": {
     "track": "production",
     "version": "11 (1.0.9)",
     "version_code": 11
   },
   "play_stats": {
-    "date": "2026-12-02",
-    "active_installs": 33,
+    "date": "2026-12-03",
+    "active_installs": 27,
     "total_installs": 0,
     "subscribers": 0,
     "new_subscriptions": 0,
