@@ -15,8 +15,8 @@
       "https://play-lh.googleusercontent.com/pcsb/AEecphZYqLVs6ulOFNa1EeHjnaE9bFmt6R6xn9OZmQ3qwE1lbgf4rgf-50F-B7Ab16k0stuQVJc3QEkRyaojBlIiPq1nS_qDxI7c"
     ]
   },
-  "installs": "10+",
-  "install_count": 42,
+  "installs": "50+",
+  "install_count": 51,
   "tagline": {
     "en": "Trace cartoons with your camera, learn step by step, draw on paper or phone.",
     "vi": "Dùng máy ảnh vẽ theo hình hoạt hình, học từng bước một, vẽ trên giấy hoặc điện thoại."
@@ -79,8 +79,8 @@
     "version_code": 3
   },
   "play_stats": {
-    "date": "2026-12-04",
-    "active_installs": 39,
+    "date": "2026-12-05",
+    "active_installs": 31,
     "total_installs": 0
   },
   "privacy": "content/legal/ar-drawing-privacy.html",
