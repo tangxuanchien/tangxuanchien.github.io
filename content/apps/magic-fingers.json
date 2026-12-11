@@ -69,5 +69,10 @@
     "track": "closed",
     "version": "1.0.0",
     "version_code": 5
+  },
+  "play_stats": {
+    "date": "2026-12-06",
+    "active_installs": 17,
+    "total_installs": 0
   }
 }

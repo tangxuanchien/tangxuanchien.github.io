@@ -6,8 +6,8 @@
   "order": 70,
   "play": {
     "track": "production",
-    "version": "3 (1.0.0)",
-    "version_code": 3
+    "version": "2 (1.0.0)",
+    "version_code": 2
   },
   "icon": "/assets/img/java-pocket/icon.webp",
   "banner": "/assets/img/java-pocket/banner.webp",
@@ -73,8 +73,8 @@
     "vi": "Game compatibility may vary. Java Pocket does not include game files; import games you have the right to use."
   },
   "play_stats": {
-    "date": "2026-12-05",
-    "active_installs": 23,
+    "date": "2026-12-06",
+    "active_installs": 22,
     "total_installs": 0
   }
 }

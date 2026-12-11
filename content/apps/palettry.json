@@ -6,8 +6,8 @@
   "order": 80,
   "play": {
     "track": "closed",
-    "version": "2 (1.0.0)",
-    "version_code": 2
+    "version": "3 (1.0.0)",
+    "version_code": 3
   },
   "icon": "/assets/img/palettry/icon.webp",
   "screenshots": [
@@ -76,8 +76,8 @@
   "privacy": "content/legal/palettry-privacy.html",
   "terms": "content/legal/palettry-terms.html",
   "play_stats": {
-    "date": "2026-12-05",
-    "active_installs": 31,
+    "date": "2026-12-06",
+    "active_installs": 36,
     "total_installs": 0
   }
 }
