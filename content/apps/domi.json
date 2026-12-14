@@ -1,5 +1,5 @@
 {
-  "name": "Domi: Photobooth Camera",
+  "name": "Domi: Photobooth & Photo Strip",
   "short": "Domi",
   "package": "com.txclabs.photobooth",
   "status": "live",
@@ -9,29 +9,49 @@
     "vi": "Nhiếp ảnh"
   },
   "tagline": {
-    "en": "Take photobooth photos with cute frames, filters, and stickers in Domi.",
-    "vi": "Chụp ảnh lưu niệm với khung ảnh, bộ lọc và nhãn dán dễ thương trong Domi."
+    "en": "Photo booth camera with cute frames, filters, stickers and 4-cut photo strips.",
+    "vi": "Chụp ảnh photobooth với khung xinh, bộ lọc, sticker và dải ảnh 4 ô."
   },
   "about": {
-    "en": "Turn everyday moments into photobooth memories with Domi Photobooth. Pick a frame you love, strike a pose, and take photos right on your phone. Capture each shot yourself, use a timer to take a series of photos, or choose pictures from your gallery. Once your photos are in the frame, make them your own with filters, color adjustments, stickers, and text. Create vertical photo strips or grid layouts. When you’re done, save your creation to your phone, revisit it in the app’s library, and share it with friends. Pick a frame, strike a pose, and keep the moment with Domi!",
-    "vi": "Biến những khoảnh khắc thường ngày thành kỷ niệm đáng nhớ với Domi Photobooth. Chọn khung hình bạn yêu thích, tạo dáng và chụp ảnh ngay trên điện thoại của bạn. Tự chụp từng bức ảnh, sử dụng hẹn giờ để chụp một loạt ảnh hoặc chọn ảnh từ thư viện của bạn. Sau khi ảnh được ghép vào khung, hãy tùy chỉnh chúng với bộ lọc, điều chỉnh màu sắc, nhãn dán và văn bản. Tạo dải ảnh dọc hoặc bố cục dạng lưới. Khi hoàn tất, hãy lưu tác phẩm của bạn vào điện thoại, xem lại trong thư viện của ứng dụng và chia sẻ với bạn bè. Chọn khung hình, tạo dáng và lưu giữ khoảnh khắc với Domi!"
+    "en": "Domi is a photobooth camera that turns your phone into a cute photo booth. Pick a photo booth frame, strike a pose and get a photo strip in seconds. PHOTOBOOTH FRAMES",
+    "vi": "Domi biến điện thoại của bạn thành một photobooth nhỏ xinh. Chọn khung ảnh, tạo dáng và có ngay dải ảnh chỉ trong vài giây. KHUNG ẢNH PHOTOBOOTH"
   },
   "features": [
     {
-      "en": "Hundreds of themed frames, updated over time",
-      "vi": "Hàng trăm khung theo chủ đề, cập nhật liên tục"
+      "en": "Vertical 4-cut photo strips and grid layouts",
+      "vi": "Dải ảnh dọc 4 ô và bố cục dạng lưới"
     },
     {
-      "en": "Shoot inside the frame or pick from your gallery",
-      "vi": "Chụp ngay trong khung hoặc chọn ảnh từ thư viện"
+      "en": "Retro, pure and cute themes",
+      "vi": "Chủ đề retro, nhẹ nhàng và dễ thương"
     },
     {
-      "en": "Filters, stickers and text in one editor",
-      "vi": "Bộ lọc, sticker và chữ trong một trình chỉnh sửa"
+      "en": "New frames added to the collection",
+      "vi": "Bộ sưu tập được bổ sung khung mới"
     },
     {
-      "en": "Save and share in the original frame ratio",
-      "vi": "Lưu và chia sẻ đúng tỉ lệ khung"
+      "en": "See your shot live inside the frame",
+      "vi": "Xem trực tiếp mình trong khung trước khi chụp"
+    },
+    {
+      "en": "Auto-shoot every slot with a 3, 5 or 10 second timer",
+      "vi": "Tự động chụp đủ các ô với hẹn giờ 3, 5 hoặc 10 giây"
+    },
+    {
+      "en": "Or fill the frame with photos from your gallery",
+      "vi": "Hoặc ghép ảnh có sẵn từ thư viện của máy"
+    },
+    {
+      "en": "Photo filters and color adjustments",
+      "vi": "Bộ lọc màu và chỉnh màu"
+    },
+    {
+      "en": "Stickers and text",
+      "vi": "Sticker và chữ"
+    },
+    {
+      "en": "Move and zoom each photo in its slot",
+      "vi": "Di chuyển, phóng to từng ảnh trong ô"
     }
   ],
   "landscape": false,
@@ -70,10 +90,14 @@
     ]
   },
   "installs": "100+",
-  "install_count": 181,
+  "install_count": 185,
   "play_stats": {
-    "date": "2026-12-09",
-    "active_installs": 91,
+    "date": "2026-12-10",
+    "active_installs": 90,
     "total_installs": 0
+  },
+  "note": {
+    "en": "SHOOT YOUR WAY MAKE IT YOURS SAVE AND SHARE Save your photo strip to your phone, find it again in your Domi library and share it with friends. Domi Premium removes ads and unlocks every Pro frame.",
+    "vi": "CHỤP THEO CÁCH CỦA BẠN TRANG TRÍ TẤM ẢNH LƯU VÀ CHIA SẺ Lưu dải ảnh về máy, xem lại trong thư viện Domi và chia sẻ với bạn bè. Gói Domi Premium bỏ quảng cáo và mở khoá toàn bộ khung Pro."
   }
 }
