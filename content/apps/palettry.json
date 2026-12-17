@@ -5,7 +5,7 @@
   "status": "testing",
   "order": 80,
   "play": {
-    "track": "closed",
+    "track": "production",
     "version": "3 (1.0.0)",
     "version_code": 3
   },
@@ -76,8 +76,8 @@
   "privacy": "content/legal/palettry-privacy.html",
   "terms": "content/legal/palettry-terms.html",
   "play_stats": {
-    "date": "2026-12-12",
-    "active_installs": 35,
+    "date": "2026-12-13",
+    "active_installs": 36,
     "total_installs": 0
   }
 }
