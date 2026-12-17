@@ -2,7 +2,7 @@
   "name": "Java Pocket: Nokia Emulator",
   "short": "Java Pocket",
   "package": "vn.txclabs.nokia",
-  "status": "testing",
+  "status": "live",
   "order": 70,
   "play": {
     "track": "production",
@@ -36,45 +36,63 @@
   },
   "tagline": {
     "en": "Turn your Android phone into a classic mobile phone and play J2ME games.",
-    "vi": "Turn your Android phone into a classic mobile phone and play J2ME games."
+    "vi": "Biến điện thoại Android của bạn thành một chiếc điện thoại di động cổ điển và chơi các trò chơi J2ME."
   },
   "about": {
     "en": "Bring back the feel of classic mobile phones with Java Pocket. Explore a collection of retro handset designs, then run compatible J2ME games in a nostalgic phone interface with an on-screen keypad. Import your own J2ME game files in .jar format, choose a phone model, and use familiar controls such as the D-pad, number keys, and soft keys. You can also adjust the screen size for each imported game and keep your favourites close at hand. Features",
-    "vi": "Bring back the feel of classic mobile phones with Java Pocket. Explore a collection of retro handset designs, then run compatible J2ME games in a nostalgic phone interface with an on-screen keypad. Import your own J2ME game files in .jar format, choose a phone model, and use familiar controls such as the D-pad, number keys, and soft keys. You can also adjust the screen size for each imported game and keep your favourites close at hand. Features"
+    "vi": "Mang lại cảm giác của những chiếc điện thoại di động cổ điển với Java Pocket. Khám phá bộ sưu tập các thiết kế điện thoại retro, sau đó chạy các trò chơi J2ME tương thích trên giao diện điện thoại hoài cổ với bàn phím ảo trên màn hình. Nhập các tệp trò chơi J2ME của riêng bạn ở định dạng .jar, chọn kiểu điện thoại và sử dụng các điều khiển quen thuộc như phím điều hướng, phím số và phím chức năng. Bạn cũng có thể điều chỉnh kích thước màn hình cho mỗi trò chơi đã nhập và giữ các trò chơi yêu thích của mình ở gần tầm tay. Tính năng"
   },
   "features": [
     {
       "en": "Browse and choose from classic-style phone models",
-      "vi": "Browse and choose from classic-style phone models"
+      "vi": "Duyệt và chọn từ các kiểu điện thoại cổ điển"
     },
     {
       "en": "Explore a catalog of games",
-      "vi": "Explore a catalog of games"
+      "vi": "Khám phá danh mục trò chơi"
     },
     {
       "en": "Import and play compatible J2ME .jar games",
-      "vi": "Import and play compatible J2ME .jar games"
+      "vi": "Nhập và chơi các trò chơi J2ME .jar tương thích"
     },
     {
       "en": "Control games with an on-screen keypad",
-      "vi": "Control games with an on-screen keypad"
+      "vi": "Điều khiển trò chơi bằng bàn phím ảo trên màn hình"
     },
     {
       "en": "Choose a display size for imported games",
-      "vi": "Choose a display size for imported games"
+      "vi": "Chọn kích thước hiển thị cho các trò chơi đã nhập"
     },
     {
       "en": "Organize imported and favourite games",
-      "vi": "Organize imported and favourite games"
+      "vi": "Sắp xếp các trò chơi đã nhập và trò chơi yêu thích"
     }
   ],
   "note": {
     "en": "Game compatibility may vary. Java Pocket does not include game files; import games you have the right to use.",
-    "vi": "Game compatibility may vary. Java Pocket does not include game files; import games you have the right to use."
+    "vi": "Khả năng tương thích của trò chơi có thể khác nhau. Java Pocket không bao gồm các tệp trò chơi; chỉ nhập các trò chơi mà bạn có quyền sử dụng."
   },
   "play_stats": {
     "date": "2026-12-12",
     "active_installs": 21,
     "total_installs": 0
+  },
+  "store_images": {
+    "icon": "https://play-lh.googleusercontent.com/z6QIO7tj8RdRrdRgd7VvyRW5Xd8FOq72lNZawr2Uijo6GdA8rdeT65Fz-8aJLxD815Q25QI6ipVjuhBeY4eRRQ",
+    "header": "https://play-lh.googleusercontent.com/Bi_rMBbwE9EyXUQzVhG4bOem1tHPBfgRfG1datGIHh8EdAKFlUTkujobZpwDT1sbkmgWHWkK9O-RFdDs5ow8jw",
+    "screenshots": [
+      "https://play-lh.googleusercontent.com/kaODO03uMHkwkO7zXpD4zgBQrYx111TG6eIho0n6xpnYBRuujWTCszqkjnqH5IvNYxQxvAZwbye9ZnHuaAKJ",
+      "https://play-lh.googleusercontent.com/GtHAofDX94P4e-yq2g-NwnTrhuMC_DK2Nip0L21AjiDS-j6ZKnKiveQ0v9720-tBxsbiNXIhYqi72wIaYzvu",
+      "https://play-lh.googleusercontent.com/WtlWsVb7Zm_PrAEWzEva-v1JuRMy0jBjtOB_vpFYnAk5SbgdcpJ5pE-TufgwnWay-m6hrnxtlWPdaHq3yw-Y",
+      "https://play-lh.googleusercontent.com/SUtQqoUfqfOuLHrGHuCXbCLwfLTMiDZFJhchQUmeJGFd1Yfc4Ru8NITZ0KREJYJkm8ZtoSzziGY1gNAm55d2tZw",
+      "https://play-lh.googleusercontent.com/FVeHEVehujlCKePlpo2yzaksJoLK4d83Aghr8PvM6UevpNY1jLH18piVWjXevI5v677s9FFicipOq50czkQmJg",
+      "https://play-lh.googleusercontent.com/YFXDPdROzKLiCk26yV7FGt_kdblHz991yKjPhzcPRHw0SlMYlLMKghpCBxA088F4AHjdfF65ht_luV5z_Aj0"
+    ]
+  },
+  "installs": "50+",
+  "install_count": 52,
+  "category": {
+    "en": "Entertainment",
+    "vi": "Giải trí"
   }
 }
