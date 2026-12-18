@@ -2,36 +2,32 @@
   "name": "Hogicam: Digital Camera",
   "short": "Hogicam",
   "package": "vn.txclabs.digicam",
-  "status": "testing",
+  "status": "live",
   "order": 10,
   "category": {
     "en": "Photography",
     "vi": "Nhiếp ảnh"
   },
   "tagline": {
-    "en": "A shelf of retro cameras in your pocket: 35mm film, toy lens, DV camcorder and Y2K CCD.",
-    "vi": "Cả kệ máy ảnh retro trong túi: phim 35mm, toy lens, máy quay DV và CCD Y2K."
+    "en": "Shoot retro photos with 12 camera styles, from 35mm film to Y2K and instant.",
+    "vi": "Chụp ảnh theo phong cách retro với 12 kiểu máy ảnh khác nhau, từ máy ảnh phim 35mm đến máy ảnh Y2K và máy ảnh lấy liền."
   },
   "about": {
-    "en": "Hogicam brings the feel of a vintage camera to your phone. Pick a camera from the shelf, preview its look in the viewfinder, and capture photos with your favorite style. Each camera gives your photos a distinct character with film grain, soft fade, light leaks, vignettes and color effects. Photos are processed on your device and saved to Pictures/Hogicam. No account is needed.",
-    "vi": "Hogicam mang cảm giác cầm một chiếc máy ảnh hoài cổ vào điện thoại của bạn. Chọn máy trên kệ, xem trước màu ảnh trong khung ngắm rồi chụp theo phong cách mình thích. Mỗi kiểu máy tạo chất ảnh riêng bằng hạt phim, độ mờ, ánh sáng loé, viền tối và hiệu ứng màu. Ảnh được xử lý ngay trên thiết bị và lưu vào Pictures/Hogicam. Không cần tài khoản."
+    "en": "Hogicam brings the feel of a vintage camera to your phone. Pick a camera from the shelf, preview its look in the viewfinder, and capture photos with your favorite style. Explore 12 camera styles:",
+    "vi": "Hogicam mang đến cảm giác của một chiếc máy ảnh cổ điển cho điện thoại của bạn. Chọn một chiếc máy ảnh từ kệ, xem trước giao diện của nó trong khung ngắm và chụp ảnh với phong cách yêu thích của bạn. Khám phá 12 phong cách máy ảnh:"
   },
   "features": [
     {
-      "en": "Live film looks right in the viewfinder",
-      "vi": "Hiệu ứng phim hiển thị ngay trong khung ngắm"
+      "en": "Warm 35mm film tones, colorful toy cameras, and disposable cameras",
+      "vi": "Tông màu phim 35mm ấm áp, máy ảnh đồ chơi nhiều màu sắc và máy ảnh dùng một lần"
     },
     {
-      "en": "Photo and video, with the same grade on both",
-      "vi": "Chụp ảnh và quay video với cùng một tông màu"
+      "en": "Y2K digicams, DV camcorders, black-and-white looks, and pixel effects",
+      "vi": "Máy ảnh kỹ thuật số Y2K, máy quay DV, giao diện đen trắng và hiệu ứng pixel"
     },
     {
-      "en": "Instant prints, disposables, B&W and more",
-      "vi": "Ảnh lấy liền, máy dùng một lần, đen trắng và nhiều hơn nữa"
-    },
-    {
-      "en": "Fully offline: everything stays on your phone",
-      "vi": "Hoạt động offline: mọi thứ nằm trên máy bạn"
+      "en": "Instant photos with signature frames, plus more looks to try",
+      "vi": "Ảnh tức thì với khung hình đặc trưng, ​​cùng nhiều giao diện khác để thử"
     }
   ],
   "landscape": false,
@@ -61,8 +57,24 @@
     ]
   },
   "play_stats": {
-    "date": "2026-12-13",
-    "active_installs": 28,
+    "date": "2026-12-14",
+    "active_installs": 25,
     "total_installs": 0
+  },
+  "store_images": {
+    "icon": "https://play-lh.googleusercontent.com/kUcZv3aTv7_W1LAvTqW4o4coOgAbHwvxJZxQeYWRl-ENO3uxSOVlQBCPOFAeSXJ_1JxuImQATOCbwb7eJXnCYg",
+    "header": "https://play-lh.googleusercontent.com/J5ffn8YYiVGlaIL27lW9G117QjGsXq2BR9jDn_mMue19CdkjjvB0_SnXZ8ZtgHnB5khu_f5encz-YZsF0EyoxA",
+    "screenshots": [
+      "https://play-lh.googleusercontent.com/MBiWNYDEAZ52NH5UlRGNteoPohYATAAU2VHRKerDSTrArfP8tm_bQLtoJCq5z7ToJkBuJAmCk1JoVgkX34JX",
+      "https://play-lh.googleusercontent.com/7YFJSzJfPYsYkkEMoHa4wei9JrOPxgmvGmGzYZ-P2pqJvAQ4_t3L8ZqG8Frh5yHnyn58B7vYLDf2pzwC3_LL",
+      "https://play-lh.googleusercontent.com/F77_Cp4PANiIt_VGHTMjQ1GKnFRRqD6VSCP5ph4MZEX_uuvEAy6lng0a-kai-hn3F1u6a6UtY1M9YLVbdpwy",
+      "https://play-lh.googleusercontent.com/Li8iDV4MRAaEJN2sRLWLuxxbfC41Xxet9lmcns6mNGwSe2L3RTM6WA1Tv4bciGKmv_CgnjhprkV_9sPHdbu99oI"
+    ]
+  },
+  "installs": "50+",
+  "install_count": 54,
+  "note": {
+    "en": "Each camera gives your photos a distinct character with film grain, soft fade, light leaks, vignettes, and color effects. Toggle the date stamp, adjust the flash, and switch between the front and rear cameras as you shoot. Photos are processed on your device and saved to Pictures/Hogicam. No account is needed. Hogicam is available in English and Vietnamese.",
+    "vi": "Mỗi máy ảnh mang đến cho ảnh của bạn một đặc điểm riêng biệt với hiệu ứng hạt phim, hiệu ứng mờ mềm, rò rỉ ánh sáng, hiệu ứng viền ảnh và hiệu ứng màu sắc. Bật/tắt dấu thời gian, điều chỉnh đèn flash và chuyển đổi giữa camera trước và sau khi chụp. Ảnh được xử lý trên thiết bị của bạn và lưu vào thư mục Ảnh/Hogicam. Không cần tài khoản. Hogicam có sẵn bằng tiếng Anh và tiếng Việt."
   }
 }
