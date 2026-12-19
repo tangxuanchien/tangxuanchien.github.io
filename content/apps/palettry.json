@@ -2,7 +2,7 @@
   "name": "Palettry: Themes & Widgets",
   "short": "Palettry",
   "package": "com.txclabs.themewidget",
-  "status": "testing",
+  "status": "live",
   "order": 80,
   "play": {
     "track": "production",
@@ -79,5 +79,24 @@
     "date": "2026-12-15",
     "active_installs": 32,
     "total_installs": 0
-  }
+  },
+  "store_images": {
+    "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZDYbmp0bGJp_FrDiLKfd4BuVdbwwiacxQop2yuIOQ-NzwQlw9_kL02vy1tv_7R30c-pcMtG2D8JU_xGqIC7eYPWUQi-w",
+    "header": "https://play-lh.googleusercontent.com/pcsb/AEecphYl27HM024QD3tYD_HJ2vZ8MqDklil6ve5zT3OwUpbqmJkUYiHdnvV7w1Bh4xoNg80LYNoZMDdpCHg_yr425M7xZZb-tYY",
+    "screenshots": [
+      "https://play-lh.googleusercontent.com/pcsb/AEecphYFGFSKs5YYZqMVThKarQy0WsY_S0fAontf9vKipIvu7ytAHGufCkGNecKFR6vDiaQLB4wRGQUcBOz78WDHSVTDcCnBtek",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphbdDb5dDs4vEGmEsEy6pLjjKQUwSDW8no-WKIf_WJwWMg_O-e2Lh9DUxbWAWeyaK3BFzBt8KHlGdjwP8CLUGP0Hq4245jY",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphY39rKOfKKVmgI7QlrXKfuYNBMlvVDP7C5bEYgHVbL5Z1BdnqVpZuewd3amFUZWO8FCodWSN_b_aLZKs2UP_0BZZoKoKsSx",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphYa1yErPSQsUX_jiBQTr8_BY_djuZF_wB2oYlCQvSypvNvJo7TFwBlEehdpZQvMl3mMnf1HFQhvK7IaTgetfMuitY2TZMk",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphZLC1fwjPYiq3xAeFEBztycfR7g60MvXClpI0AnRiwkcyjP3D33mEOqdxZvZDz27BtpP2AwQFA5WiZhw3vacGs8AYw4y7QY",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphYFE2XO0yWBC0amk8xov8WIjq8kcx_6Nir002xgQf3nGadPymXmc11SWpPGtMw1KGAaaTpQJmEptxmaUcAvURkHb8G_mA"
+    ]
+  },
+  "installs": "10+",
+  "install_count": 33,
+  "category": {
+    "en": "Personalization",
+    "vi": "Cá nhân hóa"
+  },
+  "banner": "/assets/img/palettry/banner.webp"
 }
