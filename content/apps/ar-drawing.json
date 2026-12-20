@@ -16,7 +16,7 @@
     ]
   },
   "installs": "50+",
-  "install_count": 91,
+  "install_count": 96,
   "tagline": {
     "en": "Trace cartoons with your camera, learn step by step, draw on paper or phone.",
     "vi": "Dùng máy ảnh vẽ theo hình hoạt hình, học từng bước một, vẽ trên giấy hoặc điện thoại."
@@ -79,7 +79,7 @@
     "version_code": 4
   },
   "play_stats": {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "active_installs": 43,
     "total_installs": 0
   },
