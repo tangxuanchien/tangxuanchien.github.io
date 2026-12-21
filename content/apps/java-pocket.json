@@ -73,8 +73,8 @@
     "vi": "Khả năng tương thích của trò chơi có thể khác nhau. Java Pocket không bao gồm các tệp trò chơi; chỉ nhập các trò chơi mà bạn có quyền sử dụng."
   },
   "play_stats": {
-    "date": "2026-12-16",
-    "active_installs": 24,
+    "date": "2026-12-17",
+    "active_installs": 32,
     "total_installs": 0
   },
   "store_images": {
@@ -90,7 +90,7 @@
     ]
   },
   "installs": "100+",
-  "install_count": 104,
+  "install_count": 128,
   "category": {
     "en": "Entertainment",
     "vi": "Giải trí"

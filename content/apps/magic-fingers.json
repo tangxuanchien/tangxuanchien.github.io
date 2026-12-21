@@ -66,13 +66,13 @@
     ]
   },
   "play": {
-    "track": "closed",
-    "version": "1.0.0",
+    "track": "production",
+    "version": "5 (1.0.0)",
     "version_code": 5
   },
   "play_stats": {
-    "date": "2026-12-16",
-    "active_installs": 31,
+    "date": "2026-12-17",
+    "active_installs": 29,
     "total_installs": 0
   }
 }
