@@ -1,5 +1,5 @@
 {
-  "name": "BitArcade: GBA Emulator",
+  "name": "BitArcade: GBA & SNES Emulator",
   "short": "BitArcade",
   "package": "com.txclabs.gba",
   "status": "live",
@@ -9,49 +9,57 @@
     "vi": "Giải trí"
   },
   "tagline": {
-    "en": "Play GBA, Game Boy, Game Boy Color, and NES games. Your pocket arcade.",
-    "vi": "Chơi các game GBA, Game Boy, Game Boy Color và NES. Máy chơi game bỏ túi của bạn."
+    "en": "GBA, SNES, Genesis and Game Boy emulator. Play your own games, save anywhere.",
+    "vi": "Trình giả lập GBA, SNES, Genesis và Game Boy. Chơi game của riêng bạn, lưu game mọi lúc mọi nơi."
   },
   "about": {
-    "en": "Bring your retro game library to Android with BitArcade. Play Game Boy Advance, Game Boy, Game Boy Color, and NES games in one app. Import game files from your device, browse your library by console, and pick up where you left off. YOUR GAMES, TOGETHER",
-    "vi": "Mang bộ sưu tập game cổ điển của bạn lên Android với BitArcade. Chơi các game Game Boy Advance, Game Boy, Game Boy Color và NES trong cùng một ứng dụng. Nhập file game từ thiết bị của bạn, duyệt thư viện theo hệ máy và tiếp tục chơi từ nơi bạn đã dừng lại. TRÒ CHƠI CỦA BẠN, CÙNG NHAU"
+    "en": "Bring your retro game library to Android with BitArcade. Play Game Boy Advance, Game Boy Color, Game Boy and NES games for free. Unlock SNES and Sega Genesis / Mega Drive with Premium. Import game files from your device, browse your library by console, and pick up where you left off. YOUR GAMES, TOGETHER",
+    "vi": "Mang bộ sưu tập game cổ điển của bạn lên Android với BitArcade. Chơi game Game Boy Advance, Game Boy Color, Game Boy và NES miễn phí. Mở khóa SNES và Sega Genesis / Mega Drive với gói Premium. Nhập file game từ thiết bị của bạn, duyệt thư viện theo hệ máy và tiếp tục chơi từ nơi bạn đã dừng lại. TRÒ CHƠI CỦA BẠN, CÙNG NHAU"
   },
   "features": [
     {
-      "en": "Import supported .gba, .gb, .gbc, and .nes game files.",
-      "vi": "Nhập các file game .gba, .gb, .gbc và .nes được hỗ trợ."
+      "en": "Import supported .gba, .gb, .gbc, .nes, .sfc, .smc, .md, .gen and .smd game files (or a .zip holding one).",
+      "vi": "Import supported .gba, .gb, .gbc, .nes, .sfc, .smc, .md, .gen and .smd game files (or a .zip holding one)."
     },
     {
       "en": "Browse your collection by console.",
-      "vi": "Duyệt bộ sưu tập của bạn theo hệ máy."
+      "vi": "Browse your collection by console."
     },
     {
       "en": "Get started with built-in guides for adding games.",
-      "vi": "Bắt đầu với hướng dẫn tích hợp sẵn để thêm game."
+      "vi": "Get started with built-in guides for adding games."
     },
     {
       "en": "Keep your in-game saves on your device.",
-      "vi": "Giữ lại dữ liệu game đã lưu trên thiết bị của bạn."
+      "vi": "Keep your in-game saves on your device."
     },
     {
       "en": "Use Save State and Load State to return to a saved moment.",
-      "vi": "Sử dụng Lưu Trạng Thái và Tải Trạng Thái để quay lại trạng thái đã lưu."
+      "vi": "Use Save State and Load State to return to a saved moment."
     },
     {
       "en": "Enable auto save to continue when you reopen a game.",
-      "vi": "Bật tự động lưu để tiếp tục khi bạn mở lại game."
+      "vi": "Enable auto save to continue when you reopen a game."
     },
     {
-      "en": "Play with on-screen controls.",
-      "vi": "Chơi với các điều khiển trên màn hình."
+      "en": "Play with on-screen controls and a choice of console themes.",
+      "vi": "Play with on-screen controls and a choice of console themes."
     },
     {
       "en": "Switch between portrait and landscape.",
-      "vi": "Chuyển đổi giữa chế độ dọc và ngang."
+      "vi": "Switch between portrait and landscape."
     },
     {
       "en": "Adjust sound, volume, and frame skip in Settings.",
-      "vi": "Điều chỉnh âm thanh, âm lượng và bỏ qua khung hình trong Cài đặt."
+      "vi": "Adjust sound, volume, and frame skip in Settings."
+    },
+    {
+      "en": "Free: Game Boy Advance, Game Boy Color, Game Boy and NES.",
+      "vi": "Free: Game Boy Advance, Game Boy Color, Game Boy and NES."
+    },
+    {
+      "en": "Premium: SNES and Genesis / Mega Drive, all console themes, unlimited save slots, and no ads.",
+      "vi": "Premium: SNES and Genesis / Mega Drive, all console themes, unlimited save slots, and no ads."
     }
   ],
   "landscape": false,
@@ -66,7 +74,7 @@
   "privacy": "content/legal/bitarcade-privacy.html",
   "terms": "content/legal/bitarcade-terms.html",
   "store_images": {
-    "icon": "https://play-lh.googleusercontent.com/GXYB0wrTj5SGYLmg06MO79hzM2Q7q_W8k8qoi0R9eB49eTkz4fZeU-4clVs6F1X3k-G57J4fjnz-LvAX2RIttg",
+    "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphaRs-H4pVFci-TRPoVE8hTt2eAel0dAT2nwE8PEKf3uAhS50JSWp9Y1mj31FZ9_03sb7B4RsXXex0r0YPObGjdBOMj-Y-oh",
     "header": "https://play-lh.googleusercontent.com/uJwV3L9isQiVG5RzmTwV7uz6Nxk7IwqKeVxvSfZFEXiNSVEl4QRkNKve_HTYQO8fhQTJuIhWJ68DBxXZvHm-hw",
     "screenshots": [
       "https://play-lh.googleusercontent.com/1nKQe96Lccn53QN14Vmd3ZVZf4JteFt3sQ2B-xoWD0uNAV5-P96pJzeYGafjxt8WULgUHmtF079fisJi6QJUaA",
@@ -78,8 +86,8 @@
   "installs": "100+",
   "install_count": 227,
   "note": {
-    "en": "SAVE YOUR PROGRESS PLAY YOUR WAY DISCOVER HOMEBREW Explore the sample game collection and discover independently created homebrew games. BitArcade is an emulator. Commercial game ROMs are not included. Only import game files you have the right to use. BitArcade is an independent app and is not affiliated with or endorsed by Nintendo. All trademarks belong to their respective owners.",
-    "vi": "LƯU TIẾN TRÌNH CỦA BẠN CHƠI THEO CÁCH CỦA BẠN KHÁM PHÁ GAME TỰ LÀM Khám phá bộ sưu tập game mẫu và tìm hiểu các game tự làm do người dùng tạo ra. BitArcade là một trình giả lập. Không bao gồm các ROM game thương mại. Chỉ nhập các tập tin game mà bạn có quyền sử dụng. BitArcade là một ứng dụng độc lập và không liên kết hoặc được Nintendo chứng thực. Tất cả các nhãn hiệu thuộc về chủ sở hữu tương ứng."
+    "en": "SAVE YOUR PROGRESS PLAY YOUR WAY FREE AND PREMIUM DISCOVER HOMEBREW Explore the sample game collection and discover independently created homebrew games. BitArcade is an emulator. Commercial game ROMs are not included. Only import game files you have the right to use. BitArcade is an independent app and is not affiliated with or endorsed by Nintendo or Sega. All trademarks belong to their respective owners.",
+    "vi": "LƯU TIẾN TRÌNH CỦA BẠN MIỄN PHÍ VÀ CAO CẤP KHÁM PHÁ GAME TỰ LÀM Khám phá bộ sưu tập game mẫu và tìm hiểu các game tự làm do người dùng tạo ra. BitArcade là một trình giả lập. Không bao gồm các ROM game thương mại. Chỉ nhập các tệp game mà bạn có quyền sử dụng. BitArcade là một ứng dụng độc lập và không liên kết hoặc được Nintendo hay Sega chứng thực. Tất cả các nhãn hiệu thuộc về chủ sở hữu tương ứng."
   },
   "play": {
     "track": "production",
@@ -87,8 +95,8 @@
     "version_code": 8
   },
   "play_stats": {
-    "date": "2026-12-17",
-    "active_installs": 44,
+    "date": "2026-12-18",
+    "active_installs": 42,
     "total_installs": 0
   }
 }
