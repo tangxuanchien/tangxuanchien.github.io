@@ -9,57 +9,73 @@
     "vi": "Giải trí"
   },
   "tagline": {
-    "en": "GBA, SNES, Genesis and Game Boy emulator. Play your own games, save anywhere.",
-    "vi": "Trình giả lập GBA, SNES, Genesis và Game Boy. Chơi game của riêng bạn, lưu game mọi lúc mọi nơi."
+    "en": "GBA, SNES, Genesis & Game Boy emulator: 14 consoles with themes you design.",
+    "vi": "Trình giả lập GBA, SNES, Genesis & Game Boy: 14 hệ máy với các chủ đề do bạn tự thiết kế."
   },
   "about": {
-    "en": "Bring your retro game library to Android with BitArcade. Play Game Boy Advance, Game Boy Color, Game Boy and NES games for free. Unlock SNES and Sega Genesis / Mega Drive with Premium. Import game files from your device, browse your library by console, and pick up where you left off. YOUR GAMES, TOGETHER",
-    "vi": "Mang bộ sưu tập game cổ điển của bạn lên Android với BitArcade. Chơi game Game Boy Advance, Game Boy Color, Game Boy và NES miễn phí. Mở khóa SNES và Sega Genesis / Mega Drive với gói Premium. Nhập file game từ thiết bị của bạn, duyệt thư viện theo hệ máy và tiếp tục chơi từ nơi bạn đã dừng lại. TRÒ CHƠI CỦA BẠN, CÙNG NHAU"
+    "en": "Bring your retro games to Android with BitArcade: one app for 14 consoles, with a handheld you can design yourself. 14 CONSOLES, ALL FREE TO PLAY Game Boy Advance, Game Boy Color, Game Boy, NES, SNES, Sega Genesis / Mega Drive, Master System, Game Gear, SG-1000, Nintendo DS (buttons only, no touch screen yet), PlayStation (64-bit phones), Atari 2600, Atari 7800 and Neo Geo Pocket. MAKE IT YOURS",
+    "vi": "Mang những tựa game cổ điển của bạn lên Android với BitArcade: một ứng dụng cho 14 hệ máy chơi game, với thiết bị cầm tay do chính bạn thiết kế. 14 HỆ MÁY CHƠI GAME, TẤT CẢ ĐỀU MIỄN PHÍ Game Boy Advance, Game Boy Color, Game Boy, NES, SNES, Sega Genesis / Mega Drive, Master System, Game Gear, SG-1000, Nintendo DS (chỉ có nút bấm, chưa có màn hình cảm ứng), PlayStation (điện thoại 64-bit), Atari 2600, Atari 7800 và Neo Geo Pocket. TỰ TẠO NÓ RIÊNG CỦA BẠN"
   },
   "features": [
     {
-      "en": "Import supported .gba, .gb, .gbc, .nes, .sfc, .smc, .md, .gen and .smd game files (or a .zip holding one).",
-      "vi": "Import supported .gba, .gb, .gbc, .nes, .sfc, .smc, .md, .gen and .smd game files (or a .zip holding one)."
+      "en": "DIY Theme: choose a console and design its handheld.",
+      "vi": "DIY Theme: choose a console and design its handheld."
     },
     {
-      "en": "Browse your collection by console.",
-      "vi": "Browse your collection by console."
+      "en": "Move and resize the buttons, line them up on a grid and pick their colors.",
+      "vi": "Move and resize the buttons, line them up on a grid and pick their colors."
     },
     {
-      "en": "Get started with built-in guides for adding games.",
-      "vi": "Get started with built-in guides for adding games."
+      "en": "Use a background from the app or your own photo, and decorate it with stickers.",
+      "vi": "Use a background from the app or your own photo, and decorate it with stickers."
     },
     {
-      "en": "Keep your in-game saves on your device.",
-      "vi": "Keep your in-game saves on your device."
+      "en": "Or pick a ready-made console skin.",
+      "vi": "Or pick a ready-made console skin."
     },
     {
-      "en": "Use Save State and Load State to return to a saved moment.",
-      "vi": "Use Save State and Load State to return to a saved moment."
+      "en": "Play in portrait or landscape.",
+      "vi": "Play in portrait or landscape."
     },
     {
-      "en": "Enable auto save to continue when you reopen a game.",
-      "vi": "Enable auto save to continue when you reopen a game."
+      "en": "In-game saves stay on your device.",
+      "vi": "In-game saves stay on your device."
     },
     {
-      "en": "Play with on-screen controls and a choice of console themes.",
-      "vi": "Play with on-screen controls and a choice of console themes."
+      "en": "Save states let you return to any moment.",
+      "vi": "Save states let you return to any moment."
     },
     {
-      "en": "Switch between portrait and landscape.",
-      "vi": "Switch between portrait and landscape."
+      "en": "Turn on auto save to continue where you left off.",
+      "vi": "Turn on auto save to continue where you left off."
     },
     {
-      "en": "Adjust sound, volume, and frame skip in Settings.",
-      "vi": "Adjust sound, volume, and frame skip in Settings."
+      "en": "Fast forward through the slow parts.",
+      "vi": "Fast forward through the slow parts."
     },
     {
-      "en": "Free: Game Boy Advance, Game Boy Color, Game Boy and NES.",
-      "vi": "Free: Game Boy Advance, Game Boy Color, Game Boy and NES."
+      "en": "Import your own game files (.gba, .gbc, .gb, .nes, .sfc, .md and more, also inside .zip or .7z).",
+      "vi": "Import your own game files (.gba, .gbc, .gb, .nes, .sfc, .md and more, also inside .zip or .7z)."
     },
     {
-      "en": "Premium: SNES and Genesis / Mega Drive, all console themes, unlimited save slots, and no ads.",
-      "vi": "Premium: SNES and Genesis / Mega Drive, all console themes, unlimited save slots, and no ads."
+      "en": "Browse your library by console and keep your favorites.",
+      "vi": "Browse your library by console and keep your favorites."
+    },
+    {
+      "en": "New here? Download free homebrew Game Boy and NES games inside the app.",
+      "vi": "New here? Download free homebrew Game Boy and NES games inside the app."
+    },
+    {
+      "en": "Free: every console, 5 save states shared by all your games, 2 DIY themes, and skins you collect with the daily check-in. Ads are shown, and fast forward asks you to watch one.",
+      "vi": "Free: every console, 5 save states shared by all your games, 2 DIY themes, and skins you collect with the daily check-in. Ads are shown, and fast forward asks you to watch one."
+    },
+    {
+      "en": "Premium: unlimited save states and DIY themes, all console skins, fast forward any time and no ads.",
+      "vi": "Premium: unlimited save states and DIY themes, all console skins, fast forward any time and no ads."
+    },
+    {
+      "en": "Premium is a weekly or monthly subscription or a one-time lifetime purchase. New subscribers get a 3-day free trial on the monthly plan.",
+      "vi": "Premium is a weekly or monthly subscription or a one-time lifetime purchase. New subscribers get a 3-day free trial on the monthly plan."
     }
   ],
   "landscape": false,
@@ -69,34 +85,36 @@
     "/assets/img/bitarcade/shot-1.webp",
     "/assets/img/bitarcade/shot-2.webp",
     "/assets/img/bitarcade/shot-3.webp",
-    "/assets/img/bitarcade/shot-4.webp"
+    "/assets/img/bitarcade/shot-4.webp",
+    "/assets/img/bitarcade/shot-5.webp"
   ],
   "privacy": "content/legal/bitarcade-privacy.html",
   "terms": "content/legal/bitarcade-terms.html",
   "store_images": {
     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphaRs-H4pVFci-TRPoVE8hTt2eAel0dAT2nwE8PEKf3uAhS50JSWp9Y1mj31FZ9_03sb7B4RsXXex0r0YPObGjdBOMj-Y-oh",
-    "header": "https://play-lh.googleusercontent.com/uJwV3L9isQiVG5RzmTwV7uz6Nxk7IwqKeVxvSfZFEXiNSVEl4QRkNKve_HTYQO8fhQTJuIhWJ68DBxXZvHm-hw",
+    "header": "https://play-lh.googleusercontent.com/pcsb/AEecphYlEirK-tkhpx3S5hJ1h0X6mRmwyPLzEEGC_GhjtiEihj_72AWycxBt8vHrqchqK4SXJ-ShiQxG9NoRWE6oFPF0fL1MQFo8",
     "screenshots": [
-      "https://play-lh.googleusercontent.com/1nKQe96Lccn53QN14Vmd3ZVZf4JteFt3sQ2B-xoWD0uNAV5-P96pJzeYGafjxt8WULgUHmtF079fisJi6QJUaA",
-      "https://play-lh.googleusercontent.com/Dfeh-xR5CLC6Em5OlAEBPn4yhr_0FXwTEZ4El7XeIQhSKdvhtf-42yomlJF3hTByOf-uhJTcmYCSz7CRdiIlb5w",
-      "https://play-lh.googleusercontent.com/OjjWQKiUhabw0eh9b0HL-HCiZ0KDrFahGhYs7F0u6p3oassTSdHNiIOCsWPHWtBm04h8HWJi4hTQ-kMG-CT7OQ",
-      "https://play-lh.googleusercontent.com/2wGBn4ZszSZLb_tbHBkzHUrMVikro6nEtEsOTu0YN41MhlXn3cBfokz8LmE7Z4ZdKdmezjBZlShi3yL2FfMy"
+      "https://play-lh.googleusercontent.com/pcsb/AEecphYNz0jKh8UyrbZO-NuC1KNRMFPWhUAsd3NPvc0mseGbifKBEHbzT8ywygfzXXaAd61JoRKu3jsjUCDfS6llAPySReIK0w",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphY9QtEVCZ_m-20b5SvXNqPa0msynTIk1NX_dXVn4ENIqahE7Ygbo1s4M8H_XJcyftMCLodgmsYLh4v1g-Kdq1a9lEdWv_ZM",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphb4__C2I0k8WT-i0qiibU0FeB6qk5-7tV0tncqtF4vEpJSy0567G-tEDQtvHBTCtpvf_GmfLD7UAVKtRkvxjC1u62gQm9A",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphYAjqNTbVbO9wY2oxLI3aiIc8cwFAfG3lFhS7dhPvqWK3CL5Pg5ff8UWG0TLpBfQmJTGtIPMxiYv88Sayf22KF_3JcM5A",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphZC6ECV-jW3hwLOS4oVskjw9jQI7dne3pQKlV34NOI-yG5MKwxek4GRi8U50ZzdTy0ZKk-GcvVVpLi-IJDfcgpLp7DMDUtb"
     ]
   },
   "installs": "100+",
-  "install_count": 227,
+  "install_count": 232,
   "note": {
-    "en": "SAVE YOUR PROGRESS PLAY YOUR WAY FREE AND PREMIUM DISCOVER HOMEBREW Explore the sample game collection and discover independently created homebrew games. BitArcade is an emulator. Commercial game ROMs are not included. Only import game files you have the right to use. BitArcade is an independent app and is not affiliated with or endorsed by Nintendo or Sega. All trademarks belong to their respective owners.",
-    "vi": "LƯU TIẾN TRÌNH CỦA BẠN MIỄN PHÍ VÀ CAO CẤP KHÁM PHÁ GAME TỰ LÀM Khám phá bộ sưu tập game mẫu và tìm hiểu các game tự làm do người dùng tạo ra. BitArcade là một trình giả lập. Không bao gồm các ROM game thương mại. Chỉ nhập các tệp game mà bạn có quyền sử dụng. BitArcade là một ứng dụng độc lập và không liên kết hoặc được Nintendo hay Sega chứng thực. Tất cả các nhãn hiệu thuộc về chủ sở hữu tương ứng."
+    "en": "SAVE YOUR PROGRESS YOUR GAMES, TOGETHER FREE AND PREMIUM BitArcade is an emulator. Commercial games are not included. Only use game files you have the right to use. BitArcade is an independent app and is not affiliated with or endorsed by Nintendo, Sega, Sony, Atari or SNK. All trademarks belong to their owners.",
+    "vi": "LƯU TIẾN TRÌNH CHƠI GAME TRÒ CHƠI CỦA BẠN, CÙNG NHAU MIỄN PHÍ VÀ CAO CẤP BitArcade là một trình giả lập. Không bao gồm các trò chơi thương mại. Chỉ sử dụng các tệp trò chơi mà bạn có quyền sử dụng. BitArcade là một ứng dụng độc lập và không liên kết hoặc được Nintendo, Sega, Sony, Atari hoặc SNK chứng thực. Tất cả các nhãn hiệu thuộc về chủ sở hữu của chúng."
   },
   "play": {
     "track": "production",
-    "version": "8 (1.1.2)",
-    "version_code": 8
+    "version": "1.2.0",
+    "version_code": 9
   },
   "play_stats": {
-    "date": "2026-12-18",
-    "active_installs": 42,
+    "date": "2026-12-19",
+    "active_installs": 41,
     "total_installs": 0,
     "subscribers": 1,
     "new_subscriptions": 0,
