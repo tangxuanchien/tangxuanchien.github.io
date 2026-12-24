@@ -20,9 +20,9 @@
   "privacy": "content/legal/markly-privacy.html",
   "terms": "content/legal/markly-terms.html",
   "play": {
-    "track": "internal",
-    "version": "1.0.0",
-    "version_code": 1
+    "track": "closed",
+    "version": "2 (1.0.1)",
+    "version_code": 2
   },
   "banner": "/assets/img/markly/banner.webp",
   "screenshots": [
