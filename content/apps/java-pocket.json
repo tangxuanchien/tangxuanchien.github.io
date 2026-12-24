@@ -6,8 +6,8 @@
   "order": 70,
   "play": {
     "track": "production",
-    "version": "2 (1.0.0)",
-    "version_code": 2
+    "version": "4 (1.0.0)",
+    "version_code": 4
   },
   "icon": "/assets/img/java-pocket/icon.webp",
   "banner": "/assets/img/java-pocket/banner.webp",
@@ -101,8 +101,8 @@
     "vi": "CHƠI GAME .JAR CỦA RIÊNG BẠN ĐIỀU KHIỂN BÀN PHÍM THỰC TẾ Các phím mềm, phím điều hướng D-pad, phím số, phím sao và phím thăng, được bố trí giống như trên điện thoại mà các game này được thiết kế. MIỄN PHÍ VÀ CAO CẤP Java Pocket có phiên bản miễn phí kèm quảng cáo. Phiên bản miễn phí có thể lưu tối đa 5 game và 5 slot. Phiên bản cao cấp loại bỏ quảng cáo và cả hai giới hạn này, dưới dạng đăng ký hàng tuần hoặc hàng tháng hoặc mua một lần trọn đời. Đăng ký sẽ tự động gia hạn cho đến khi bị hủy trên Google Play. LƯU Ý"
   },
   "play_stats": {
-    "date": "2026-12-19",
-    "active_installs": 47,
+    "date": "2026-12-20",
+    "active_installs": 66,
     "total_installs": 0
   },
   "store_images": {

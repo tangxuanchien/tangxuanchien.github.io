@@ -13,10 +13,89 @@
     "vi": "Đọc, ký, chú thích, ghép và quét PDF. Không quảng cáo, không cần tài khoản."
   },
   "about": {
-    "en": "Markly is a simple PDF reader and editor that works on your phone. Documents are processed on your device and are not uploaded.",
-    "vi": "Markly là ứng dụng đọc và sửa PDF gọn nhẹ ngay trên điện thoại. Tài liệu được xử lý trên máy, không tải lên đâu cả."
+    "en": "Markly is a simple PDF reader and editor that works on your phone. No ads and no sign-up. READ",
+    "vi": "Markly là ứng dụng đọc và sửa PDF gọn nhẹ ngay trên điện thoại. Không quảng cáo, không cần đăng ký. ĐỌC"
   },
-  "icon": "/assets/img/markly/icon.png",
+  "icon": "/assets/img/markly/icon.webp",
   "privacy": "content/legal/markly-privacy.html",
-  "terms": "content/legal/markly-terms.html"
+  "terms": "content/legal/markly-terms.html",
+  "play": {
+    "track": "internal",
+    "version": "1.0.0",
+    "version_code": 1
+  },
+  "banner": "/assets/img/markly/banner.webp",
+  "screenshots": [
+    "/assets/img/markly/shot-1.webp",
+    "/assets/img/markly/shot-2.webp",
+    "/assets/img/markly/shot-3.webp",
+    "/assets/img/markly/shot-4.webp",
+    "/assets/img/markly/shot-5.webp"
+  ],
+  "landscape": false,
+  "play_images": {
+    "icon": "c956b70654aad4438fa9c39906f42e3f7db57856",
+    "header": "d853700097e7f24f0b363dcac4246181b6813c5d",
+    "screenshots": [
+      "21fd678ba4697d161eca142b1da33133c4e48dc8",
+      "8e114f2d8c40334aa206de438a533404172e444a",
+      "22f24c1b3c609f6a514927d769fbf6572ae7ca27",
+      "db90f3a943ec4133e082ab9d224054dabedb271e",
+      "430d6113c6fa29d521274cc7331ac647a769e8bf"
+    ]
+  },
+  "features": [
+    {
+      "en": "Open PDF, TXT and image files",
+      "vi": "Mở PDF, TXT và ảnh"
+    },
+    {
+      "en": "Search inside a document, jump to a page, reflow text, night reading",
+      "vi": "Tìm trong file, nhảy trang, xem dạng chữ chảy, đọc ban đêm"
+    },
+    {
+      "en": "Highlight, underline, strike through and draw",
+      "vi": "Tô nổi, gạch chân, gạch ngang, vẽ tay"
+    },
+    {
+      "en": "Draw your signature once and place it on any page",
+      "vi": "Vẽ chữ ký một lần, đặt lên trang bất kỳ"
+    },
+    {
+      "en": "Type text anywhere on a page",
+      "vi": "Gõ chữ lên trang"
+    },
+    {
+      "en": "Merge and split PDFs",
+      "vi": "Ghép và tách PDF"
+    },
+    {
+      "en": "Reorder, rotate and delete pages",
+      "vi": "Đổi thứ tự, xoay, xóa trang"
+    },
+    {
+      "en": "Compress large PDFs",
+      "vi": "Nén file PDF lớn"
+    },
+    {
+      "en": "Protect a PDF with a password, or remove one you already know",
+      "vi": "Đặt mật khẩu cho PDF, hoặc gỡ mật khẩu mà bạn đã biết"
+    },
+    {
+      "en": "Recycle bin for deleted files",
+      "vi": "Thùng rác cho file đã xóa"
+    },
+    {
+      "en": "Scan paper to PDF",
+      "vi": "Quét giấy thành PDF"
+    },
+    {
+      "en": "Images to PDF, PDF to images, text to PDF",
+      "vi": "Ảnh sang PDF, PDF sang ảnh, văn bản sang PDF"
+    }
+  ],
+  "note": {
+    "en": "MARK UP ORGANISE CONVERT MARKLY PRO (optional) Reading, marking up, scanning and converting are free. Sign, merge, split, compress, set password and remove password are Pro tools: try each one once for free, then subscribe weekly or monthly, or buy lifetime access once. Subscriptions renew automatically until you cancel in Google Play. PRIVATE BY DESIGN Your documents are processed on your device and are not uploaded. Markly asks for no storage, camera or location permission: you pick the files you want to open. Scanning uses Google Play services.",
+    "vi": "ĐÁNH DẤU SẮP XẾP CHUYỂN ĐỔI MARKLY PRO (không bắt buộc) Đọc, đánh dấu, quét và chuyển đổi miễn phí. Ký, ghép, tách, nén, đặt và gỡ mật khẩu là công cụ Pro: mỗi công cụ được thử miễn phí một lần, sau đó đăng ký theo tuần, theo tháng, hoặc mua trọn đời một lần. Gói đăng ký tự gia hạn cho tới khi bạn hủy trong Google Play. RIÊNG TƯ Tài liệu được xử lý trên máy, không tải lên đâu cả. App không xin quyền bộ nhớ, camera hay vị trí: bạn tự chọn file muốn mở. Tính năng quét dùng Google Play services."
+  }
 }
