@@ -34,5 +34,9 @@
   "com.txclabs.magic.fingers": {
     "short": "Magic Fingers",
     "icon": "/assets/img/magic-fingers/icon.webp"
+  },
+  "vn.txclabs.pdf": {
+    "short": "Markly",
+    "icon": "/assets/img/markly/icon.png"
   }
 }

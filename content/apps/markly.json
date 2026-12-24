@@ -1,0 +1,22 @@
+{
+  "name": "PDF Reader: Markly",
+  "short": "Markly",
+  "package": "vn.txclabs.pdf",
+  "status": "testing",
+  "order": 110,
+  "category": {
+    "en": "Productivity",
+    "vi": "Năng suất"
+  },
+  "tagline": {
+    "en": "Read, annotate, scan, sign and merge PDFs. No ads, no account.",
+    "vi": "Đọc, ký, chú thích, ghép và quét PDF. Không quảng cáo, không cần tài khoản."
+  },
+  "about": {
+    "en": "Markly is a simple PDF reader and editor that works on your phone. Documents are processed on your device and are not uploaded.",
+    "vi": "Markly là ứng dụng đọc và sửa PDF gọn nhẹ ngay trên điện thoại. Tài liệu được xử lý trên máy, không tải lên đâu cả."
+  },
+  "icon": "/assets/img/markly/icon.png",
+  "privacy": "content/legal/markly-privacy.html",
+  "terms": "content/legal/markly-terms.html"
+}
