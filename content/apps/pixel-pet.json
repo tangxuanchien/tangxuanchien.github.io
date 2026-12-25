@@ -1,0 +1,37 @@
+{
+  "name": "Pixel Pet",
+  "short": "Pixel Pet",
+  "platform": "windows",
+  "status": "testing",
+  "order": 130,
+  "version": "0.3.1",
+  "requires": "Windows 10/11",
+  "category": {
+    "en": "Entertainment",
+    "vi": "Giải trí"
+  },
+  "tagline": {
+    "en": "A pixel pet that lives on your Windows desktop, right above the taskbar.",
+    "vi": "Pet pixel chạy trên desktop Windows, ngay phía trên taskbar."
+  },
+  "about": {
+    "en": "Pixel Pet wanders along your taskbar and climbs your windows. Earn coins by focusing, spend them on new pets, decorations and scenes, and welcome visitors to your garden.",
+    "vi": "Pixel Pet dạo trên taskbar và leo lên các cửa sổ của bạn. Bạn kiếm xu bằng cách tập trung làm việc, dùng xu mở thú mới, đồ trang trí và bối cảnh, rồi đón khách ghé thăm khu vườn."
+  },
+  "features": [
+    {
+      "en": "Dozens of pets, 10 scenes and 18 visitors",
+      "vi": "Hàng chục nhân vật, 10 bối cảnh và 18 khách ghé"
+    },
+    {
+      "en": "Send notes and .petgift gifts to friends",
+      "vi": "Gửi lời nhắn và file quà .petgift cho bạn bè"
+    },
+    {
+      "en": "Runs on your PC, no account needed",
+      "vi": "Chạy trên máy, không cần tài khoản"
+    }
+  ],
+  "icon": "/assets/img/pixel-pet/icon.webp",
+  "privacy": "content/legal/pixel-pet-privacy.html"
+}
