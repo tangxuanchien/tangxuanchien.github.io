@@ -1,0 +1,101 @@
+{
+  "name": "Chess Island: Chess Adventure",
+  "short": "Chess Island",
+  "package": "com.chessisland.game",
+  "status": "testing",
+  "order": 120,
+  "play": {
+    "track": "closed",
+    "version": "3 (0.7.0)",
+    "version_code": 3
+  },
+  "icon": "/assets/img/chess-island/icon.webp",
+  "banner": "/assets/img/chess-island/banner.webp",
+  "screenshots": [
+    "/assets/img/chess-island/shot-1.webp",
+    "/assets/img/chess-island/shot-2.webp",
+    "/assets/img/chess-island/shot-3.webp",
+    "/assets/img/chess-island/shot-4.webp",
+    "/assets/img/chess-island/shot-5.webp",
+    "/assets/img/chess-island/shot-6.webp",
+    "/assets/img/chess-island/shot-7.webp",
+    "/assets/img/chess-island/shot-8.webp"
+  ],
+  "landscape": true,
+  "play_images": {
+    "icon": "b218d2c8b3f4aeabf0ecf4b250948414116fbc1d",
+    "header": "2193a327357559bcec455d6d28275992718704bf",
+    "screenshots": [
+      "5ec3942f1d28d4588e95c91c5b896a363538320a",
+      "1f1cbfe1d55df680b20073bd60ac5314f819250b",
+      "a8681cd0fd143f53fb150c74acdb30fe693dd5c9",
+      "1c252d6b9ad31609f6314a6b3cc86b8d96f4f78d",
+      "9b2b3907f08b79135d038d183adc319f771a69e6",
+      "19042f565cca7cb19a312f66c7c751c4bfbc3158",
+      "0f51b82f83bc1de8c683aae0f4360c29b9d490f7",
+      "d5cefe919240b23b9a820c7a5bcf1a1c3ffe0fb4"
+    ]
+  },
+  "tagline": {
+    "en": "Chess across 5 magical 3D islands. Beat the bosses, unlock boards and sets.",
+    "vi": "Cờ vua 3D qua 5 hòn đảo kỳ ảo. Thắng chủ vùng, mở bàn cờ và bộ quân mới."
+  },
+  "about": {
+    "en": "Chess Island turns chess into an adventure. Explore five hand-crafted 3D islands, play real chess against the island's guardians, and unlock new boards and piece sets as you go. ADVENTURE MODE",
+    "vi": "Chess Island biến cờ vua thành một cuộc phiêu lưu. Khám phá năm hòn đảo 3D, đấu cờ thật với các chủ vùng và mở thêm bàn cờ, bộ quân mới trên đường đi. CHẾ ĐỘ PHIÊU LƯU"
+  },
+  "features": [
+    {
+      "en": "Travel from the Starter Island to Mushroom, Desert, Ice and Fire islands.",
+      "vi": "Đi từ Đảo Khởi đầu tới Đảo Nấm, Sa mạc, Băng và Lửa."
+    },
+    {
+      "en": "Each island has its own challengers and a boss. Beat them to open the gate to the next land.",
+      "vi": "Mỗi đảo có các đối thủ riêng và một chủ vùng. Thắng để mở cổng sang vùng kế tiếp."
+    },
+    {
+      "en": "Earn stars and coins for every win. Three difficulty levels per challenge.",
+      "vi": "Mỗi ván thắng được sao và xu. Mỗi thử thách có ba mức khó."
+    },
+    {
+      "en": "Stuck on a hard opponent? After a few losses the game quietly eases the opponent so you can keep progressing.",
+      "vi": "Thua liên tiếp, đối thủ sẽ nương tay để bạn tiếp tục tiến lên."
+    },
+    {
+      "en": "Pick any of 11 characters, from beginners (Elo 150) to masters (Elo 1660).",
+      "vi": "Chọn một trong 11 nhân vật, từ người mới (Elo 150) đến cao thủ (Elo 1660)."
+    },
+    {
+      "en": "Choose your colour and time control, with or without a clock.",
+      "vi": "Chọn màu quân và thời gian, có thể chơi không đồng hồ."
+    },
+    {
+      "en": "Pass-and-play with a friend. The board turns after every move, with clocks, undo by agreement and resign.",
+      "vi": "Chơi với bạn bè trên cùng một máy. Bàn xoay sau mỗi nước, có đồng hồ, đi lại khi cả hai đồng ý và xin thua."
+    },
+    {
+      "en": "A 3D board in the middle of every island. Rotate and zoom to see the position your way.",
+      "vi": "Bàn cờ 3D giữa mỗi hòn đảo. Xoay và phóng to để nhìn thế cờ theo ý bạn."
+    },
+    {
+      "en": "Many piece sets and boards to collect: marble, carved stone, and themed boards for every island.",
+      "vi": "Nhiều bộ quân và bàn cờ để sưu tầm: đá cẩm thạch, đá chạm khắc và bàn theo chủ đề từng đảo."
+    },
+    {
+      "en": "Hints and undo when you need help, and a replay of every game.",
+      "vi": "Có gợi ý, đi lại và xem lại ván."
+    },
+    {
+      "en": "No account needed. Your progress is saved on your device.",
+      "vi": "Không cần tài khoản. Tiến độ lưu ngay trên máy."
+    },
+    {
+      "en": "No ads. Optional coin packs and an unlock-everything purchase, never required to finish the adventure.",
+      "vi": "Không quảng cáo. Gói xu và mở khoá tất cả chỉ là tuỳ chọn, không bắt buộc để phá đảo."
+    }
+  ],
+  "note": {
+    "en": "PLAY CHARACTERS 2 PLAYERS ON ONE DEVICE BEAUTIFUL 3D CHESS FAIR AND SIMPLE Available in English and Tiếng Việt. Questions or feedback: tangxuanchien511@gmail.com",
+    "vi": "ĐẤU NHÂN VẬT 2 NGƯỜI CHUNG MỘT MÁY CỜ VUA 3D ĐẸP MẮT ĐƠN GIẢN, CÔNG BẰNG Có tiếng Anh và tiếng Việt. Góp ý, hỗ trợ: tangxuanchien511@gmail.com"
+  }
+}

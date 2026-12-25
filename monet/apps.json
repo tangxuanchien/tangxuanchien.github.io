@@ -38,5 +38,9 @@
   "vn.txclabs.pdf": {
     "short": "Markly",
     "icon": "/assets/img/markly/icon.webp"
+  },
+  "com.chessisland.game": {
+    "short": "Chess Island",
+    "icon": "/assets/img/chess-island/icon.webp"
   }
 }
