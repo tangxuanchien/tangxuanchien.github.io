@@ -364,20 +364,57 @@ def home_card(a) -> str:
             f'<strong>{esc(a["short"])}</strong><span title="{PLAT_NAME[plat(a)]}">{PLAT_ICON[plat(a)]}</span>{badge}</span></a></li>')
 
 
+# Coffee supporters shown on the home page, newest first. Only add a name the sender asked to show:
+# [{"name": "Minh", "cups": 3, "message": "..."}]  in content/supporters.json
+CUPS = (1, 3, 5)  # one cup = 1 USD
+CUP_SVG = (
+    '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#ffc439"/>'
+    '<path d="M17 28h25v11a10 10 0 0 1-10 10h-5a10 10 0 0 1-10-10z" fill="#fff" stroke="#171a2b" stroke-width="3" stroke-linejoin="round"/>'
+    '<path d="M42 31h3a6 6 0 0 1 0 12h-4M24 13c-3 4 3 5 0 9M34 13c-3 4 3 5 0 9" fill="none" stroke="#171a2b" stroke-width="3" stroke-linecap="round"/></svg>')
+
+
+def supporters() -> str:
+    import json
+    f = ROOT / "content" / "supporters.json"
+    people = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+    if not people:
+        return f'<p class="lu-first">{t(("Be the first one.", "Hãy là người đầu tiên."))}</p>'
+    rows = ""
+    for p in people:
+        n = int(p.get("cups") or 1)
+        msg = f'<p>{esc(p["message"])}</p>' if p.get("message") else ""
+        rows += (f'<li><i>{esc(p["name"][:1].upper())}</i><div><b>{esc(p["name"])}</b> '
+                 f'{t((f"bought {n} cup" + ("s" if n > 1 else ""), f"mời {n} ly"))}{msg}</div></li>')
+    return f"<ul>{rows}</ul>"
+
+
 def home_coffee() -> str:
     qr, paypal = exists(VIETQR), PAYPAL_URL
     if not (qr or paypal):
         return ""
-    ways = ""
-    if qr:
-        ways += (f'<div class="lu-way"><h3>{t(("Bank transfer (Vietnam)", "Chuyển khoản (Việt Nam)"))}</h3>'
-                 f'<img class="lu-qr" src="{VIETQR}" alt="VietQR" loading="lazy"></div>')
+    cards = ""
     if paypal:
-        ways += (f'<div class="lu-way"><h3>Visa / Mastercard</h3><div class="lu-cup" aria-hidden="true">☕</div>'
-                 f'<a class="lu-pill dark" href="{esc(paypal)}" target="_blank" rel="noopener">{t(("Pay with PayPal", "Trả qua PayPal"))}</a></div>')
+        def cup_label(n):
+            return t((f"{n} cup" + ("s" if n > 1 else ""), f"{n} ly"))
+
+        chips = "".join(f'<button type="button" data-v="{n}" aria-pressed="{"true" if n == CUPS[0] else "false"}">'
+                        f'☕ {cup_label(n)}<em>${n}</em></button>' for n in CUPS)
+        buttons = "".join(
+            f'<a class="cf-pay" data-v="{n}" href="{esc(paypal)}/{n}USD" target="_blank" rel="noopener"{"" if n == CUPS[0] else " hidden"}>'
+            f'{t((f"Send ${n} with PayPal", f"Mời {n} ly (${n}) qua PayPal"))}</a>' for n in CUPS)
+        cards += (f'<div class="cf"><div class="cf-head">{CUP_SVG}<div><h3>{t(("Support TXC Labs", "Ủng hộ TXC Labs"))}</h3>'
+                  f'<p>{t(("Sent through PayPal", "Gửi qua PayPal"))}</p></div></div>'
+                  f'<div class="cf-amt" role="group" aria-label="Cups">{chips}</div>{buttons}</div>')
+    if qr:
+        cards += (f'<div class="cf cf-bank"><h3>{t(("Bank transfer (Vietnam)", "Chuyển khoản (Việt Nam)"))}</h3>'
+                  f'<img class="lu-qr" src="{VIETQR}?v={asset_version(VIETQR.lstrip("/"))}" alt="VietQR" width="220" height="220" loading="lazy">'
+                  f'<small>{t(("Scan with your banking app", "Quét bằng app ngân hàng"))}</small></div>')
+    hint = t(("Want your name here? Add it with a message to your payment, or email us.",
+              "Muốn hiện tên? Ghi tên và lời nhắn khi gửi tiền, hoặc email cho chúng tôi."))
     return (f'<section class="lu-coffee rv" id="coffee"><h2>{t(("Buy us a coffee", "Mời chúng tôi ly cà phê"))}</h2>'
             f'<p>{t(("Enjoying an app? Help us keep building.", "Thích app nào đó? Tiếp sức để chúng tôi làm tiếp."))}</p>'
-            f'<div class="lu-ways">{ways}</div></section>')
+            f'<div class="lu-ways">{cards}</div>'
+            f'<div class="cf sp"><h3>{t(("Coffee supporters", "Người đã mời cà phê"))}</h3>{supporters()}<small>{hint}</small></div></section>')
 
 
 def home() -> str:

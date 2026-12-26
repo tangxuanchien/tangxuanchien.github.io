@@ -9,6 +9,14 @@
     });
   });
 
+  var cups = document.querySelectorAll('.cf-amt button');
+  cups.forEach(function (b) {
+    b.addEventListener('click', function () {
+      cups.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      document.querySelectorAll('.cf-pay').forEach(function (a) { a.hidden = a.dataset.v !== b.dataset.v; });
+    });
+  });
+
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.querySelectorAll('.lu-grid a').forEach(function (a) {
     a.addEventListener('pointermove', function (e) {

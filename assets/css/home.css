@@ -121,5 +121,26 @@ body { overflow-x: hidden; }
 .lu-foot p { margin-top: 10px; }
 .lu-foot a:hover { color: var(--accent); }
 .lu-n .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-img.lu-qr { border: 0; padding: 0; background: #fff; object-fit: contain; }
 @media (max-width: 800px) { .lu-state h1 .l1 { padding-left: 0; } }
+
+/* Coffee: amount card, bank QR card and the supporters list. */
+.lu-coffee .lu-ways { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 14px; }
+.lu-coffee .cf { flex: 0 1 420px; width: 100%; box-sizing: border-box; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px; text-align: left; }
+.lu-coffee .cf-bank { text-align: center; }
+.lu-coffee .cf h3 { margin: 0; font-size: 17px; }
+.lu-coffee .cf small { display: block; text-align: center; margin-top: 10px; color: var(--muted); font-size: 12px; }
+.cf-head { display: flex; gap: 14px; align-items: center; margin-bottom: 18px; }
+.cf-head svg { width: 52px; height: 52px; flex: none; }
+.lu-coffee .cf-head p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+.cf-amt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.cf-amt button { font: inherit; font-weight: 800; padding: 12px 0; border-radius: 12px; border: 1px solid var(--line); background: var(--chip); color: var(--fg); cursor: pointer; }
+.cf-amt button[aria-pressed="true"] { border-color: #ffc439; background: #ffc43922; }
+.cf-amt em { display: block; font-style: normal; font-weight: 500; font-size: 12px; color: var(--muted); }
+.cf-pay { display: block; text-align: center; font-weight: 800; padding: 14px; border-radius: 99px; background: #ffc439; color: #111; text-decoration: none; }
+.lu-coffee img.lu-qr { display: block; width: 220px; max-width: 100%; height: auto; margin: 14px auto 0; padding: 0; border: 0; border-radius: 16px; background: #fff; }
+.lu-coffee .sp { max-width: 854px; margin: 14px auto 0; }
+.sp ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.sp li { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.sp i { width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #ffc43933; font-style: normal; font-weight: 800; }
+.lu-coffee .sp li p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.lu-coffee .sp .lu-first { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
