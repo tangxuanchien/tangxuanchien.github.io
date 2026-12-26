@@ -1,0 +1,52 @@
+{
+  "name": "Nibble – Custom Cursors",
+  "short": "Nibble",
+  "platform": "chrome",
+  "status": "testing",
+  "order": 150,
+  "version": "1.0.0",
+  "fact": {
+    "value": "126",
+    "label": {
+      "en": "cursors",
+      "vi": "con trỏ"
+    }
+  },
+  "category": {
+    "en": "Personalization",
+    "vi": "Cá nhân hoá"
+  },
+  "tagline": {
+    "en": "Replace the plain mouse pointer with one you actually like.",
+    "vi": "Thay con trỏ chuột mặc định bằng con trỏ bạn thật sự thích."
+  },
+  "about": {
+    "en": "126 cursors in 21 themes: cute, weird, dark, shiny and more. Add pets that follow your mouse, trails, click effects and sounds, or use your own image. All effects are off until you turn them on.",
+    "vi": "126 con trỏ trong 21 chủ đề: dễ thương, kỳ quặc, rùng rợn, lấp lánh và nhiều hơn. Có thú nhỏ chạy theo chuột, vệt chuột, hiệu ứng và âm thanh nhấp, hoặc dùng ảnh riêng của bạn. Mọi hiệu ứng đều tắt sẵn."
+  },
+  "features": [
+    {
+      "en": "Size from 20 to 96 px, set the click point for your own image",
+      "vi": "Cỡ từ 20 đến 96 px, đặt điểm nhấp cho ảnh riêng"
+    },
+    {
+      "en": "Turn it off for a single site with one switch",
+      "vi": "Tắt riêng từng trang bằng một nút"
+    },
+    {
+      "en": "Only asks to save settings, no tracking",
+      "vi": "Chỉ xin quyền lưu cài đặt, không theo dõi"
+    }
+  ],
+  "icon": "/assets/img/nibble-cursors/icon.webp",
+  "banner": "/assets/img/nibble-cursors/banner.webp",
+  "screenshots": [
+    "/assets/img/nibble-cursors/shot-1.webp",
+    "/assets/img/nibble-cursors/shot-2.webp",
+    "/assets/img/nibble-cursors/shot-3.webp",
+    "/assets/img/nibble-cursors/shot-4.webp",
+    "/assets/img/nibble-cursors/shot-5.webp"
+  ],
+  "landscape": true,
+  "privacy": "content/legal/nibble-cursors-privacy.html"
+}

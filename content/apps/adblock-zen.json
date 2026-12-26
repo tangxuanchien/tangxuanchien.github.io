@@ -1,0 +1,45 @@
+{
+  "name": "Adblock Zen",
+  "short": "Adblock Zen",
+  "platform": "chrome",
+  "status": "testing",
+  "order": 140,
+  "version": "0.1.0",
+  "category": {
+    "en": "Privacy & Security",
+    "vi": "Riêng tư & bảo mật"
+  },
+  "tagline": {
+    "en": "Clears banners, popups and YouTube ads, with extra rules for Vietnamese sites.",
+    "vi": "Dọn banner, popup và quảng cáo YouTube, có luật riêng cho web Việt."
+  },
+  "about": {
+    "en": "Adblock Zen clears the clutter from web pages so you can read, watch and click in peace. It removes banners and the empty boxes they leave behind, stops popups and tabs that open by themselves, skips ads in YouTube videos, and adds its own rules for Vietnamese news sites. No account, no tracking: blocking happens inside your browser.",
+    "vi": "Adblock Zen dọn sạch trang web để bạn đọc, xem và bấm mà không bị làm phiền. Tiện ích bỏ banner cùng khung trống chúng để lại, chặn popup và tab tự bật, bỏ qua quảng cáo trong video YouTube, và có luật riêng cho báo Việt. Không tài khoản, không theo dõi: việc chặn diễn ra ngay trong trình duyệt."
+  },
+  "features": [
+    {
+      "en": "Turn it off for any site with one button",
+      "vi": "Tắt ở bất kỳ trang nào chỉ bằng một nút"
+    },
+    {
+      "en": "Banner and popup blocking switch on or off separately",
+      "vi": "Bật tắt riêng phần banner và phần popup"
+    },
+    {
+      "en": "No data collected, settings never leave your computer",
+      "vi": "Không thu thập dữ liệu, cài đặt không rời khỏi máy bạn"
+    }
+  ],
+  "icon": "/assets/img/adblock-zen/icon.webp",
+  "banner": "/assets/img/adblock-zen/banner.webp",
+  "screenshots": [
+    "/assets/img/adblock-zen/shot-1.webp",
+    "/assets/img/adblock-zen/shot-2.webp",
+    "/assets/img/adblock-zen/shot-3.webp",
+    "/assets/img/adblock-zen/shot-4.webp",
+    "/assets/img/adblock-zen/shot-5.webp"
+  ],
+  "landscape": true,
+  "privacy": "content/legal/adblock-zen-privacy.html"
+}

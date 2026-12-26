@@ -10,5 +10,7 @@
   "magic-fingers": ["billing", "remote_config", "camera", "microphone"],
   "markly": ["billing", "analytics", "crashlytics", "remote_config"],
   "chess-island": ["billing"],
-  "pixel-pet": []
+  "pixel-pet": [],
+  "adblock-zen": [],
+  "nibble-cursors": []
 }

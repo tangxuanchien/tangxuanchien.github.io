@@ -26,6 +26,7 @@ DEV_URL = "https://play.google.com/store/apps/dev?id=7260813708846735372"
 
 # App data lives in content/apps/<slug>.json (one file per app, editable in the CMS).
 # status: "live" shows a Google Play button, "testing" shows "Coming soon".
+# "platform": "chrome" is the same for a Chrome extension (store_url = Chrome Web Store, "version" in the facts row).
 # "platform": "windows" marks a Windows desktop app: it has no "package", is listed in its own block on the home
 # page and links to "store_url" (Microsoft Store) once it is there; "version" and "requires" feed the facts row.
 
@@ -91,6 +92,10 @@ def has_legal(app, kind: str) -> bool:
     return bool(legal_text(app, kind))
 
 
+CHROME_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff"/>'
+              '<path fill="#ea4335" d="M12 2a10 10 0 0 1 8.66 5H12a5 5 0 0 0-4.33 2.5L3.34 7A10 10 0 0 1 12 2z"/>'
+              '<path fill="#fbbc04" d="M20.66 7A10 10 0 0 1 12 22l4.33-7.5A5 5 0 0 0 12 7z"/>'
+              '<path fill="#34a853" d="M12 22A10 10 0 0 1 3.34 7l4.33 7.5A5 5 0 0 0 12 17z"/><circle cx="12" cy="12" r="3.6" fill="#4285f4"/></svg>')
 MS_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#f25022" d="M2 2h9.5v9.5H2z"/>'
     '<path fill="#7fba00" d="M12.5 2H22v9.5h-9.5z"/><path fill="#00a4ef" d="M2 12.5h9.5V22H2z"/>'
     '<path fill="#ffb900" d="M12.5 12.5H22V22h-9.5z"/></svg>')
@@ -98,6 +103,14 @@ MS_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><p
 
 def is_win(app) -> bool:
     return app.get("platform") == "windows"
+
+
+def is_chrome(app) -> bool:
+    return app.get("platform") == "chrome"
+
+
+def is_android(app) -> bool:
+    return not (is_win(app) or is_chrome(app))
 
 
 def play_url(app) -> str:
@@ -172,6 +185,14 @@ def app_facts(a) -> str:
     """Store facts: public installs (tools/fetch_store.py), plus track, version and
     subscribers from Play Console (tools/fetch_play_api.py). "show_stats": false hides
     the Play Console figures."""
+    if is_chrome(a):
+        facts = [f'<div class="fact"><strong class="fact-sm">Chrome Web Store</strong><span>{t(("store", "cửa hàng"))}</span></div>']
+        if a.get("version"):
+            facts.append(f'<div class="fact"><strong class="fact-sm">{esc(a["version"])}</strong><span>{t(("version", "phiên bản"))}</span></div>')
+        if a.get("fact"):
+            n, label = a["fact"]["value"], _pair(a["fact"]["label"])
+            facts.append(f'<div class="fact"><strong class="fact-sm">{esc(str(n))}</strong><span>{t(label)}</span></div>')
+        return f'<div class="facts">{"".join(facts)}</div>'
     if is_win(a):
         facts = [f'<div class="fact"><strong class="fact-sm">Microsoft Store</strong><span>{t(("store", "cửa hàng"))}</span></div>']
         if a.get("version"):
@@ -203,6 +224,11 @@ def app_facts(a) -> str:
 
 def play_button(app, big: bool = False) -> str:
     cls = "btn btn-dark" + (" btn-lg" if big else "")
+    if is_chrome(app) and app.get("store_url"):
+        return (f'<a class="{cls}" href="{esc(app["store_url"])}" target="_blank" rel="noopener">{CHROME_SVG}'
+                f'{t(("Add to Chrome", "Thêm vào Chrome"))}</a>')
+    if is_chrome(app):
+        return f'<span class="btn btn-soft{" btn-lg" if big else ""}" aria-disabled="true">{t(("Coming soon", "Sắp ra mắt"))}</span>'
     if is_win(app) and app.get("store_url"):
         return (f'<a class="{cls}" href="{esc(app["store_url"])}" target="_blank" rel="noopener">{MS_SVG}'
                 f'{t(("Get it from Microsoft Store", "Tải từ Microsoft Store"))}</a>')
@@ -215,6 +241,8 @@ def play_button(app, big: bool = False) -> str:
 
 
 def status_pill(app) -> str:
+    if is_chrome(app):
+        return '<span class="pill">Chrome</span>'
     if is_win(app):
         return f'<span class="pill">{esc(app.get("requires") or "Windows 10/11")}</span>'
     if app["status"] == "live":
@@ -308,6 +336,10 @@ def cat_slug(name: str) -> str:
 
 
 def status_tag(a) -> str:
+    if is_chrome(a):
+        if a.get("store_url"):
+            return f'<span class="hm-tag hm-ok">{t(("On Chrome Web Store", "Trên Chrome Web Store"))}</span>'
+        return f'<span class="hm-tag hm-wait">{t(("Coming soon", "Sắp ra mắt"))}</span>'
     if is_win(a):
         if a.get("store_url"):
             return f'<span class="hm-tag hm-ok">{t(("On Microsoft Store", "Trên Microsoft Store"))}</span>'
@@ -320,7 +352,7 @@ def status_tag(a) -> str:
 def home_item(a, big: bool = False) -> str:
     """One app on the home page: a banner card when big, else a compact row."""
     n = int(a.get("install_count") or 0)
-    tags = status_tag(a) + ('<span class="hm-tag">Windows</span>' if is_win(a) else "") + f'<span class="hm-tag">{t(a["category"])}</span>'
+    tags = status_tag(a) + ('<span class="hm-tag">Windows</span>' if is_win(a) else '<span class="hm-tag">Chrome</span>' if is_chrome(a) else "") + f'<span class="hm-tag">{t(a["category"])}</span>'
     if a["status"] == "live" and n:
         tags += f'<span class="hm-tag">{fmt_count(n)} {t(("installs", "lượt cài"))}</span>'
     text = (f'<div class="hm-txt"><h3>{esc(a["short"])}</h3><div class="hm-desc">{t(a["tagline"])}</div>'
@@ -335,16 +367,20 @@ def home_item(a, big: bool = False) -> str:
     if is_win(a) and a.get("store_url"):
         get = (f'<a class="hm-get" href="{esc(a["store_url"])}" target="_blank" rel="noopener" '
                f'aria-label="Get {esc(a["short"])} on Microsoft Store">{MS_SVG}</a>')
-    elif a["status"] == "live" and not is_win(a):
+    elif is_chrome(a) and a.get("store_url"):
+        get = (f'<a class="hm-get" href="{esc(a["store_url"])}" target="_blank" rel="noopener" '
+               f'aria-label="Add {esc(a["short"])} to Chrome">{CHROME_SVG}</a>')
+    elif a["status"] == "live" and is_android(a):
         get = (f'<a class="hm-get" href="{play_url(a)}" target="_blank" rel="noopener" '
                f'aria-label="Get {esc(a["short"])} on Google Play">{PLAY_SVG}</a>')
-    return (f'<li class="hm-item{" hm-big" if art else ""}" data-st="{"windows" if is_win(a) else "live" if a["status"] == "live" else "testing"}" '
+    return (f'<li class="hm-item{" hm-big" if art else ""}" data-st="{"windows" if is_win(a) else "chrome" if is_chrome(a) else "live" if a["status"] == "live" else "testing"}" '
             f'data-cat="{cat_slug(a["category"][0])}"><a class="hm-main" href="/apps/{a["slug"]}/">{inner}</a>{get}</li>')
 
 
 def home() -> str:
-    android = [a for a in APPS if not is_win(a)]
+    android = [a for a in APPS if is_android(a)]
     windows = [a for a in APPS if is_win(a)]
+    chrome = [a for a in APPS if is_chrome(a)]
     live = sorted((a for a in android if a["status"] == "live"), key=lambda a: -int(a.get("install_count") or 0))
     rest = [a for a in android if a["status"] != "live"]
     featured, more = live[:4], live[4:] + rest
@@ -398,6 +434,7 @@ def home() -> str:
 {block("feat", ("Featured", "Nổi bật"), featured, big=True)}
 {block("more", ("More apps", "Ứng dụng khác"), more, big=True)}
 {block("win", ("Windows apps", "Ứng dụng Windows"), windows)}
+{block("chr", ("Chrome extensions", "Tiện ích Chrome"), chrome)}
 <section id="hm-res" aria-live="polite" hidden><h2></h2><ul class="hm-list"></ul></section>
 <section class="hm-vals" id="about">{values}</section>
 <section class="hm-cta" id="contact"><h2>{t(("Let's talk", "Hãy trò chuyện"))}</h2><a class="btn btn-dark btn-lg" href="mailto:{EMAIL}">{MAIL}{t(("Email us", "Gửi email"))}</a></section>
