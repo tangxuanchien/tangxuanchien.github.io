@@ -1,45 +1,37 @@
 {
-  "name": "Magic Fingers: AR control",
+  "name": "Magic Fingers: Hand Gestures",
   "short": "Magic Fingers",
   "package": "com.txclabs.magic.fingers",
-  "status": "testing",
+  "status": "live",
   "order": 100,
   "tagline": {
-    "en": "Frame it with your fingers: 37 live AR effects, magic power and cute finger pals.",
-    "vi": "Tạo khung bằng ngón tay: 37 hiệu ứng AR trực tiếp, sức mạnh phép thuật và bạn nhỏ đáng yêu."
+    "en": "Frame your fingers for live lens effects, palm powers and finger pals.",
+    "vi": "Hãy tạo dáng cho các ngón tay để có những hiệu ứng ống kính trực tiếp, sức mạnh lòng bàn tay và những người bạn ngón tay."
   },
   "category": {
-    "en": "Photography",
-    "vi": "Chụp ảnh"
+    "en": "Entertainment",
+    "vi": "Giải trí"
   },
   "about": {
-    "en": "Turn your hands into a magic camera. Magic Fingers tracks your fingers in real time and lets you create AR effects with simple gestures: no account, no sign-up, no internet needed.",
-    "vi": "Biến đôi tay của bạn thành chiếc camera phép thuật. Magic Fingers nhận diện ngón tay theo thời gian thực để tạo hiệu ứng AR bằng những cử chỉ đơn giản: không cần tài khoản, không cần đăng ký, không cần internet."
+    "en": "Turn your hands into a magic wand. Magic Fingers uses your camera and on-device hand tracking to add live effects exactly where your fingers point. MAGIC LENS Make a frame with your thumbs and index fingers, and the effect appears only inside it. Move your hands and the frame follows. Choose from 21 looks: Noir, Negative, Thermal, Matrix, Neon, Glitch, Pixel, Pop dots, Sketch, Comic, X-Ray, Night vision, Rainbow, Kaleido, Bulge, Tornado, Black hole, Fire, Lightning, Frost and Void portal. Prefer the whole screen? Switch to full-screen mode with one tap. MAGIC POWER Open your palm to summon glowing power in your hand: Energy, Fire, Thunder, Galaxy, Frost, Dark star, Hearts and Toxic. Bring both hands up and link them with a beam of energy. FINGER PALS Give your fingers a personality. Pets, space explorers, sweets, dinos, spooky friends, flames, hearts and stars appear on your fingertips and move with your hand. SHOOT AND SHARE",
+    "vi": "Biến đôi tay của bạn thành cây đũa thần. Magic Fingers sử dụng camera và tính năng theo dõi tay trên thiết bị để thêm các hiệu ứng trực tiếp chính xác vào vị trí ngón tay bạn chỉ vào. ỐNG KÍNH THẦN KỲ Tạo một khung bằng ngón cái và ngón trỏ, và hiệu ứng chỉ xuất hiện bên trong khung đó. Di chuyển tay và khung sẽ di chuyển theo. Chọn từ 21 hiệu ứng: Noir, Negative, Thermal, Matrix, Neon, Glitch, Pixel, Pop dots, Sketch, Comic, X-Ray, Night vision, Rainbow, Kaleido, Bulge, Tornado, Black hole, Fire, Lightning, Frost và Void portal. Thích toàn màn hình hơn? Chuyển sang chế độ toàn màn hình chỉ với một lần chạm. SỨC MẠNH THẦN KỲ Mở lòng bàn tay để triệu hồi sức mạnh phát sáng trong tay bạn: Energy, Fire, Thunder, Galaxy, Frost, Dark star, Hearts và Toxic. Đưa cả hai tay lên và liên kết chúng bằng một chùm năng lượng. BẠN BÈ NGÓN TAY Hãy cho ngón tay của bạn một cá tính. Thú cưng, nhà thám hiểm không gian, kẹo, khủng long, những người bạn ma quái, ngọn lửa, trái tim và các ngôi sao sẽ xuất hiện trên đầu ngón tay của bạn và di chuyển theo tay bạn. CHỤP VÀ CHIA SẺ"
   },
   "features": [
     {
-      "en": "Magic Lens: frame it with your thumbs and index fingers and fill it with 21 live styles",
-      "vi": "Magic Lens: tạo khung bằng ngón cái và ngón trỏ rồi lấp đầy bằng 21 phong cách trực tiếp"
+      "en": "Take photos or record videos with the effect baked in",
+      "vi": "Chụp ảnh hoặc quay video với hiệu ứng tích hợp sẵn"
     },
     {
-      "en": "Magic Power: summon energy, fire, frost, thunder and galaxy between your hands",
-      "vi": "Magic Power: triệu hồi năng lượng, lửa, băng, sấm sét và thiên hà giữa hai bàn tay"
+      "en": "Front and rear camera",
+      "vi": "Camera trước và sau"
     },
     {
-      "en": "Finger Pals: cute pals on every fingertip, from pets to space crew",
-      "vi": "Finger Pals: những người bạn nhỏ đáng yêu trên từng đầu ngón tay"
+      "en": "Optional microphone for video, with a choice of recording length",
+      "vi": "Tùy chọn micro cho video, với nhiều lựa chọn thời lượng ghi hình"
     },
     {
-      "en": "Take photos, record videos with sound, add your own music",
-      "vi": "Chụp ảnh, quay video có tiếng, thêm nhạc của riêng bạn"
-    },
-    {
-      "en": "Hand tracking runs fully on your device; your photos and videos stay on your phone",
-      "vi": "Nhận diện bàn tay chạy hoàn toàn trên máy; ảnh và video ở lại trong điện thoại"
-    },
-    {
-      "en": "Available in English and Tiếng Việt",
-      "vi": "Hỗ trợ English và Tiếng Việt"
+      "en": "Your creations are saved to your gallery and collection, ready to share",
+      "vi": "Tác phẩm của bạn được lưu vào thư viện và bộ sưu tập, sẵn sàng để chia sẻ"
     }
   ],
   "icon": "/assets/img/magic-fingers/icon.webp",
@@ -74,5 +66,22 @@
     "date": "2026-12-21",
     "active_installs": 32,
     "total_installs": 0
+  },
+  "store_images": {
+    "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphYmbf6FTpJajVUZn3u50KgklDBzpaTBKwk7GUOCSvR1mCvc34S13cM3IENHP3yW--s_tDQyna-CGF1rQ-VXIq6Q0TF4uzQ9",
+    "header": "https://play-lh.googleusercontent.com/pcsb/AEecphYbEd8qrsYcZBPjikoLOPc2Tj_EdLlXZnQBrMUh5XvcXioNi5vsVV4ZZk8RjOvFuiEtyVYMRduwRDvFWyiObJRmsXb0zbI",
+    "screenshots": [
+      "https://play-lh.googleusercontent.com/pcsb/AEecphYFbapCZPsGUpGLcoS9rTq8apJ_EhVBf3ZM7ETCfRgCHvpXYk3L5pSUj_xFgJp2W3-vV_eJr-uxUnkOE7_FJUPrER20WA",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphb331R4Q8x0Rwgc4G-fBGthR5YHLdACi5Djntxlq-fVdDihJaLqzrXFFq0j9LjkbsDE4scFwBP4nfWFjraqA9lBJkFNwBI",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphbOQuEkm3jovn9oQgP83d7tgfrqggRHjvpAjkiUsDeKW4oT0MgJUfEjDtNT_ClMlN-WXHGiK6s-0sY4wqYzku1GHobIjw",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphbRW629gtG9ref9bEPAYd5fw-L7U9cltC7sa7-gJuRbBeGdSwqy0RLO94Oyzp63xpxR437E0c_kmhFafFth_-GSoGhBJJ0",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphZTmE2nsNwF8jy_cttXqlG_4_-yVYa7PPXcgzxv7nZkKQaJkdV9RjR_1Ao16Ku6uC6b88nO-UmMWdmx4kxoHGg85LlVczfm"
+    ]
+  },
+  "installs": "10+",
+  "install_count": 45,
+  "note": {
+    "en": "PRIVATE BY DESIGN No account needed. Hand tracking runs entirely on your device, and your photos and videos stay in your gallery. Available in English and Vietnamese. Tips: use good lighting, keep your hands inside the camera view, and spread your fingers so they are easy to see.",
+    "vi": "THIẾT KẾ RIÊNG TƯ Không cần tài khoản. Tính năng theo dõi tay hoạt động hoàn toàn trên thiết bị của bạn, và ảnh và video của bạn vẫn nằm trong thư viện. Có sẵn bằng tiếng Anh và tiếng Việt. Mẹo: sử dụng ánh sáng tốt, giữ tay trong khung hình camera và xòe các ngón tay để dễ nhìn thấy."
   }
 }
