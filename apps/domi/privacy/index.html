@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,600..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css?v=08f13174">
-<script>(function(){document.documentElement.classList.add('js');try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang');if(!l)l=(navigator.language||'').toLowerCase().indexOf('vi')===0?'vi':'en';document.documentElement.lang=l}catch(e){}})();</script>
+<script>(function(){var d=document.documentElement,a='en vi'.split(' ');d.classList.add('js');try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')||(navigator.language||'').toLowerCase().slice(0,2);d.lang=a.indexOf(l)<0?'en':l}catch(e){}})();</script>
 </head>
 <body>
 <header class="nav"><div class="progress" aria-hidden="true"></div>
@@ -156,6 +156,6 @@
   </div>
   <div class="container footer-base muted">&copy; 2026 TXC Labs. <span data-lang="en">All rights reserved.</span><span data-lang="vi">Bảo lưu mọi quyền.</span></div>
 </footer>
-<script src="/assets/js/site.js?v=4eadd574" defer></script>
+<script src="/assets/js/site.js?v=5bce72fb" defer></script>
 </body>
 </html>

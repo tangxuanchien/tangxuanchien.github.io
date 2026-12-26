@@ -259,7 +259,7 @@ def asset_version(rel: str) -> str:
 
 
 def page(title: str, desc: str, body: str, path: str, image: str = "/assets/img/og.png",
-         head: str = "", scripts: str = "", bare: bool = False) -> str:
+         head: str = "", scripts: str = "", bare: bool = False, langs=("en", "vi")) -> str:
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -278,7 +278,7 @@ def page(title: str, desc: str, body: str, path: str, image: str = "/assets/img/
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,600..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css?v={asset_version("assets/css/site.css")}">
-{head}<script>(function(){{document.documentElement.classList.add('js');try{{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang');if(!l)l=(navigator.language||'').toLowerCase().indexOf('vi')===0?'vi':'en';document.documentElement.lang=l}}catch(e){{}}}})();</script>
+{head}<script>(function(){{var d=document.documentElement,a='{" ".join(langs)}'.split(' ');d.classList.add('js');try{{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')||(navigator.language||'').toLowerCase().slice(0,2);d.lang=a.indexOf(l)<0?'en':l}}catch(e){{}}}})();</script>
 </head>
 <body>
 {"" if bare else nav()}
@@ -330,6 +330,41 @@ def footer() -> str:
 </footer>"""
 
 
+# Home page languages. en/vi come from the call, the others from content/i18n/home.json (keyed by the English text).
+# Every other page is English/Vietnamese only.
+HOME_LANGS = [("en", "English"), ("vi", "Tiếng Việt"), ("es", "Español"), ("pt", "Português"), ("id", "Bahasa Indonesia"),
+              ("hi", "हिन्दी"), ("ja", "日本語"), ("ko", "한국어"), ("zh", "简体中文")]
+HOME_FLAGS = {
+    'es': '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="0" width="30" height="20" fill="#aa151b"/><rect x="0" y="5" width="30" height="10" fill="#f1bf00"/></svg>',
+    'pt': '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="0" width="30" height="20" fill="#009b3a"/><path d="M15 2.500 27 10 15 17.500 3 10z" fill="#fedf00"/><circle cx="15" cy="10" r="4.200" fill="#002776"/></svg>',
+    'id': '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="0" width="30" height="10" fill="#ce1126"/><rect x="0" y="10" width="30" height="10" fill="#fff"/></svg>',
+    'hi': '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="0" width="30" height="6.67" fill="#ff9933"/><rect x="0" y="6.67" width="30" height="6.66" fill="#fff"/><rect x="0" y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".7"/><circle cx="15" cy="10" r=".6" fill="#000080"/></svg>',
+    'ja': '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="0" width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg>',
+    'ko': '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="0" width="30" height="20" fill="#fff"/><g transform="rotate(33.7 15 10)"><circle cx="15" cy="10" r="5" fill="#0047a0"/><path d="M10 10a5 5 0 0 1 10 0z" fill="#cd2e3a"/><circle cx="12.5" cy="10" r="2.5" fill="#cd2e3a"/><circle cx="17.5" cy="10" r="2.5" fill="#0047a0"/></g><path d="M4 6l4-3M5 7.5l4-3M22 15.5l4-3M23 17l4-3M22 4.500l4 3M23 3l4 3M4 14l4 3M5 12.500l4 3" stroke="#000" stroke-width=".9"/></svg>',
+    'zh': '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="0" width="30" height="20" fill="#de2910"/><path transform="translate(5 5) scale(0.3)" d="M0-10 2.35-3.09 9.51-3.09 3.58 1.18 5.88 8.09 0 3.82-5.88 8.09-3.58 1.18-9.51-3.09-2.35-3.09z" fill="#ffde00"/><path transform="translate(10 2) scale(0.1)" d="M0-10 2.35-3.09 9.51-3.09 3.58 1.18 5.88 8.09 0 3.82-5.88 8.09-3.58 1.18-9.51-3.09-2.35-3.09z" fill="#ffde00"/><path transform="translate(12 4) scale(0.1)" d="M0-10 2.35-3.09 9.51-3.09 3.58 1.18 5.88 8.09 0 3.82-5.88 8.09-3.58 1.18-9.51-3.09-2.35-3.09z" fill="#ffde00"/><path transform="translate(12 7) scale(0.1)" d="M0-10 2.35-3.09 9.51-3.09 3.58 1.18 5.88 8.09 0 3.82-5.88 8.09-3.58 1.18-9.51-3.09-2.35-3.09z" fill="#ffde00"/><path transform="translate(10 9) scale(0.1)" d="M0-10 2.35-3.09 9.51-3.09 3.58 1.18 5.88 8.09 0 3.82-5.88 8.09-3.58 1.18-9.51-3.09-2.35-3.09z" fill="#ffde00"/></svg>',
+}
+
+
+def th(pair, n=None) -> str:
+    """t() for the home page: one span per language."""
+    import json
+    en, vi = pair
+    other = json.loads((ROOT / "content" / "i18n" / "home.json").read_text(encoding="utf-8"))[en]
+    out = ""
+    for (code, _), text in zip(HOME_LANGS, [en, vi, *other]):
+        if n is not None:
+            text = text.replace("{n}", str(n))
+        out += f'<span data-lang="{code}">{esc(text)}</span>'
+    return out
+
+
+def lang_menu() -> str:
+    flags = {"en": FLAG_EN, "vi": FLAG_VN, **HOME_FLAGS}
+    current = "".join(f'<span data-lang="{c}">{flags[c]}{name}</span>' for c, name in HOME_LANGS)
+    items = "".join(f'<li><button type="button" data-set="{c}" lang="{c}">{flags[c]}{name}</button></li>' for c, name in HOME_LANGS)
+    return f'<details class="lm"><summary aria-label="Language">{current}</summary><ul>{items}</ul></details>'
+
+
 # Home page (approved mockup: docs/product/features/home-lusion). The coffee section shows up only once there is
 # somewhere to pay: assets/img/vietqr.png (bank QR) and/or PAYPAL_URL.
 PAYPAL_URL = "https://paypal.me/tangxuanchien"
@@ -354,11 +389,11 @@ def home_card(a) -> str:
     n = int(a.get("install_count") or 0)
     badge = ""
     if is_android(a) and a["status"] != "live":
-        badge = f'<span class="lu-n wait">{t(("In testing", "Đang thử"))}</span>'
+        badge = f'<span class="lu-n wait">{th(("In testing", "Đang thử"))}</span>'
     elif not is_android(a) and not a.get("store_url"):
-        badge = f'<span class="lu-n wait">{t(("Coming soon", "Sắp ra mắt"))}</span>'
+        badge = f'<span class="lu-n wait">{th(("Coming soon", "Sắp ra mắt"))}</span>'
     elif is_android(a) and n:
-        badge = f'<span class="lu-n">{DOWN_SVG}{fmt_count(n)} <span class="sr">{t(("installs", "lượt cài"))}</span></span>'
+        badge = f'<span class="lu-n">{DOWN_SVG}{fmt_count(n)} <span class="sr">{th(("installs", "lượt cài"))}</span></span>'
     return (f'<li class="rv" data-p="{plat(a)}"><a href="/apps/{a["slug"]}/"><span class="lu-media">{media}</span>'
             f'<span class="lu-line"><img src="{a["icon"]}" alt="" width="44" height="44" loading="lazy">'
             f'<strong>{esc(a["short"])}</strong><span title="{PLAT_NAME[plat(a)]}">{PLAT_ICON[plat(a)]}</span>{badge}</span></a></li>')
@@ -378,13 +413,13 @@ def supporters() -> str:
     f = ROOT / "content" / "supporters.json"
     people = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
     if not people:
-        return f'<p class="lu-first">{t(("Be the first one.", "Hãy là người đầu tiên."))}</p>'
+        return f'<p class="lu-first">{th(("Be the first one.", "Hãy là người đầu tiên."))}</p>'
     rows = ""
     for p in people:
         n = int(p.get("cups") or 1)
         msg = f'<p>{esc(p["message"])}</p>' if p.get("message") else ""
         rows += (f'<li><i>{esc(p["name"][:1].upper())}</i><div><b>{esc(p["name"])}</b> '
-                 f'{t((f"bought {n} cup" + ("s" if n > 1 else ""), f"mời {n} ly"))}{msg}</div></li>')
+                 f'{th(("bought {n} cups" if n > 1 else "bought {n} cup", "mời {n} ly"), n=n)}{msg}</div></li>')
     return f"<ul>{rows}</ul>"
 
 
@@ -395,26 +430,26 @@ def home_coffee() -> str:
     cards = ""
     if paypal:
         def cup_label(n):
-            return t((f"{n} cup" + ("s" if n > 1 else ""), f"{n} ly"))
+            return th(("{n} cups" if n > 1 else "{n} cup", "{n} ly"), n=n)
 
         chips = "".join(f'<button type="button" data-v="{n}" aria-pressed="{"true" if n == CUPS[0] else "false"}">'
                         f'☕ {cup_label(n)}<em>${n}</em></button>' for n in CUPS)
         buttons = "".join(
             f'<a class="cf-pay" data-v="{n}" href="{esc(paypal)}/{n}USD" target="_blank" rel="noopener"{"" if n == CUPS[0] else " hidden"}>'
-            f'{t((f"Send ${n} with PayPal", f"Mời {n} ly (${n}) qua PayPal"))}</a>' for n in CUPS)
-        cards += (f'<div class="cf"><div class="cf-head">{CUP_SVG}<div><h3>{t(("Support TXC Labs", "Ủng hộ TXC Labs"))}</h3>'
-                  f'<p>{t(("Sent through PayPal", "Gửi qua PayPal"))}</p></div></div>'
+            f'{th(("Send ${n} with PayPal", "Mời {n} ly (${n}) qua PayPal"), n=n)}</a>' for n in CUPS)
+        cards += (f'<div class="cf"><div class="cf-head">{CUP_SVG}<div><h3>{th(("Support TXC Labs", "Ủng hộ TXC Labs"))}</h3>'
+                  f'<p>{th(("Sent through PayPal", "Gửi qua PayPal"))}</p></div></div>'
                   f'<div class="cf-amt" role="group" aria-label="Cups">{chips}</div>{buttons}</div>')
     if qr:
-        cards += (f'<div class="cf cf-bank"><h3>{t(("Bank transfer (Vietnam)", "Chuyển khoản (Việt Nam)"))}</h3>'
+        cards += (f'<div class="cf cf-bank"><h3>{th(("Bank transfer (Vietnam)", "Chuyển khoản (Việt Nam)"))}</h3>'
                   f'<img class="lu-qr" src="{VIETQR}?v={asset_version(VIETQR.lstrip("/"))}" alt="VietQR" width="220" height="220" loading="lazy">'
-                  f'<small>{t(("Scan with your banking app", "Quét bằng app ngân hàng"))}</small></div>')
-    hint = t(("Want your name here? Add it with a message to your payment, or email us.",
+                  f'<small>{th(("Scan with your banking app", "Quét bằng app ngân hàng"))}</small></div>')
+    hint = th(("Want your name here? Add it with a message to your payment, or email us.",
               "Muốn hiện tên? Ghi tên và lời nhắn khi gửi tiền, hoặc email cho chúng tôi."))
-    return (f'<section class="lu-coffee rv" id="coffee"><h2>{t(("Buy us a coffee", "Mời chúng tôi ly cà phê"))}</h2>'
-            f'<p>{t(("Enjoying an app? Help us keep building.", "Thích app nào đó? Tiếp sức để chúng tôi làm tiếp."))}</p>'
+    return (f'<section class="lu-coffee rv" id="coffee"><h2>{th(("Buy us a coffee", "Mời chúng tôi ly cà phê"))}</h2>'
+            f'<p>{th(("Enjoying an app? Help us keep building.", "Thích app nào đó? Tiếp sức để chúng tôi làm tiếp."))}</p>'
             f'<div class="lu-ways">{cards}</div>'
-            f'<div class="cf sp"><h3>{t(("Coffee supporters", "Người đã mời cà phê"))}</h3>{supporters()}<small>{hint}</small></div></section>')
+            f'<div class="cf sp"><h3>{th(("Coffee supporters", "Người đã mời cà phê"))}</h3>{supporters()}<small>{hint}</small></div></section>')
 
 
 def home() -> str:
@@ -429,64 +464,63 @@ def home() -> str:
     flat = "".join(f'<a href="/apps/{a["slug"]}/"><img src="{a["icon"]}" alt="{esc(a["short"])}" loading="lazy"></a>' for a in apps)
     plats = [p for p in PLAT_NAME if any(plat(a) == p for a in apps)]
     chips = "".join(f'<span class="p">{PLAT_ICON[p]}{PLAT_NAME[p]}</span>' for p in plats)
-    filters = (f'<button type="button" class="lu-pill" data-f="all" aria-pressed="true">{t(("All", "Tất cả"))}</button>'
+    filters = (f'<button type="button" class="lu-pill" data-f="all" aria-pressed="true">{th(("All", "Tất cả"))}</button>'
                + "".join(f'<button type="button" class="lu-pill" data-f="{p}" aria-pressed="false">{PLAT_ICON[p]}{PLAT_NAME[p]}</button>' for p in plats))
     facts = [(len(apps), ("apps and games", "ứng dụng và game")), (len(live), ("on Google Play", "đang trên Google Play"))]
     if installs:
         facts.append((installs, ("installs", "lượt cài")))
-    facts = "".join(f'<span><b data-count="{n}">{fmt_count(n)}</b>{t(label)}</span>' for n, label in facts)
+    facts = "".join(f'<span><b data-count="{n}">{fmt_count(n)}</b>{th(label)}</span>' for n, label in facts)
     big = next((a for a in live if banner(a)), None)
     big_html = (f'<a class="lu-big rv" href="/apps/{big["slug"]}/"><img class="zoom" src="{banner(big)}" alt="" width="1024" height="500">'
                 f'<span>{esc(big["short"])}</span></a>') if big else ""
     privacy = "".join(f'<a href="/apps/{a["slug"]}/privacy/">{esc(a["short"])}</a>' for a in APPS if has_legal(a, "privacy"))
     plus = "<i>+</i>"
-    lang = (f'<div class="lang" role="group" aria-label="Language"><button type="button" data-set="vi" aria-label="Tiếng Việt">{FLAG_VN}<span>VN</span></button>'
-            f'<button type="button" data-set="en" aria-label="English">{FLAG_EN}<span>EN</span></button></div>')
+    lang = lang_menu()
     body = f"""<div class="lu-bar" aria-hidden="true"></div>
 <div class="lu">
 <header class="lu-head">
   <a class="lu-logo" href="/"><b>tx</b>{BRAND}</a>
-  <p class="lu-tag">{t(("Official home of TXC Labs apps.", "Trang chính thức của TXC Labs."))}</p>
-  <div class="lu-pills">{lang}<a class="lu-pill dark" href="#contact">{t(("Contact", "Liên hệ"))}</a><a class="lu-pill" href="#apps">{t(("Apps", "Ứng dụng"))}</a></div>
+  <p class="lu-tag">{th(("Official home of TXC Labs apps.", "Trang chính thức của TXC Labs."))}</p>
+  <div class="lu-pills">{lang}<a class="lu-pill dark" href="#contact">{th(("Contact", "Liên hệ"))}</a><a class="lu-pill" href="#apps">{th(("Apps", "Ứng dụng"))}</a></div>
 </header>
 <main>
 <div class="lu-stage">
   <canvas aria-hidden="true"></canvas>
   <div class="lu-flat">{flat}</div>
-  <div class="lu-tip"><span class="m">{t(("Move to push the blocks, click one to open the app", "Di chuột để đẩy khối, bấm vào khối để mở app"))}</span><span class="tp">{t(("Tap to push the blocks, tap one to open the app", "Chạm để đẩy khối, chạm vào khối để mở app"))}</span></div>
+  <div class="lu-tip"><span class="m">{th(("Move to push the blocks, click one to open the app", "Di chuột để đẩy khối, bấm vào khối để mở app"))}</span><span class="tp">{th(("Tap to push the blocks, tap one to open the app", "Chạm để đẩy khối, chạm vào khối để mở app"))}</span></div>
 </div>
-<div class="lu-marks">{plus}{plus}<span>{t(("Scroll to explore", "Cuộn để xem"))}</span>{plus}{plus}</div>
+<div class="lu-marks">{plus}{plus}<span>{th(("Scroll to explore", "Cuộn để xem"))}</span>{plus}{plus}</div>
 <section class="lu-state rv" id="about">
-  <h1><span class="l1">{t(("One place for", "Một nơi cho"))}</span> <em>{t(("everything we make", "mọi thứ chúng tôi làm"))}</em></h1>
+  <h1><span class="l1">{th(("One place for", "Một nơi cho"))}</span> <em>{th(("everything we make", "mọi thứ chúng tôi làm"))}</em></h1>
   <div class="lu-two"><div>
     <div class="lu-plats">{chips}</div>
-    <p>{t(("Independent studio: apps, games and extensions.", "Studio độc lập: ứng dụng, game và tiện ích."))}</p>
+    <p>{th(("Independent studio: apps, games and extensions.", "Studio độc lập: ứng dụng, game và tiện ích."))}</p>
     <div class="lu-facts">{facts}</div>
   </div></div>
 </section>
 {big_html}
 <div class="lu-work rv" id="apps">
-  <h2>{t(("Our apps", "Ứng dụng"))}</h2>
+  <h2>{th(("Our apps", "Ứng dụng"))}</h2>
   <div class="lu-filter" role="group" aria-label="Filter apps">{filters}</div>
 </div>
 <ul class="lu-grid">{"".join(home_card(a) for a in apps)}</ul>
 {home_coffee()}
 <section class="lu-cta rv" id="contact">
-  <p>{t(("Bugs, ideas or questions about your data", "Báo lỗi, góp ý hoặc hỏi về dữ liệu của bạn"))}</p>
-  <h2>{t(("Write to us", "Viết cho chúng tôi"))}</h2>
-  <a class="lu-pill dark" href="mailto:{EMAIL}">{MAIL}{t(("Send an email", "Gửi email"))}</a>
+  <p>{th(("Bugs, ideas or questions about your data", "Báo lỗi, góp ý hoặc hỏi về dữ liệu của bạn"))}</p>
+  <h2>{th(("Write to us", "Viết cho chúng tôi"))}</h2>
+  <a class="lu-pill dark" href="mailto:{EMAIL}">{MAIL}{th(("Send an email", "Gửi email"))}</a>
 </section>
 </main>
 <footer class="lu-foot">
-  <div><h3>{BRAND}</h3><a href="{DEV_URL}" target="_blank" rel="noopener">{t(("TXC Labs on Google Play", "TXC Labs trên Google Play"))}</a><p>&copy; {YEAR} {BRAND}</p></div>
-  <div><h3>{t(("Contact", "Liên hệ"))}</h3><a href="mailto:{EMAIL}">{EMAIL}</a></div>
-  <div><h3>{t(("Privacy policies", "Chính sách quyền riêng tư"))}</h3><div class="lu-legal">{privacy}</div></div>
+  <div><h3>{BRAND}</h3><a href="{DEV_URL}" target="_blank" rel="noopener">{th(("TXC Labs on Google Play", "TXC Labs trên Google Play"))}</a><p>&copy; {YEAR} {BRAND}</p></div>
+  <div><h3>{th(("Contact", "Liên hệ"))}</h3><a href="mailto:{EMAIL}">{EMAIL}</a></div>
+  <div><h3>{th(("Privacy policies", "Chính sách quyền riêng tư"))}</h3><div class="lu-legal">{privacy}</div></div>
 </footer>
 </div>
 <script type="application/json" id="lu-data">{blocks}</script>"""
     return page(f"{BRAND} — Apps, games and extensions",
                 f"Official home of {BRAND} apps for Android, Windows and Chrome: {', '.join(a['short'] for a in apps)}.",
-                body, "/", bare=True,
+                body, "/", bare=True, langs=[c for c, _ in HOME_LANGS],
                 head=f'<link rel="stylesheet" href="/assets/css/home.css?v={asset_version("assets/css/home.css")}">\n',
                 scripts=(f'<script src="/assets/js/home.js?v={asset_version("assets/js/home.js")}" defer></script>\n'
                          f'<script type="module" src="/assets/js/hero3d.js?v={asset_version("assets/js/hero3d.js")}"></script>\n'))

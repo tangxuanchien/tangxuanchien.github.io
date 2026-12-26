@@ -8,7 +8,6 @@ body { overflow-x: hidden; }
 .lu-pills { display: flex; gap: 10px; align-items: center; }
 .lu-pill { display: inline-flex; align-items: center; gap: 10px; border: 0; cursor: pointer; font: 700 .78rem/1 inherit; letter-spacing: .06em; text-transform: uppercase; padding: 14px 20px; border-radius: 99px; background: var(--chip); color: var(--fg); }
 .lu-pill.dark { background: linear-gradient(100deg, #3d6bff, #7b55e8); color: #fff; }
-.lu-pills .lang { margin: 0; }
 .lu-stage { position: relative; height: calc(100vh - 190px); min-height: 440px; max-height: 860px; border-radius: 26px; overflow: hidden; background: radial-gradient(70% 80% at 50% 40%, #1b2350, #080b16 75%); }
 .lu-stage canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
 .lu-tip { position: absolute; left: 50%; bottom: 18px; translate: -50% 0; padding: 8px 16px; border-radius: 99px; background: #fff1; color: #cfd6f5; font-size: .8rem; white-space: nowrap; pointer-events: none; }
@@ -144,3 +143,25 @@ body { overflow-x: hidden; }
 .sp i { width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #ffc43933; font-style: normal; font-weight: 800; }
 .lu-coffee .sp li p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 .lu-coffee .sp .lu-first { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+
+/* Nine languages: show only the spans of the chosen one. */
+html[lang="en"] .lu [data-lang]:not([data-lang="en"]),
+html[lang="vi"] .lu [data-lang]:not([data-lang="vi"]),
+html[lang="es"] .lu [data-lang]:not([data-lang="es"]),
+html[lang="pt"] .lu [data-lang]:not([data-lang="pt"]),
+html[lang="id"] .lu [data-lang]:not([data-lang="id"]),
+html[lang="hi"] .lu [data-lang]:not([data-lang="hi"]),
+html[lang="ja"] .lu [data-lang]:not([data-lang="ja"]),
+html[lang="ko"] .lu [data-lang]:not([data-lang="ko"]),
+html[lang="zh"] .lu [data-lang]:not([data-lang="zh"]) { display: none !important; }
+.lm { position: relative; }
+.lm summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); font-weight: 700; font-size: .8rem; white-space: nowrap; }
+.lm summary::-webkit-details-marker { display: none; }
+.lm summary::after { content: "▾"; color: var(--muted); }
+.lm summary > span { display: inline-flex; align-items: center; gap: 8px; }
+.lm ul { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; margin: 0; padding: 6px; list-style: none; min-width: 210px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 44px #0007; }
+.lm button { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: none; color: var(--fg); font: inherit; font-size: .9rem; padding: 8px 12px; border-radius: 10px; cursor: pointer; text-align: left; }
+.lm button:hover, .lm button[aria-pressed="true"] { background: var(--chip); }
+.lm button[aria-pressed="true"]::after { content: "✓"; margin-left: auto; color: var(--accent); }
+.lm .flag { width: 22px; height: 15px; border-radius: 3px; flex: none; box-shadow: 0 0 0 1px #8884; }
+.lu-head > :nth-child(3) { position: relative; z-index: 30; }

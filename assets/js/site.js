@@ -1,16 +1,25 @@
 (function () {
   var root = document.documentElement;
-  var buttons = document.querySelectorAll('.lang button');
+  var buttons;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---- language switch ----
+  // Only a click is saved: a page without the chosen language shows English and keeps the choice.
+  var menu = document.querySelector('details.lm');
+  buttons = document.querySelectorAll('.lang button, .lm button');
   function setLang(lang) {
     root.lang = lang;
     buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === lang)); });
-    try { localStorage.setItem('lang', lang); } catch (e) {}
   }
-  buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set); }); });
-  setLang(root.lang === 'vi' ? 'vi' : 'en');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      setLang(b.dataset.set);
+      try { localStorage.setItem('lang', b.dataset.set); } catch (e) {}
+      if (menu) menu.open = false;
+    });
+  });
+  if (menu) document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.open = false; });
+  setLang(root.lang);
 
   // ---- nav border + progress bar fallback ----
   var nav = document.querySelector('.nav');
