@@ -332,7 +332,7 @@ def footer() -> str:
 
 # Home page (approved mockup: docs/product/features/home-lusion). The coffee section shows up only once there is
 # somewhere to pay: assets/img/vietqr.png (bank QR) and/or PAYPAL_URL.
-PAYPAL_URL = ""
+PAYPAL_URL = "https://paypal.me/tangxuanchien"
 VIETQR = "/assets/img/vietqr.png"
 PLAT_ICON = {
     "android": '<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3ddc84" d="M5.5 9h13v8.2c0 .7-.6 1.3-1.3 1.3H16v3a1.4 1.4 0 0 1-2.8 0v-3h-2.4v3a1.4 1.4 0 0 1-2.8 0v-3H6.8c-.7 0-1.3-.6-1.3-1.3V9zm-2.1 0c.8 0 1.4.6 1.4 1.4v5a1.4 1.4 0 0 1-2.8 0v-5C2 9.6 2.6 9 3.4 9zm17.2 0c.8 0 1.4.6 1.4 1.4v5a1.4 1.4 0 0 1-2.8 0v-5c0-.8.6-1.4 1.4-1.4zM15.4 3l1.2-1.7a.4.4 0 0 0-.7-.4l-1.3 1.9a7 7 0 0 0-5.2 0L8.1.9a.4.4 0 0 0-.7.4L8.6 3a6 6 0 0 0-3.1 5.1h13A6 6 0 0 0 15.4 3zM9 6a.8.8 0 1 1 0-1.6A.8.8 0 0 1 9 6zm6 0a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6z"/></svg>',
