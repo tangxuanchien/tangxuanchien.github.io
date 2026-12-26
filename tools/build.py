@@ -23,6 +23,9 @@ BRAND = "TXC Labs"
 EMAIL = "tangxuanchien511@gmail.com"
 YEAR = 2026
 DEV_URL = "https://play.google.com/store/apps/dev?id=7260813708846735372"
+# Visit counting: Cloudflare Web Analytics, no cookies. The token is public (it ships in every page).
+BEACON = ("<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
+          "data-cf-beacon='{\"token\": \"6315271c896a46daa15c119dbc402394\"}'></script>")
 
 # App data lives in content/apps/<slug>.json (one file per app, editable in the CMS).
 # status: "live" shows a Google Play button, "testing" shows "Coming soon".
@@ -285,7 +288,8 @@ def page(title: str, desc: str, body: str, path: str, image: str = "/assets/img/
 {body}
 {"" if bare else footer()}
 <script src="/assets/js/site.js?v={asset_version("assets/js/site.js")}" defer></script>
-{scripts}</body>
+{scripts}{BEACON}
+</body>
 </html>
 """
 
