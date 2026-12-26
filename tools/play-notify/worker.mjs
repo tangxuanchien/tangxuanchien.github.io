@@ -25,6 +25,8 @@ export const APPS = {
   "com.txclabs.themewidget":   { name: "Palettry",      key: "PALETTRY",  id: "4973254217970102347" },
   "vn.ar.drawing":             { name: "AR Art",        key: "ARART",     id: "4973088875194604501" },
   "com.txclabs.magic.fingers": { name: "Magic Fingers", key: "MAGIC",     id: "4976224871066339324" },
+  "com.chessisland.game":      { name: "Chess Island",  key: "CHESS",     id: "4976068495579853007" },
+  "vn.txclabs.pdf":            { name: "Markly",        key: "MARKLY",    id: "4973856476028975851" },
 };
 
 /* subscriptionNotification.notificationType -> [icon, text] */

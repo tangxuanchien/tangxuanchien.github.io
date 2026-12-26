@@ -3,7 +3,7 @@
 # Run from tools/play-notify:  powershell -ExecutionPolicy Bypass -File .\set-secrets.ps1
 $apps = [ordered]@{
   HOGICAM = "#hogicam"; DOMI = "#domi"; COLORUMI = "#colorumi"; BATTERY = "#battery-buddy"
-  BITARCADE = "#bitarcade"; JAVA = "#java-pocket"; PALETTRY = "#palettry"; ARART = "#ar-art"
+  BITARCADE = "#bitarcade"; JAVA = "#java-pocket"; PALETTRY = "#palettry"; ARART = "#ar-art"; CHESS = "#chess-island"; MAGIC = "#magic-fingers"; MARKLY = "#markly"
 }
 foreach ($key in $apps.Keys) {
   $secure = Read-Host "Webhook URL of $($apps[$key])" -AsSecureString
