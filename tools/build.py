@@ -259,7 +259,7 @@ def asset_version(rel: str) -> str:
 
 
 def page(title: str, desc: str, body: str, path: str, image: str = "/assets/img/og.png",
-         head: str = "", scripts: str = "") -> str:
+         head: str = "", scripts: str = "", bare: bool = False) -> str:
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -281,9 +281,9 @@ def page(title: str, desc: str, body: str, path: str, image: str = "/assets/img/
 {head}<script>(function(){{document.documentElement.classList.add('js');try{{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang');if(!l)l=(navigator.language||'').toLowerCase().indexOf('vi')===0?'vi':'en';document.documentElement.lang=l}}catch(e){{}}}})();</script>
 </head>
 <body>
-{nav()}
+{"" if bare else nav()}
 {body}
-{footer()}
+{"" if bare else footer()}
 <script src="/assets/js/site.js?v={asset_version("assets/js/site.js")}" defer></script>
 {scripts}</body>
 </html>
@@ -330,119 +330,126 @@ def footer() -> str:
 </footer>"""
 
 
-def cat_slug(name: str) -> str:
-    import re
-    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+# Home page (approved mockup: docs/product/features/home-lusion). The coffee section shows up only once there is
+# somewhere to pay: assets/img/vietqr.png (bank QR) and/or PAYPAL_URL.
+PAYPAL_URL = ""
+VIETQR = "/assets/img/vietqr.png"
+PLAT_ICON = {
+    "android": '<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3ddc84" d="M5.5 9h13v8.2c0 .7-.6 1.3-1.3 1.3H16v3a1.4 1.4 0 0 1-2.8 0v-3h-2.4v3a1.4 1.4 0 0 1-2.8 0v-3H6.8c-.7 0-1.3-.6-1.3-1.3V9zm-2.1 0c.8 0 1.4.6 1.4 1.4v5a1.4 1.4 0 0 1-2.8 0v-5C2 9.6 2.6 9 3.4 9zm17.2 0c.8 0 1.4.6 1.4 1.4v5a1.4 1.4 0 0 1-2.8 0v-5c0-.8.6-1.4 1.4-1.4zM15.4 3l1.2-1.7a.4.4 0 0 0-.7-.4l-1.3 1.9a7 7 0 0 0-5.2 0L8.1.9a.4.4 0 0 0-.7.4L8.6 3a6 6 0 0 0-3.1 5.1h13A6 6 0 0 0 15.4 3zM9 6a.8.8 0 1 1 0-1.6A.8.8 0 0 1 9 6zm6 0a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6z"/></svg>',
+    "windows": '<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00a4ef" d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg>',
+    "chrome": '<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fbbc04"/><path fill="#ea4335" d="M12 1a11 11 0 0 1 9.5 5.5H12a5.5 5.5 0 0 0-5.2 3.7L2.5 6.5A11 11 0 0 1 12 1z"/><path fill="#34a853" d="M2.5 6.5l4.7 8.2A5.5 5.5 0 0 0 13 17.4L9.5 22.7A11 11 0 0 1 2.5 6.500z"/><circle cx="12" cy="12" r="5" fill="#fff"/><circle cx="12" cy="12" r="4" fill="#4285f4"/></svg>',
+}
+DOWN_SVG = '<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>'
+PLAT_NAME = {"android": "Android", "windows": "Windows", "chrome": "Chrome"}
 
 
-def status_tag(a) -> str:
-    if is_chrome(a):
-        if a.get("store_url"):
-            return f'<span class="hm-tag hm-ok">{t(("On Chrome Web Store", "Trên Chrome Web Store"))}</span>'
-        return f'<span class="hm-tag hm-wait">{t(("Coming soon", "Sắp ra mắt"))}</span>'
-    if is_win(a):
-        if a.get("store_url"):
-            return f'<span class="hm-tag hm-ok">{t(("On Microsoft Store", "Trên Microsoft Store"))}</span>'
-        return f'<span class="hm-tag hm-wait">{t(("Coming soon", "Sắp ra mắt"))}</span>'
-    if a["status"] == "live":
-        return f'<span class="hm-tag hm-ok">{t(("On Google Play", "Đã lên Google Play"))}</span>'
-    return f'<span class="hm-tag hm-wait">{t(("In testing", "Đang thử nghiệm"))}</span>'
+def plat(a) -> str:
+    return "windows" if is_win(a) else "chrome" if is_chrome(a) else "android"
 
 
-def home_item(a, big: bool = False) -> str:
-    """One app on the home page: a banner card when big, else a compact row."""
+def home_card(a) -> str:
+    art = banner(a)
+    media = (f'<img class="lu-ban" src="{art}" alt="" loading="lazy" width="1024" height="500">' if art
+             else f'<span class="lu-noban"><img src="{a["icon"]}" alt="" loading="lazy"></span>')
     n = int(a.get("install_count") or 0)
-    tags = status_tag(a) + ('<span class="hm-tag">Windows</span>' if is_win(a) else '<span class="hm-tag">Chrome</span>' if is_chrome(a) else "") + f'<span class="hm-tag">{t(a["category"])}</span>'
-    if a["status"] == "live" and n:
-        tags += f'<span class="hm-tag">{fmt_count(n)} {t(("installs", "lượt cài"))}</span>'
-    text = (f'<div class="hm-txt"><h3>{esc(a["short"])}</h3><div class="hm-desc">{t(a["tagline"])}</div>'
-            f'<div class="hm-tags">{tags}</div></div>')
-    art = banner(a) if big else ""
-    if art:
-        inner = (f'<div class="hm-art"><img src="{art}" alt="" loading="lazy" width="1024" height="500"></div>'
-                 f'<div class="hm-foot"><img class="hm-icon" src="{a["icon"]}" alt="" width="64" height="64" loading="lazy">{text}</div>')
-    else:
-        inner = f'<img class="hm-icon" src="{a["icon"]}" alt="" width="72" height="72" loading="lazy">{text}'
-    get = ""
-    if is_win(a) and a.get("store_url"):
-        get = (f'<a class="hm-get" href="{esc(a["store_url"])}" target="_blank" rel="noopener" '
-               f'aria-label="Get {esc(a["short"])} on Microsoft Store">{MS_SVG}</a>')
-    elif is_chrome(a) and a.get("store_url"):
-        get = (f'<a class="hm-get" href="{esc(a["store_url"])}" target="_blank" rel="noopener" '
-               f'aria-label="Add {esc(a["short"])} to Chrome">{CHROME_SVG}</a>')
-    elif a["status"] == "live" and is_android(a):
-        get = (f'<a class="hm-get" href="{play_url(a)}" target="_blank" rel="noopener" '
-               f'aria-label="Get {esc(a["short"])} on Google Play">{PLAY_SVG}</a>')
-    return (f'<li class="hm-item{" hm-big" if art else ""}" data-st="{"windows" if is_win(a) else "chrome" if is_chrome(a) else "live" if a["status"] == "live" else "testing"}" '
-            f'data-cat="{cat_slug(a["category"][0])}"><a class="hm-main" href="/apps/{a["slug"]}/">{inner}</a>{get}</li>')
+    badge = ""
+    if is_android(a) and a["status"] != "live":
+        badge = f'<span class="lu-n wait">{t(("In testing", "Đang thử"))}</span>'
+    elif not is_android(a) and not a.get("store_url"):
+        badge = f'<span class="lu-n wait">{t(("Coming soon", "Sắp ra mắt"))}</span>'
+    elif is_android(a) and n:
+        badge = f'<span class="lu-n">{DOWN_SVG}{fmt_count(n)} <span class="sr">{t(("installs", "lượt cài"))}</span></span>'
+    return (f'<li class="rv" data-p="{plat(a)}"><a href="/apps/{a["slug"]}/"><span class="lu-media">{media}</span>'
+            f'<span class="lu-line"><img src="{a["icon"]}" alt="" width="44" height="44" loading="lazy">'
+            f'<strong>{esc(a["short"])}</strong><span title="{PLAT_NAME[plat(a)]}">{PLAT_ICON[plat(a)]}</span>{badge}</span></a></li>')
+
+
+def home_coffee() -> str:
+    qr, paypal = exists(VIETQR), PAYPAL_URL
+    if not (qr or paypal):
+        return ""
+    ways = ""
+    if qr:
+        ways += (f'<div class="lu-way"><h3>{t(("Bank transfer (Vietnam)", "Chuyển khoản (Việt Nam)"))}</h3>'
+                 f'<img class="lu-qr" src="{VIETQR}" alt="VietQR" loading="lazy"></div>')
+    if paypal:
+        ways += (f'<div class="lu-way"><h3>Visa / Mastercard</h3><div class="lu-cup" aria-hidden="true">☕</div>'
+                 f'<a class="lu-pill dark" href="{esc(paypal)}" target="_blank" rel="noopener">{t(("Pay with PayPal", "Trả qua PayPal"))}</a></div>')
+    return (f'<section class="lu-coffee rv" id="coffee"><h2>{t(("Buy us a coffee", "Mời chúng tôi ly cà phê"))}</h2>'
+            f'<p>{t(("Enjoying an app? Help us keep building.", "Thích app nào đó? Tiếp sức để chúng tôi làm tiếp."))}</p>'
+            f'<div class="lu-ways">{ways}</div></section>')
 
 
 def home() -> str:
-    android = [a for a in APPS if is_android(a)]
-    windows = [a for a in APPS if is_win(a)]
-    chrome = [a for a in APPS if is_chrome(a)]
-    live = sorted((a for a in android if a["status"] == "live"), key=lambda a: -int(a.get("install_count") or 0))
-    rest = [a for a in android if a["status"] != "live"]
-    featured, more = live[:4], live[4:] + rest
-    total_installs = sum(int(a.get("install_count") or 0) for a in live)
-
-    # Icons around the title; on wide screens with a mouse hero3d.js turns them into 3D blocks.
-    spots = [(4, 18), (13, 52), (3, 76), (18, 8), (82, 10), (90, 44), (79, 70), (93, 80)]
-    floats = "".join(
-        f'<span class="hm-fl" style="left:{x}%;top:{y}%;--z:{i % 3 + 1}"><img src="{a["icon"]}" alt="" style="--d:{i * -0.9:.1f}s"></span>'
-        for i, (a, (x, y)) in enumerate(zip(live + rest, spots))
-    )
-    facts = [f'<span>{len(APPS)} {t(("apps and games", "ứng dụng và game"))}</span>',
-             f'<span>{len(live)} {t(("on Google Play", "đã lên Google Play"))}</span>']
-    if total_installs:
-        facts.append(f'<span>{fmt_count(total_installs)} {t(("installs", "lượt cài"))}</span>')
-    # "App" is the fallback for apps without a category, so it gets no filter.
-    cats = sorted({a["category"] for a in android if a["category"][0] != "App"})
-    filters = [("all", ("All", "Tất cả")), ("live", ("On Google Play", "Đã lên Google Play")),
-               ("testing", ("In testing", "Đang thử nghiệm"))] + [(cat_slug(c[0]), c) for c in cats]
-    chips = "".join(
-        f'<button type="button" class="hm-chip" data-f="{key}" aria-pressed="{"true" if key == "all" else "false"}">{t(label)}</button>'
-        for key, label in filters
-    )
-
-    def block(key: str, title, apps, big: bool = False) -> str:
-        if not apps:
-            return ""
-        items = "".join(home_item(a, big) for a in apps)
-        cls = ' class="hm-featured"' if big else ""
-        return f'<section id="hm-{key}"{cls}><h2>{t(title)}</h2><ul class="hm-list">{items}</ul></section>'
-
-    values = "".join(
-        f'<div><h3>{t(title)}</h3><p class="muted">{t(text)}</p></div>'
-        for title, text in [
-            (("Privacy first", "Quyền riêng tư trước tiên"), ("Your photos and progress stay on your device.", "Ảnh và tiến độ của bạn nằm trên máy bạn.")),
-            (("Works offline", "Chạy được offline"), ("Wherever we can, apps run fully on-device.", "Khi có thể, app chạy hoàn toàn trên máy.")),
-            (("Small & polished", "Nhỏ gọn & chỉn chu"), ("Fewer features, done well.", "Ít tính năng nhưng làm kỹ.")),
-        ]
-    )
-    body = f"""<main class="hm">
-<section class="hm-hero">
-  <div class="hm-float" aria-hidden="true">{floats}</div>
-  <div class="hm-intro">
-    <h1>{t(("Small apps,", "Ứng dụng nhỏ,"))} <em>{t(("made with care", "làm bằng tâm huyết"))}</em></h1>
-    <p class="hm-lead">{t(("TXC Labs is an independent studio building camera, creative and game apps for users around the world.", "TXC Labs là studio độc lập làm ứng dụng camera, sáng tạo và game cho người dùng trên toàn thế giới."))}</p>
-    <p class="hm-facts">{"".join(facts)}</p>
-    <div class="hm-chips" role="group" aria-label="Filter apps">{chips}</div>
-  </div>
-</section>
-<div class="hm-wrap" id="apps">
-{block("feat", ("Featured", "Nổi bật"), featured, big=True)}
-{block("more", ("More apps", "Ứng dụng khác"), more, big=True)}
-{block("win", ("Windows apps", "Ứng dụng Windows"), windows)}
-{block("chr", ("Chrome extensions", "Tiện ích Chrome"), chrome)}
-<section id="hm-res" aria-live="polite" hidden><h2></h2><ul class="hm-list"></ul></section>
-<section class="hm-vals" id="about">{values}</section>
-<section class="hm-cta" id="contact"><h2>{t(("Let's talk", "Hãy trò chuyện"))}</h2><a class="btn btn-dark btn-lg" href="mailto:{EMAIL}">{MAIL}{t(("Email us", "Gửi email"))}</a></section>
+    import json
+    live = sorted((a for a in APPS if is_android(a) and a["status"] == "live"), key=lambda a: -int(a.get("install_count") or 0))
+    rest = [a for a in APPS if is_android(a) and a["status"] != "live"]
+    others = [a for a in APPS if is_win(a)] + [a for a in APPS if is_chrome(a)]
+    apps = live + rest + others
+    installs = sum(int(a.get("install_count") or 0) for a in live)
+    blocks = json.dumps([{"name": a["short"], "img": a["icon"], "url": f"/apps/{a['slug']}/"} for a in apps],
+                        ensure_ascii=False).replace("<", "\\u003c")
+    flat = "".join(f'<a href="/apps/{a["slug"]}/"><img src="{a["icon"]}" alt="{esc(a["short"])}" loading="lazy"></a>' for a in apps)
+    plats = [p for p in PLAT_NAME if any(plat(a) == p for a in apps)]
+    chips = "".join(f'<span class="p">{PLAT_ICON[p]}{PLAT_NAME[p]}</span>' for p in plats)
+    filters = (f'<button type="button" class="lu-pill" data-f="all" aria-pressed="true">{t(("All", "Tất cả"))}</button>'
+               + "".join(f'<button type="button" class="lu-pill" data-f="{p}" aria-pressed="false">{PLAT_ICON[p]}{PLAT_NAME[p]}</button>' for p in plats))
+    facts = [(len(apps), ("apps and games", "ứng dụng và game")), (len(live), ("on Google Play", "đang trên Google Play"))]
+    if installs:
+        facts.append((installs, ("installs", "lượt cài")))
+    facts = "".join(f'<span><b data-count="{n}">{fmt_count(n)}</b>{t(label)}</span>' for n, label in facts)
+    big = next((a for a in live if banner(a)), None)
+    big_html = (f'<a class="lu-big rv" href="/apps/{big["slug"]}/"><img class="zoom" src="{banner(big)}" alt="" width="1024" height="500">'
+                f'<span>{esc(big["short"])}</span></a>') if big else ""
+    privacy = "".join(f'<a href="/apps/{a["slug"]}/privacy/">{esc(a["short"])}</a>' for a in APPS if has_legal(a, "privacy"))
+    plus = "<i>+</i>"
+    lang = (f'<div class="lang" role="group" aria-label="Language"><button type="button" data-set="vi" aria-label="Tiếng Việt">{FLAG_VN}<span>VN</span></button>'
+            f'<button type="button" data-set="en" aria-label="English">{FLAG_EN}<span>EN</span></button></div>')
+    body = f"""<div class="lu-bar" aria-hidden="true"></div>
+<div class="lu">
+<header class="lu-head">
+  <a class="lu-logo" href="/"><b>tx</b>{BRAND}</a>
+  <p class="lu-tag">{t(("Official home of TXC Labs apps.", "Trang chính thức của TXC Labs."))}</p>
+  <div class="lu-pills">{lang}<a class="lu-pill dark" href="#contact">{t(("Contact", "Liên hệ"))}</a><a class="lu-pill" href="#apps">{t(("Apps", "Ứng dụng"))}</a></div>
+</header>
+<main>
+<div class="lu-stage">
+  <canvas aria-hidden="true"></canvas>
+  <div class="lu-flat">{flat}</div>
+  <div class="lu-tip"><span class="m">{t(("Move to push the blocks, click one to open the app", "Di chuột để đẩy khối, bấm vào khối để mở app"))}</span><span class="tp">{t(("Tap to push the blocks, tap one to open the app", "Chạm để đẩy khối, chạm vào khối để mở app"))}</span></div>
 </div>
-</main>"""
-    return page(f"{BRAND} — Independent mobile apps",
-                f"{BRAND} builds camera, creative and game apps for Android: {', '.join(a['short'] for a in live or APPS)}.",
-                body, "/",
+<div class="lu-marks">{plus}{plus}<span>{t(("Scroll to explore", "Cuộn để xem"))}</span>{plus}{plus}</div>
+<section class="lu-state rv" id="about">
+  <h1><span class="l1">{t(("One place for", "Một nơi cho"))}</span> <em>{t(("everything we make", "mọi thứ chúng tôi làm"))}</em></h1>
+  <div class="lu-two"><div>
+    <div class="lu-plats">{chips}</div>
+    <p>{t(("Independent studio: apps, games and extensions.", "Studio độc lập: ứng dụng, game và tiện ích."))}</p>
+    <div class="lu-facts">{facts}</div>
+  </div></div>
+</section>
+{big_html}
+<div class="lu-work rv" id="apps">
+  <h2>{t(("Our apps", "Ứng dụng"))}</h2>
+  <div class="lu-filter" role="group" aria-label="Filter apps">{filters}</div>
+</div>
+<ul class="lu-grid">{"".join(home_card(a) for a in apps)}</ul>
+{home_coffee()}
+<section class="lu-cta rv" id="contact">
+  <p>{t(("Bugs, ideas or questions about your data", "Báo lỗi, góp ý hoặc hỏi về dữ liệu của bạn"))}</p>
+  <h2>{t(("Write to us", "Viết cho chúng tôi"))}</h2>
+  <a class="lu-pill dark" href="mailto:{EMAIL}">{MAIL}{t(("Send an email", "Gửi email"))}</a>
+</section>
+</main>
+<footer class="lu-foot">
+  <div><h3>{BRAND}</h3><a href="{DEV_URL}" target="_blank" rel="noopener">{t(("TXC Labs on Google Play", "TXC Labs trên Google Play"))}</a><p>&copy; {YEAR} {BRAND}</p></div>
+  <div><h3>{t(("Contact", "Liên hệ"))}</h3><a href="mailto:{EMAIL}">{EMAIL}</a></div>
+  <div><h3>{t(("Privacy policies", "Chính sách quyền riêng tư"))}</h3><div class="lu-legal">{privacy}</div></div>
+</footer>
+</div>
+<script type="application/json" id="lu-data">{blocks}</script>"""
+    return page(f"{BRAND} — Apps, games and extensions",
+                f"Official home of {BRAND} apps for Android, Windows and Chrome: {', '.join(a['short'] for a in apps)}.",
+                body, "/", bare=True,
                 head=f'<link rel="stylesheet" href="/assets/css/home.css?v={asset_version("assets/css/home.css")}">\n',
                 scripts=(f'<script src="/assets/js/home.js?v={asset_version("assets/js/home.js")}" defer></script>\n'
                          f'<script type="module" src="/assets/js/hero3d.js?v={asset_version("assets/js/hero3d.js")}"></script>\n'))

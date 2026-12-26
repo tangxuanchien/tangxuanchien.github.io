@@ -1,162 +1,150 @@
-// 3D pile: each app icon is a rounded block that drops to the bottom of the window and reacts to the mouse.
-// The canvas covers the whole window, so flying blocks are never cut off, and it lets clicks through.
-// Wide screens with a mouse only. Anywhere else the floating icons stay.
-const wide = matchMedia('(min-width:1000px) and (hover:hover) and (pointer:fine)').matches;
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const hero = document.querySelector('.hm-hero');
-if (wide && !calm && hero) start().catch((e) => console.warn('hero3d off:', e));
+// 3D pile in the home page frame: every app icon is a glossy block; the mouse pushes them, a click opens the app.
+// Without WebGL (or if anything fails) the flat icon list under the canvas stays.
+start().catch((e) => console.warn('hero3d off:', e));
 
 async function start() {
+  const stage = document.querySelector('.lu-stage'), canvas = stage.querySelector('canvas');
+  const data = JSON.parse(document.getElementById('lu-data').textContent);
+  const small = matchMedia('(max-width:800px)').matches, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   // The library is large: fetch it only after the page itself has loaded.
   if (document.readyState !== 'complete') await new Promise((ok) => addEventListener('load', ok, { once: true }));
   const THREE = await import('../vendor/three.module.min.js');
-  const icons = [...document.querySelectorAll('.hm-float img')].map((i) => i.getAttribute('src'));
-  const images = await Promise.all(icons.map((src) => new Promise((ok, no) => {
-    const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src;
-  })));
+  const load = (src) => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; });
+  const images = await Promise.all(data.map((a) => load(a.img)));
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  const canvas = renderer.domElement;
-  canvas.className = 'hm-3d';
-  canvas.setAttribute('aria-hidden', 'true');
-  const stage = document.createElement('div');
-  stage.className = 'hm-pile';
-  stage.appendChild(canvas);
-  document.body.appendChild(stage);
-  document.body.classList.add('hm-pile-on');
-
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(30, 1, 10, 6000);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x28305a, 2.1));
-  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-0.4, 0.8, 1); scene.add(sun);
-  const glow = new THREE.PointLight(0x7a9bff, 3, 700, 0); glow.position.set(0, 0, 220); scene.add(glow);
+  const camera = new THREE.PerspectiveCamera(30, 1, .1, 200);
 
-  // World units are CSS pixels, origin in the middle of the window.
-  let W = 0, H = 0;
-  function resize() {
-    W = stage.clientWidth; H = stage.clientHeight;
-    renderer.setSize(W, H, false);
-    camera.aspect = W / H;
-    camera.position.set(0, 0, H / 2 / Math.tan(THREE.MathUtils.degToRad(15)));
-    camera.updateProjectionMatrix();
+  // studio-like reflections, made here so no extra file is needed
+  const room = new THREE.Scene();
+  room.background = new THREE.Color(0x0a0d1c);
+  for (const [color, k, x, y, z, w, h] of [[0xffffff, 6, 0, 8, 2, 8, 3], [0x3d6bff, 5, -9, 0, 3, 3, 9], [0x9b5cff, 5, 9, -1, 2, 3, 9], [0xffffff, 2, 3, 2, 9, 4, 2]]) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(k), side: THREE.DoubleSide }));
+    m.position.set(x, y, z); m.lookAt(0, 0, 0); room.add(m);
   }
-  resize();
-  addEventListener('resize', resize);
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(room, .04).texture;
+  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-3, 5, 6); scene.add(key);
+  const rim = new THREE.DirectionalLight(0x7a9bff, 2.4); rim.position.set(5, -2, 2); scene.add(rim);
 
   function rounded(size, radius) {
     const h = size / 2, s = new THREE.Shape();
-    s.moveTo(-h + radius, -h);
-    s.lineTo(h - radius, -h); s.quadraticCurveTo(h, -h, h, -h + radius);
+    s.moveTo(-h + radius, -h); s.lineTo(h - radius, -h); s.quadraticCurveTo(h, -h, h, -h + radius);
     s.lineTo(h, h - radius); s.quadraticCurveTo(h, h, h - radius, h);
     s.lineTo(-h + radius, h); s.quadraticCurveTo(-h, h, -h, h - radius);
     s.lineTo(-h, -h + radius); s.quadraticCurveTo(-h, -h, -h + radius, -h);
     return s;
   }
+  function block(size, depth) {
+    const g = new THREE.ExtrudeGeometry(rounded(size - .16, size * .24), { depth: depth - .16, bevelEnabled: true, bevelSize: .08, bevelThickness: .08, bevelSegments: 6, curveSegments: 16 });
+    g.translate(0, 0, -(depth - .16) / 2); return g;
+  }
   function face(im) {
     const c = document.createElement('canvas'); c.width = c.height = 256;
-    const g = c.getContext('2d');
-    g.beginPath(); g.roundRect(0, 0, 256, 256, 58); g.clip(); g.drawImage(im, 0, 0, 256, 256);
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
-    return t;
+    const g = c.getContext('2d'); g.beginPath(); g.roundRect(0, 0, 256, 256, 62); g.clip(); g.drawImage(im, 0, 0, 256, 256);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
   }
-  function edgeColor(im) {
+  function edge(im) {
     const c = document.createElement('canvas'); c.width = c.height = 1;
     const g = c.getContext('2d'); g.drawImage(im, 0, 0, 1, 1);
-    const [r, gr, b] = g.getImageData(0, 0, 1, 1).data;
-    return new THREE.Color(`rgb(${r},${gr},${b})`);
+    const [r, gr, b] = g.getImageData(0, 0, 1, 1).data; return new THREE.Color(`rgb(${r},${gr},${b})`);
   }
+  const gloss = (color) => new THREE.MeshPhysicalMaterial({ color, roughness: .22, metalness: .1, clearcoat: 1, clearcoatRoughness: .12 });
 
-  const SIZE = Math.max(68, Math.min(84, W / 16));
-  const DEPTH = SIZE * 0.34, R = SIZE * 0.54;
-  const body = new THREE.ExtrudeGeometry(rounded(SIZE - 8, SIZE * 0.22), {
-    depth: DEPTH - 8, bevelEnabled: true, bevelSize: 4, bevelThickness: 4, bevelSegments: 4, curveSegments: 12,
-  });
-  body.translate(0, 0, -(DEPTH - 8) / 2);
-  const plane = new THREE.PlaneGeometry(SIZE - 4, SIZE - 4);
-
-  const blocks = images.map((im, i) => {
+  const bodies = [];
+  function add(mesh, r, app) {
+    const a = Math.random() * Math.PI * 2, d = 5 + Math.random() * 6;
+    const b = { mesh, r, app, v: new THREE.Vector3(), spin: new THREE.Vector3((Math.random() - .5), (Math.random() - .5), (Math.random() - .5)), phase: Math.random() * 9 };
+    mesh.position.set(Math.cos(a) * d, Math.sin(a) * d * .6, (Math.random() - .5) * 4);
+    mesh.userData.body = b; scene.add(mesh); bodies.push(b);
+  }
+  // app blocks
+  const appGeo = block(1.7, .62), plane = new THREE.PlaneGeometry(1.62, 1.62);
+  data.forEach((app, i) => {
     const group = new THREE.Group();
-    group.add(new THREE.Mesh(body, new THREE.MeshStandardMaterial({ color: edgeColor(im), roughness: 0.42, metalness: 0.12 })));
-    const mat = new THREE.MeshBasicMaterial({ map: face(im), transparent: true, toneMapped: false });
-    const front = new THREE.Mesh(plane, mat); front.position.z = DEPTH / 2 + 0.6; group.add(front);
-    const back = new THREE.Mesh(plane, mat); back.position.z = -DEPTH / 2 - 0.6; back.rotation.y = Math.PI; group.add(back);
-    scene.add(group);
-    return {
-      group,
-      x: ((i + 0.5) / images.length - 0.5) * W * 0.78 + (Math.random() - 0.5) * 60,
-      y: H / 2 + SIZE + i * SIZE * 0.55,
-      z: (i % 3 - 1) * 26,
-      vx: (Math.random() - 0.5) * 160, vy: 0,
-      a: (Math.random() - 0.5) * 2, va: (Math.random() - 0.5) * 3,
-      tx: 0, ty: 0,
-    };
+    group.add(new THREE.Mesh(appGeo, gloss(edge(images[i]))));
+    const mat = new THREE.MeshBasicMaterial({ map: face(images[i]), transparent: true, toneMapped: false });
+    const front = new THREE.Mesh(plane, mat); front.position.z = .32; group.add(front);
+    const back = new THREE.Mesh(plane, mat); back.position.z = -.32; back.rotation.y = Math.PI; group.add(back);
+    add(group, .98, app);
   });
-
-  const mouse = { x: 0, y: 0, vx: 0, vy: 0, in: false };
-  addEventListener('pointermove', (e) => {
-    const r = stage.getBoundingClientRect(), x = e.clientX - r.left - W / 2, y = H / 2 - (e.clientY - r.top);
-    if (mouse.in) { mouse.vx = x - mouse.x; mouse.vy = y - mouse.y; }
-    mouse.x = x; mouse.y = y; mouse.in = true;
-  });
-  document.documentElement.addEventListener('pointerleave', () => { mouse.in = false; });
-  addEventListener('pointerdown', (e) => {
-    if (e.target.closest('a,button')) return;
-    for (const b of blocks) {
-      const dx = b.x - mouse.x, dy = b.y - mouse.y, d = Math.hypot(dx, dy) || 1;
-      if (d < 420) { const k = (1 - d / 420) * 1300; b.vx += dx / d * k; b.vy += dy / d * k + k * 0.6; b.va += (Math.random() - 0.5) * 12; }
-    }
-  });
-
-  function step(dt) {
-    const floor = -H / 2 + R + 8, wall = W / 2 - R - 8;
-    for (const b of blocks) {
-      b.vy -= 1500 * dt;
-      if (mouse.in) {
-        const dx = b.x - mouse.x, dy = b.y - mouse.y, d = Math.hypot(dx, dy) || 1, reach = R + 70;
-        if (d < reach) {
-          const k = (1 - d / reach);
-          b.vx += (dx / d * 2600 * k + mouse.vx * 14 * k) * dt * 3;
-          b.vy += (dy / d * 2600 * k + mouse.vy * 14 * k + 1500 * k) * dt * 3;
-          b.va -= dx / d * 14 * k * dt;
-        }
-      }
-      b.x += b.vx * dt; b.y += b.vy * dt;
-    }
-    for (let n = 0; n < 4; n++) {
-      for (let i = 0; i < blocks.length; i++) for (let j = i + 1; j < blocks.length; j++) {
-        const p = blocks[i], q = blocks[j], dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1, over = R * 2 - d;
-        if (over <= 0) continue;
-        const ux = dx / d, uy = dy / d;
-        p.x -= ux * over / 2; p.y -= uy * over / 2; q.x += ux * over / 2; q.y += uy * over / 2;
-        const rel = (q.vx - p.vx) * ux + (q.vy - p.vy) * uy;
-        if (rel < 0) { const k = rel * 0.62; p.vx += ux * k; p.vy += uy * k; q.vx -= ux * k; q.vy -= uy * k; p.va -= rel * 0.0015; q.va += rel * 0.0015; }
-      }
-      for (const b of blocks) {
-        if (b.y < floor) { b.y = floor; if (b.vy < 0) b.vy *= -0.28; b.vx *= 0.97; b.va += (b.vx / R * -1 - b.va) * 0.08; }
-        if (b.x < -wall) { b.x = -wall; b.vx = Math.abs(b.vx) * 0.5; }
-        if (b.x > wall) { b.x = wall; b.vx = -Math.abs(b.vx) * 0.5; }
-      }
-    }
-    for (const b of blocks) {
-      b.vx *= 0.995; b.va *= 0.975;
-      if (b.y <= floor + 2) b.va -= Math.sin(b.a * 4) * 1.6 * dt; // settle on a flat side
-      b.a += b.va * dt;
-      const look = mouse.in ? 1 : 0;
-      b.ty += (look * Math.max(-0.6, Math.min(0.6, (mouse.x - b.x) / 700)) - b.ty) * 0.08;
-      b.tx += (look * Math.max(-0.5, Math.min(0.5, (b.y - mouse.y) / 700)) - b.tx) * 0.08;
-      b.group.position.set(b.x, b.y, b.z);
-      b.group.rotation.set(b.tx - 0.08, b.ty, b.a);
-    }
-    mouse.vx *= 0.6; mouse.vy *= 0.6;
-    glow.position.set(mouse.in ? mouse.x : 0, mouse.in ? mouse.y : 0, 220);
+  // plain blocks in the site colours fill the pile
+  const colors = [0x3d6bff, 0x7b55e8, 0xeef1fa, 0x141a2c];
+  for (let i = 0; i < (small ? 8 : 22); i++) {
+    const s = .7 + Math.random() * .8;
+    add(new THREE.Mesh(block(s, s * .8), gloss(colors[i % 4])), s * .6, null);
   }
 
-  let last = 0;
-  renderer.setAnimationLoop((now) => {
-    const dt = Math.min((now - last) / 1000 || 0.016, 0.033); last = now;
-    step(dt); renderer.render(scene, camera);
+  let tall = false;
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h; tall = w < h * 1.1;
+    camera.position.set(0, 0, tall ? 22 / Math.max(.7, camera.aspect + .15) : 13.5); camera.updateProjectionMatrix();
+  }
+  resize(); new ResizeObserver(resize).observe(stage);
+
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), mouse = new THREE.Vector3(), flat = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+  let inside = false, down = null, hover = null;
+  function point(e) {
+    const r = canvas.getBoundingClientRect();
+    ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+    ray.setFromCamera(ndc, camera); ray.ray.intersectPlane(flat, mouse); inside = true;
+  }
+  const pick = () => { const hit = ray.intersectObjects(bodies.filter((b) => b.app).map((b) => b.mesh), true)[0]; let o = hit && hit.object; while (o && !o.userData.body) o = o.parent; return o && o.userData.body; };
+  const tip = stage.querySelector('.lu-tip'), tipText = tip.innerHTML;
+  canvas.addEventListener('pointermove', (e) => {
+    point(e); hover = pick(); canvas.style.cursor = hover ? 'pointer' : 'default';
+    if (hover) tip.textContent = hover.app.name; else tip.innerHTML = tipText;
   });
+  canvas.addEventListener('pointerleave', () => { inside = false; hover = null; tip.innerHTML = tipText; });
+  canvas.addEventListener('pointerdown', (e) => { point(e); down = [e.clientX, e.clientY]; });
+  canvas.addEventListener('pointerup', (e) => {
+    if (!down) return; const moved = Math.hypot(e.clientX - down[0], e.clientY - down[1]); down = null;
+    if (moved > 8) return; point(e); const b = pick();
+    if (b) location.href = b.app.url;
+    else for (const o of bodies) { const d = o.mesh.position.clone().sub(mouse); o.v.add(d.setLength(14 / (1 + d.length()))); }
+    if (e.pointerType === 'touch') inside = false;
+  });
+
+  const diff = new THREE.Vector3(), rest = new THREE.Quaternion(), turn = new THREE.Quaternion(), eu = new THREE.Euler();
+  let time = 0;
+  function step(dt) {
+    time += dt;
+    for (const b of bodies) {
+      const p = b.mesh.position;
+      diff.set(-p.x * (tall ? 1.5 : .5), -p.y * (tall ? .8 : 1.6), -p.z * 2.2);
+      b.v.addScaledVector(diff, dt * 1.6);
+      if (inside) { diff.copy(p).sub(mouse); diff.z *= .3; const d = diff.length(), reach = 2.6; if (d < reach) b.v.addScaledVector(diff.normalize(), (reach - d) * 34 * dt); }
+      b.v.multiplyScalar(Math.pow(.18, dt));
+      p.addScaledVector(b.v, dt);
+    }
+    for (let n = 0; n < 2; n++) for (let i = 0; i < bodies.length; i++) for (let j = i + 1; j < bodies.length; j++) {
+      const a = bodies[i], b = bodies[j]; diff.copy(b.mesh.position).sub(a.mesh.position);
+      const d = diff.length() || .001, over = a.r + b.r - d; if (over <= 0) continue;
+      diff.multiplyScalar(over / d / 2); a.mesh.position.sub(diff); b.mesh.position.add(diff);
+      a.v.addScaledVector(diff, -4); b.v.addScaledVector(diff, 4);
+    }
+    for (const b of bodies) {
+      const q = b.mesh.quaternion, push = Math.min(b.v.length() * .25, 2);
+      if (b.app) { // app blocks keep facing the visitor, so the icon stays readable
+        eu.set(Math.sin(time * .5 + b.phase) * .28 - b.v.y * .08, Math.cos(time * .4 + b.phase) * .38 + b.v.x * .08, Math.sin(time * .3 + b.phase) * .18);
+        if (b === hover) eu.set(0, 0, 0);
+        q.slerp(rest.setFromEuler(eu), Math.min(1, dt * 4));
+        const s = b === hover ? 1.18 : 1; b.mesh.scale.lerp(diff.set(s, s, s), Math.min(1, dt * 8));
+      } else {
+        turn.setFromEuler(eu.set(b.spin.x * dt * (.3 + push), b.spin.y * dt * (.3 + push), b.spin.z * dt * (.3 + push))); q.premultiply(turn);
+      }
+    }
+  }
+  for (let i = 0; i < 260; i++) step(.016);
+  const draw = () => renderer.render(scene, camera);
+  let last = 0, visible = true;
+  const loop = (now) => { const dt = Math.min((now - last) / 1000 || .016, .033); last = now; step(dt); draw(); };
+  if (calm) draw(); else renderer.setAnimationLoop(loop);
+  new IntersectionObserver(([e]) => { if (calm) return; renderer.setAnimationLoop(e.isIntersecting ? loop : null); }).observe(stage);
+  stage.classList.add('on');
   // For checks and screenshots when the tab is in the background.
-  window.__hero3d = { blocks, run(n) { for (let i = 0; i < n; i++) step(0.016); renderer.render(scene, camera); } };
+  window.__lu = { bodies, run(n) { for (let i = 0; i < n; i++) step(.016); draw(); } };
 }
