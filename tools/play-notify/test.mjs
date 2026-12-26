@@ -35,6 +35,19 @@ assert.match(describe({ packageName: "vn.ar.drawing", subscriptionNotification: 
 assert.match(describe({ packageName: "vn.ar.drawing", subscriptionNotification: { notificationType: 99, subscriptionId: "m" } }), /loại 99/);
 assert.equal(describe({ packageName: "x" }), null);
 
+// a wrong value in an app's secret must not crash: the fallback channel gets the message
+assert.equal(hookFor(buy.packageName, { ...env, DISCORD_DOMI: "1234 5678" }), env.DISCORD_WEBHOOK);
+assert.equal(hookFor(buy.packageName, { ...env, DISCORD_DOMI: env.DISCORD_DOMI + "\r\n" }), env.DISCORD_DOMI);
+sent.length = 0;
+assert.equal((await post(buy, { ...env, DISCORD_DOMI: "not a link" })).status, 200);
+assert.deepEqual(sent.map(s => s.url), [env.DISCORD_WEBHOOK]);
+const tried = [];
+globalThis.fetch = async url => { tried.push(url); return url === env.DISCORD_DOMI ? { ok: false, status: 404 } : { ok: true, status: 204 }; };
+assert.equal((await post(buy)).status, 200);
+assert.deepEqual(tried, [env.DISCORD_DOMI, env.DISCORD_WEBHOOK], "deleted webhook -> fallback");
+globalThis.fetch = async () => { throw new TypeError("network"); };
+assert.equal((await post(buy)).status, 502);
+
 globalThis.fetch = async () => ({ ok: false, status: 429 });
 assert.equal((await post(buy)).status, 502);
 

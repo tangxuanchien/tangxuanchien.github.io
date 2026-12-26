@@ -59,17 +59,32 @@ export function describe(n) {
   return null;
 }
 
+/* a pasted secret can be anything: only an https link counts as a webhook */
+const link = v => (/^https:\/\/\S+$/.test(String(v || "").trim()) ? String(v).trim() : "");
+
 /** The app's own webhook, or the fallback one. */
 export function hookFor(pkg, env) {
   const app = APPS[pkg];
-  return (app && env["DISCORD_" + app.key]) || env.DISCORD_WEBHOOK || "";
+  return link(app && env["DISCORD_" + app.key]) || link(env.DISCORD_WEBHOOK);
+}
+
+/** Post to the app's channel; if that webhook is gone (deleted or mistyped), use the fallback channel. */
+async function deliver(pkg, env, content) {
+  const hook = hookFor(pkg, env), fallback = link(env.DISCORD_WEBHOOK);
+  const res = await post(hook, content);
+  if ((res.status === 401 || res.status === 404) && fallback && fallback !== hook) return post(fallback, content);
+  return res;
 }
 
 async function post(hook, content) {
-  return fetch(hook, {
-    method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ content, allowed_mentions: { parse: [] } }),
-  });
+  try {
+    return await fetch(hook, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ content, allowed_mentions: { parse: [] } }),
+    });
+  } catch {
+    return { ok: false, status: 0 }; // unreachable: report it like any failed post instead of crashing
+  }
 }
 
 const same = (a, b) => {
@@ -146,9 +161,8 @@ export async function checkReviews(env, limit = 25) {
       if ((await env.SEEN.get(key)) === stamp) continue;
       if (msg && !first) {
         if (sent >= limit) return { sent, more: true };
-        const hook = hookFor(pkg, env);
-        if (!hook) continue;
-        const res = await post(hook, msg.text);
+        if (!hookFor(pkg, env)) continue;
+        const res = await deliver(pkg, env, msg.text);
         if (!res.ok) continue; // try again on the next run
         sent++;
       }
@@ -209,9 +223,8 @@ export async function checkVitals(env, now = new Date()) {
       if (!found || found.users < MIN_VITALS_USERS || found.rate <= v.limit) continue;
       const key = `vit:${pkg}:${v.kind}`;
       if ((await env.SEEN.get(key)) === found.date) continue;
-      const hook = hookFor(pkg, env);
-      if (!hook) continue;
-      if (!(await post(hook, formatVitals(pkg, v, found))).ok) { failed = true; continue; }
+      if (!hookFor(pkg, env)) continue;
+      if (!(await deliver(pkg, env, formatVitals(pkg, v, found))).ok) { failed = true; continue; }
       await env.SEEN.put(key, found.date, { expirationTtl: 60 * 60 * 24 * 30 });
       sent++;
     }
@@ -239,9 +252,8 @@ export default {
 
     const text = describe(note);
     if (!text) return new Response("ignored");
-    const hook = hookFor(note.packageName, env);
-    if (!hook) return new Response("no webhook", { status: 500 });
-    const r = await post(hook, text);
+    if (!hookFor(note.packageName, env)) return new Response("no webhook", { status: 500 });
+    const r = await deliver(note.packageName, env, text);
     // 5xx makes Pub/Sub retry later; Discord rate limits (429) end up here too
     return r.ok ? new Response("sent") : new Response("discord " + r.status, { status: 502 });
   },
