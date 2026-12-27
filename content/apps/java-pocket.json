@@ -36,69 +36,69 @@
   },
   "tagline": {
     "en": "Play your Java .jar games on retro keypad phones, portrait or landscape.",
-    "vi": "Chơi các trò chơi Java .jar của bạn trên điện thoại bàn phím cổ điển, ở chế độ dọc hoặc ngang."
+    "vi": "Chơi game Java .jar trên điện thoại bàn phím cổ điển, dọc hoặc ngang."
   },
   "about": {
     "en": "Java Pocket turns your Android phone into a classic keypad phone, so your old Java (J2ME) games feel the way you remember them. PICK YOUR HANDSET",
-    "vi": "Java Pocket biến điện thoại Android của bạn thành một chiếc điện thoại bàn phím cổ điển, giúp bạn trải nghiệm những trò chơi Java (J2ME) cũ như xưa. CHỌN THIẾT BỊ CỦA BẠN"
+    "vi": "Java Pocket biến Android thành điện thoại bàn phím ngày xưa, để game Java (J2ME) cũ đúng như bạn nhớ. CHỌN MÁY"
   },
   "features": [
     {
       "en": "Retro phone shells in many shapes and screen sizes, from tiny square screens to tall and wide ones",
-      "vi": "Retro phone shells in many shapes and screen sizes, from tiny square screens to tall and wide ones"
+      "vi": "Vỏ máy retro nhiều kiểu dáng, nhiều cỡ màn"
     },
     {
       "en": "Change the shell colour and key colour of each handset",
-      "vi": "Change the shell colour and key colour of each handset"
+      "vi": "Đổi màu vỏ và màu phím"
     },
     {
       "en": "Turn your phone sideways for a landscape shell, with the D-pad on one side and number keys on the other",
-      "vi": "Turn your phone sideways for a landscape shell, with the D-pad on one side and number keys on the other"
+      "vi": "Xoay ngang: phím điều hướng một bên, phím số một bên"
     },
     {
       "en": "Prefer it simple? Switch to the plain emulator keypad",
-      "vi": "Prefer it simple? Switch to the plain emulator keypad"
+      "vi": "Hoặc dùng bàn phím đơn giản"
     },
     {
       "en": "Import .jar or .jad files from your device, or open them straight from another app",
-      "vi": "Import .jar or .jad files from your device, or open them straight from another app"
+      "vi": "Nhập file .jar, .jad hoặc mở từ app khác"
     },
     {
       "en": "Screen size is detected from the game file, and you can change it for any game",
-      "vi": "Screen size is detected from the game file, and you can change it for any game"
+      "vi": "Tự nhận cỡ màn, chỉnh riêng từng game"
     },
     {
       "en": "Fit, stretch or original size, per game",
-      "vi": "Fit, stretch or original size, per game"
+      "vi": "Vừa khung, kéo giãn hoặc cỡ gốc"
     },
     {
       "en": "Game sound and volume controls",
-      "vi": "Game sound and volume controls"
+      "vi": "Âm thanh và âm lượng"
     },
     {
       "en": "Save slots to keep and restore your progress data",
-      "vi": "Save slots to keep and restore your progress data"
+      "vi": "Ô lưu tiến trình"
     },
     {
       "en": "No game files are included. Import only games you have the right to use.",
-      "vi": "No game files are included. Import only games you have the right to use."
+      "vi": "Không kèm game. Chỉ nhập game bạn có quyền sử dụng."
     },
     {
       "en": "Compatibility differs from game to game.",
-      "vi": "Compatibility differs from game to game."
+      "vi": "Độ tương thích tùy từng game."
     },
     {
       "en": "Java Pocket is an independent app. It is not affiliated with or endorsed by any phone maker or game publisher.",
-      "vi": "Java Pocket is an independent app. It is not affiliated with or endorsed by any phone maker or game publisher."
+      "vi": "App độc lập, không liên kết với hãng điện thoại hay nhà phát hành."
     },
     {
       "en": "Available in 12 languages.",
-      "vi": "Available in 12 languages."
+      "vi": "Có 12 ngôn ngữ."
     }
   ],
   "note": {
     "en": "PLAY YOUR OWN .JAR GAMES REAL KEYPAD CONTROLS Soft keys, D-pad, number keys, star and hash, laid out like the phones these games were made for. FREE AND PREMIUM Java Pocket is free with ads. The free version holds up to 5 games and 5 save slots. Premium removes ads and both limits, as a weekly or monthly subscription or a one-time lifetime purchase. Subscriptions renew automatically until cancelled in Google Play. GOOD TO KNOW",
-    "vi": "CHƠI GAME .JAR CỦA RIÊNG BẠN ĐIỀU KHIỂN BÀN PHÍM THỰC TẾ Các phím mềm, phím điều hướng D-pad, phím số, phím sao và phím thăng, được bố trí giống như trên điện thoại mà các game này được thiết kế. MIỄN PHÍ VÀ CAO CẤP Java Pocket có phiên bản miễn phí kèm quảng cáo. Phiên bản miễn phí có thể lưu tối đa 5 game và 5 slot. Phiên bản cao cấp loại bỏ quảng cáo và cả hai giới hạn này, dưới dạng đăng ký hàng tuần hoặc hàng tháng hoặc mua một lần trọn đời. Đăng ký sẽ tự động gia hạn cho đến khi bị hủy trên Google Play. LƯU Ý"
+    "vi": "GAME .JAR CỦA BẠN PHÍM NHƯ MÁY THẬT Phím mềm, D-pad, phím số, * và #. MIỄN PHÍ VÀ PREMIUM Miễn phí kèm quảng cáo: tối đa 5 game, 5 ô lưu. Premium bỏ quảng cáo và giới hạn, theo gói tuần, tháng hoặc mua trọn đời. Gói đăng ký tự gia hạn đến khi hủy trên Google Play. LƯU Ý"
   },
   "play_stats": {
     "date": "2026-12-22",
@@ -118,7 +118,7 @@
     ]
   },
   "installs": "100+",
-  "install_count": 247,
+  "install_count": 275,
   "category": {
     "en": "Entertainment",
     "vi": "Giải trí"

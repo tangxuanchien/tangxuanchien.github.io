@@ -6,8 +6,8 @@
   "order": 120,
   "play": {
     "track": "closed",
-    "version": "3 (0.7.0)",
-    "version_code": 3
+    "version": "0.7.1",
+    "version_code": 4
   },
   "icon": "/assets/img/chess-island/icon.webp",
   "banner": "/assets/img/chess-island/banner.webp",

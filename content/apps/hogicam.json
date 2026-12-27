@@ -10,24 +10,24 @@
   },
   "tagline": {
     "en": "Shoot retro photos with 20 cameras, from 35mm film to Y2K digicams.",
-    "vi": "Chụp những bức ảnh mang phong cách cổ điển với 20 loại máy ảnh khác nhau, từ máy ảnh phim 35mm đến máy ảnh kỹ thuật số thời kỳ Y2K."
+    "vi": "Chụp ảnh retro với 20 máy, từ film 35mm đến digicam Y2K."
   },
   "about": {
     "en": "Hogicam brings the feel of a vintage camera to your phone. Pick a camera from the shelf, preview its look in the viewfinder, and shoot photos and videos in your favorite style. Explore 20 retro cameras:",
-    "vi": "Hogicam mang đến cảm giác của một chiếc máy ảnh cổ điển cho điện thoại của bạn. Chọn một chiếc máy ảnh từ kệ, xem trước giao diện trong khung ngắm và chụp ảnh cũng như quay video theo phong cách yêu thích của bạn. Khám phá 20 máy ảnh retro:"
+    "vi": "Hogicam mang cảm giác máy ảnh cổ lên điện thoại. Chọn một máy trên kệ, xem màu trong khung ngắm rồi chụp ảnh, quay video theo phong cách bạn thích. 20 máy ảnh retro:"
   },
   "features": [
     {
       "en": "Warm 35mm film and disposable camera tones",
-      "vi": "Tông màu ấm áp của phim 35mm và máy ảnh dùng một lần"
+      "vi": "Tông ấm của film 35mm và máy dùng một lần"
     },
     {
       "en": "Y2K digicams and DV camcorders",
-      "vi": "Máy ảnh kỹ thuật số Y2K và máy quay DV"
+      "vi": "Digicam Y2K và máy quay DV"
     },
     {
       "en": "Soft glow, color fringing, round lens corners, pixel effects and more",
-      "vi": "Ánh sáng dịu, viền màu, góc ống kính tròn, hiệu ứng pixel và hơn thế nữa"
+      "vi": "Ánh sáng mềm, viền màu, góc bo tròn, hiệu ứng pixel và hơn thế"
     }
   ],
   "landscape": false,
@@ -77,6 +77,6 @@
   "install_count": 76,
   "note": {
     "en": "Each camera has its own character, with its own mix of color, film grain, glow and vignette. Toggle the date stamp, adjust the flash, and switch between the front and rear cameras as you shoot. Photos are processed on your device and saved to Pictures/Hogicam. No account is needed. Hogicam is available in English and Vietnamese. Contains ads. Some cameras require a Premium subscription.",
-    "vi": "Mỗi máy ảnh đều có cá tính riêng, với sự kết hợp riêng biệt về màu sắc, hạt phim, ánh sáng và hiệu ứng viền. Bật/tắt dấu thời gian, điều chỉnh đèn flash và chuyển đổi giữa camera trước và sau khi chụp. Ảnh được xử lý trên thiết bị của bạn và lưu vào thư mục Ảnh/Hogicam. Không cần tài khoản. Hogicam có sẵn bằng tiếng Anh và tiếng Việt. Có chứa quảng cáo. Một số máy ảnh yêu cầu đăng ký Premium."
+    "vi": "Mỗi máy có chất màu, hạt film, độ sáng và tối góc riêng. Bật tem ngày, chỉnh flash, đổi camera trước sau khi chụp. Ảnh được xử lý trên máy và lưu vào Pictures/Hogicam. Không cần tài khoản. Hỗ trợ tiếng Anh và tiếng Việt. Có quảng cáo. Một số máy cần gói Premium."
   }
 }

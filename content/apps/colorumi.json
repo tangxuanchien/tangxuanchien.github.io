@@ -10,36 +10,36 @@
   },
   "tagline": {
     "en": "Color pixel art by number, create art from photos, and relax every day",
-    "vi": "Tô màu tranh pixel theo số, tạo tác phẩm nghệ thuật từ ảnh và thư giãn mỗi ngày."
+    "vi": "Tô pixel art theo số, biến ảnh thành tranh và thư giãn mỗi ngày"
   },
   "about": {
     "en": "Colorumi turns individual color cells into vibrant, stunning images. Simply choose a picture you like, match the colors to the numbers, and watch the artwork come to life with every tap. Explore a wide variety of pixel art themes, including animals, food, flowers, and landscapes. You can save your progress to continue coloring whenever you’d like, or even transform your own photos into custom paint-by-number projects. What you can do in Colorumi:",
-    "vi": "Colorumi biến các ô màu riêng lẻ thành những hình ảnh sống động, tuyệt đẹp. Chỉ cần chọn một bức tranh bạn thích, ghép màu sắc với các con số và xem tác phẩm nghệ thuật dần hiện ra sau mỗi lần chạm. Khám phá nhiều chủ đề nghệ thuật pixel đa dạng, bao gồm động vật, thực phẩm, hoa và phong cảnh. Bạn có thể lưu tiến trình của mình để tiếp tục tô màu bất cứ khi nào bạn muốn, hoặc thậm chí biến ảnh của chính bạn thành các dự án tô màu theo số tùy chỉnh. Những điều bạn có thể làm trong Colorumi:"
+    "vi": "Colorumi biến từng ô màu thành bức tranh rực rỡ. Chọn hình bạn thích, ghép màu với số và xem tranh hiện ra sau mỗi lần chạm. Nhiều chủ đề pixel art: động vật, đồ ăn, hoa, phong cảnh. Lưu tiến trình để tô tiếp, hoặc biến ảnh của bạn thành tranh tô theo số. Với Colorumi bạn có thể:"
   },
   "features": [
     {
       "en": "Enjoy paint-by-number coloring with a clear color palette and intuitive, simple touch controls.",
-      "vi": "Thưởng thức tô màu theo số với bảng màu rõ ràng và điều khiển cảm ứng trực quan, đơn giản."
+      "vi": "Tô theo số với bảng màu rõ ràng, thao tác đơn giản."
     },
     {
       "en": "Create your own pixel art from photos on your phone.",
-      "vi": "Tạo tác phẩm nghệ thuật pixel của riêng bạn từ ảnh trên điện thoại."
+      "vi": "Tạo pixel art từ ảnh trong máy."
     },
     {
       "en": "Discover the \"Picture of the Day,\" maintain your coloring streak, and earn helpful hints.",
-      "vi": "Khám phá \"Hình ảnh trong ngày\", duy trì chuỗi tô màu của bạn và nhận được các gợi ý hữu ích."
+      "vi": "Khám phá \"Tranh của ngày\", giữ chuỗi và nhận gợi ý."
     },
     {
       "en": "Use tools like hints, area-fill, and undo whenever you need them.",
-      "vi": "Sử dụng các công cụ như gợi ý, tô vùng và hoàn tác bất cứ khi nào bạn cần."
+      "vi": "Dùng gợi ý, tô cả vùng và hoàn tác."
     },
     {
       "en": "Keep track of your completed artworks and milestones.",
-      "vi": "Theo dõi các tác phẩm nghệ thuật đã hoàn thành và các cột mốc của bạn."
+      "vi": "Theo dõi tranh đã xong và cột mốc."
     },
     {
       "en": "Customize sound and vibration settings to your preference.",
-      "vi": "Tùy chỉnh cài đặt âm thanh và rung theo sở thích của bạn."
+      "vi": "Tùy chỉnh âm thanh và rung."
     }
   ],
   "landscape": false,
@@ -79,10 +79,10 @@
     ]
   },
   "installs": "100+",
-  "install_count": 126,
+  "install_count": 129,
   "note": {
     "en": "Colorumi saves your progress directly on your device—no account creation required. Take a few minutes each day to create something beautiful, in your own unique way.",
-    "vi": "Colorumi lưu tiến trình của bạn trực tiếp trên thiết bị — không cần tạo tài khoản. Hãy dành vài phút mỗi ngày để tạo ra một điều gì đó đẹp đẽ, theo cách riêng của bạn."
+    "vi": "Tiến trình lưu ngay trên máy, không cần tài khoản."
   },
   "play_stats": {
     "date": "2026-12-22",

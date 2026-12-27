@@ -10,72 +10,72 @@
   },
   "tagline": {
     "en": "GBA, SNES, Genesis & Game Boy emulator: 14 consoles with themes you design.",
-    "vi": "Trình giả lập GBA, SNES, Genesis & Game Boy: 14 hệ máy với các chủ đề do bạn tự thiết kế."
+    "vi": "Giả lập GBA, SNES, Genesis, Game Boy: 14 hệ máy, tự thiết kế giao diện."
   },
   "about": {
     "en": "Bring your retro games to Android with BitArcade: one app for 14 consoles, with a handheld you can design yourself. 14 CONSOLES, ALL FREE TO PLAY Game Boy Advance, Game Boy Color, Game Boy, NES, SNES, Sega Genesis / Mega Drive, Master System, Game Gear, SG-1000, Nintendo DS (buttons only, no touch screen yet), PlayStation (64-bit phones), Atari 2600, Atari 7800 and Neo Geo Pocket. MAKE IT YOURS",
-    "vi": "Mang những tựa game cổ điển của bạn lên Android với BitArcade: một ứng dụng cho 14 hệ máy chơi game, với thiết bị cầm tay do chính bạn thiết kế. 14 HỆ MÁY CHƠI GAME, TẤT CẢ ĐỀU MIỄN PHÍ Game Boy Advance, Game Boy Color, Game Boy, NES, SNES, Sega Genesis / Mega Drive, Master System, Game Gear, SG-1000, Nintendo DS (chỉ có nút bấm, chưa có màn hình cảm ứng), PlayStation (điện thoại 64-bit), Atari 2600, Atari 7800 và Neo Geo Pocket. TỰ TẠO NÓ RIÊNG CỦA BẠN"
+    "vi": "Chơi lại game tuổi thơ trên Android với BitArcade: một app cho 14 hệ máy, chiếc máy cầm tay do chính bạn thiết kế. 14 HỆ MÁY, CHƠI MIỄN PHÍ Game Boy Advance, Game Boy Color, Game Boy, NES, SNES, Sega Genesis / Mega Drive, Master System, Game Gear, SG-1000, Nintendo DS (chỉ dùng nút, chưa có cảm ứng), PlayStation (điện thoại 64-bit), Atari 2600, Atari 7800 và Neo Geo Pocket. THEO CÁCH CỦA BẠN"
   },
   "features": [
     {
       "en": "DIY Theme: choose a console and design its handheld.",
-      "vi": "DIY Theme: choose a console and design its handheld."
+      "vi": "Giao diện DIY: chọn hệ máy và tự thiết kế."
     },
     {
       "en": "Move and resize the buttons, line them up on a grid and pick their colors.",
-      "vi": "Move and resize the buttons, line them up on a grid and pick their colors."
+      "vi": "Di chuyển, đổi cỡ, căn lưới và chọn màu nút."
     },
     {
       "en": "Use a background from the app or your own photo, and decorate it with stickers.",
-      "vi": "Use a background from the app or your own photo, and decorate it with stickers."
+      "vi": "Dùng hình nền có sẵn hoặc ảnh của bạn, trang trí bằng sticker."
     },
     {
       "en": "Or pick a ready-made console skin.",
-      "vi": "Or pick a ready-made console skin."
+      "vi": "Hoặc chọn skin làm sẵn."
     },
     {
       "en": "Play in portrait or landscape.",
-      "vi": "Play in portrait or landscape."
+      "vi": "Chơi dọc hoặc ngang."
     },
     {
       "en": "In-game saves stay on your device.",
-      "vi": "In-game saves stay on your device."
+      "vi": "File lưu trong game nằm trên máy bạn."
     },
     {
       "en": "Save states let you return to any moment.",
-      "vi": "Save states let you return to any moment."
+      "vi": "Save state để quay lại bất kỳ lúc nào."
     },
     {
       "en": "Turn on auto save to continue where you left off.",
-      "vi": "Turn on auto save to continue where you left off."
+      "vi": "Tự động lưu để chơi tiếp."
     },
     {
       "en": "Fast forward through the slow parts.",
-      "vi": "Fast forward through the slow parts."
+      "vi": "Tua nhanh đoạn chậm."
     },
     {
       "en": "Import your own game files (.gba, .gbc, .gb, .nes, .sfc, .md and more, also inside .zip or .7z).",
-      "vi": "Import your own game files (.gba, .gbc, .gb, .nes, .sfc, .md and more, also inside .zip or .7z)."
+      "vi": "Nhập file game của bạn (.gba, .gbc, .gb, .nes, .sfc, .md..., cả trong .zip, .7z)."
     },
     {
       "en": "Browse your library by console and keep your favorites.",
-      "vi": "Browse your library by console and keep your favorites."
+      "vi": "Duyệt theo hệ máy, lưu game yêu thích."
     },
     {
       "en": "New here? Download free homebrew Game Boy and NES games inside the app.",
-      "vi": "New here? Download free homebrew Game Boy and NES games inside the app."
+      "vi": "Tải game homebrew Game Boy, NES miễn phí ngay trong app."
     },
     {
       "en": "Free: every console, 5 save states shared by all your games, 2 DIY themes, and skins you collect with the daily check-in. Ads are shown, and fast forward asks you to watch one.",
-      "vi": "Free: every console, 5 save states shared by all your games, 2 DIY themes, and skins you collect with the daily check-in. Ads are shown, and fast forward asks you to watch one."
+      "vi": "Miễn phí: đủ hệ máy, 5 save state dùng chung, 2 giao diện DIY, skin qua điểm danh. Có quảng cáo, tua nhanh cần xem một quảng cáo."
     },
     {
       "en": "Premium: unlimited save states and DIY themes, all console skins, fast forward any time and no ads.",
-      "vi": "Premium: unlimited save states and DIY themes, all console skins, fast forward any time and no ads."
+      "vi": "Premium: không giới hạn save state và giao diện, đủ skin, tua nhanh mọi lúc, không quảng cáo."
     },
     {
       "en": "Premium is a weekly or monthly subscription or a one-time lifetime purchase. New subscribers get a 3-day free trial on the monthly plan.",
-      "vi": "Premium is a weekly or monthly subscription or a one-time lifetime purchase. New subscribers get a 3-day free trial on the monthly plan."
+      "vi": "Premium là gói tuần, tháng hoặc mua một lần trọn đời. Người đăng ký mới được dùng thử 3 ngày ở gói tháng."
     }
   ],
   "landscape": false,
@@ -102,10 +102,10 @@
     ]
   },
   "installs": "100+",
-  "install_count": 249,
+  "install_count": 253,
   "note": {
     "en": "SAVE YOUR PROGRESS YOUR GAMES, TOGETHER FREE AND PREMIUM BitArcade is an emulator. Commercial games are not included. Only use game files you have the right to use. BitArcade is an independent app and is not affiliated with or endorsed by Nintendo, Sega, Sony, Atari or SNK. All trademarks belong to their owners.",
-    "vi": "LƯU TIẾN TRÌNH CHƠI GAME TRÒ CHƠI CỦA BẠN, CÙNG NHAU MIỄN PHÍ VÀ CAO CẤP BitArcade là một trình giả lập. Không bao gồm các trò chơi thương mại. Chỉ sử dụng các tệp trò chơi mà bạn có quyền sử dụng. BitArcade là một ứng dụng độc lập và không liên kết hoặc được Nintendo, Sega, Sony, Atari hoặc SNK chứng thực. Tất cả các nhãn hiệu thuộc về chủ sở hữu của chúng."
+    "vi": "LƯU TIẾN TRÌNH GAME GOM MỘT CHỖ MIỄN PHÍ VÀ PREMIUM BitArcade là trình giả lập, không kèm game thương mại. Chỉ dùng file game bạn có quyền sử dụng. BitArcade là app độc lập, không liên kết hay được Nintendo, Sega, Sony, Atari, SNK bảo trợ. Nhãn hiệu thuộc về chủ sở hữu."
   },
   "play": {
     "track": "production",
