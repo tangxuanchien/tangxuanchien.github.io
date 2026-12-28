@@ -13,5 +13,6 @@
   "mochi": ["billing", "cdn:cloudflare"],
   "pixel-pet": [],
   "adblock-zen": [],
-  "nibble-cursors": []
+  "nibble-cursors": [],
+  "capybara-game-box": ["admob", "ump", "billing"]
 }

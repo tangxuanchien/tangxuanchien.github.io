@@ -1,0 +1,18 @@
+{
+  "name": "Capybara Game Box: Mini Games",
+  "short": "Capybara Game Box",
+  "package": "com.txclabs.capybara.gamebox",
+  "status": "testing",
+  "order": 130,
+  "tagline": {
+    "en": "Cute capybara mini games for one or two players.",
+    "vi": "Mini game capybara dễ thương cho một hoặc hai người."
+  },
+  "category": {
+    "en": "Casual game",
+    "vi": "Game giải trí"
+  },
+  "icon": "/assets/img/capybara-game-box/icon.webp",
+  "privacy": "content/legal/capybara-game-box-privacy.html",
+  "terms": "content/legal/capybara-game-box-terms.html"
+}
