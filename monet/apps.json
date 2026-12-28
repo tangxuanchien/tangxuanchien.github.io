@@ -43,6 +43,10 @@
     "short": "Chess Island",
     "icon": "/assets/img/chess-island/icon.webp"
   },
+  "com.txclabs.capybara.gamebox": {
+    "short": "Capybara Game Box",
+    "icon": "/assets/img/capybara-game-box/icon.webp"
+  },
   "com.txclabs.mochi.keyboard": {
     "short": "Mochi",
     "icon": "/assets/img/mochi/icon.webp"

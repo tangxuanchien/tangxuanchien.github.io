@@ -14,5 +14,10 @@
   },
   "icon": "/assets/img/capybara-game-box/icon.webp",
   "privacy": "content/legal/capybara-game-box-privacy.html",
-  "terms": "content/legal/capybara-game-box-terms.html"
+  "terms": "content/legal/capybara-game-box-terms.html",
+  "play_images": {
+    "icon": "",
+    "header": "",
+    "screenshots": []
+  }
 }
