@@ -27,6 +27,7 @@ export const APPS = {
   "com.txclabs.magic.fingers": { name: "Magic Fingers", key: "MAGIC",     id: "4976224871066339324" },
   "com.chessisland.game":      { name: "Chess Island",  key: "CHESS",     id: "4976068495579853007" },
   "vn.txclabs.pdf":            { name: "Markly",        key: "MARKLY",    id: "4973856476028975851" },
+  "com.txclabs.mochi.keyboard": { name: "Mochi",       key: "MOCHI",     id: "4974346152580718530" },
 };
 
 /* subscriptionNotification.notificationType -> [icon, text] */
