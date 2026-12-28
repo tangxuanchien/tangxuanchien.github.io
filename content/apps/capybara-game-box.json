@@ -5,8 +5,8 @@
   "status": "testing",
   "order": 130,
   "tagline": {
-    "en": "Cute capybara mini games for one or two players.",
-    "vi": "Mini game capybara dễ thương cho một hoặc hai người."
+    "en": "Mini games for one or two players: play alone or duel a friend, even offline.",
+    "vi": "Mini game cho 1 hoặc 2 người. Chơi cùng bạn bè hay một mình, không cần mạng!"
   },
   "category": {
     "en": "Casual game",
@@ -16,8 +16,34 @@
   "privacy": "content/legal/capybara-game-box-privacy.html",
   "terms": "content/legal/capybara-game-box-terms.html",
   "play_images": {
-    "icon": "",
-    "header": "",
-    "screenshots": []
+    "icon": "9e8c46ba681afaa98d80ff9aedb649bca36b4eb4",
+    "header": "b7292c8798dac14675f8fc4bb4cd87aa4c29d056",
+    "screenshots": [
+      "fd502c8528f59c72bcb4142449c575539c3eef77",
+      "94ded80a7b81ecb4d882c389a99fe90eefbcbee4",
+      "bc1612e5eaeba7e3f999d76e7d82d5b06ce43c98",
+      "e13b0ae10e72dd94b019aa35b3644bfffc55de79",
+      "c8f2b75efe22d4b8e35c792d1364463677d950cd",
+      "ff19dbc6d92376f6708ceeb149b48029851c4f53"
+    ]
+  },
+  "play": {
+    "track": "closed",
+    "version": "1 (0.1.0)",
+    "version_code": 1
+  },
+  "banner": "/assets/img/capybara-game-box/banner.webp",
+  "screenshots": [
+    "/assets/img/capybara-game-box/shot-1.webp",
+    "/assets/img/capybara-game-box/shot-2.webp",
+    "/assets/img/capybara-game-box/shot-3.webp",
+    "/assets/img/capybara-game-box/shot-4.webp",
+    "/assets/img/capybara-game-box/shot-5.webp",
+    "/assets/img/capybara-game-box/shot-6.webp"
+  ],
+  "landscape": false,
+  "about": {
+    "en": "Open the Capybara Game Box and pick a game! Cute mini games for one or two players, ready whenever you have a few minutes. 🎁 ONE BOX, MANY GAMES A growing collection of quick, easy mini games with a cute capybara style. Short rounds, simple controls, no long tutorials. 🙋 PLAY SOLO Relax on your own and take a break between classes, at work or before bed. 👫 PLAY 2 PLAYER Share one phone and challenge a friend, your partner or your family. A great duo game for trips, cafés and game nights. 📶 PLAY OFFLINE No WiFi? No problem. Enjoy your games on the bus, on a plane or anywhere. 🦫 CUTE CAPYBARA STYLE Bright art, friendly characters and easy one-touch fun for all ages. Download Capybara Game Box and start your next round today!",
+    "vi": "Mở hộp Capybara Game Box và chọn một trò! Những mini game dễ thương cho một hoặc hai người, rảnh vài phút là chơi được. 🎁 MỘT HỘP, NHIỀU TRÒ CHƠI Bộ sưu tập mini game capybara ngắn gọn, dễ chơi, không cần xem hướng dẫn dài dòng. 🙋 CHƠI MỘT MÌNH Giải trí nhẹ nhàng khi nghỉ giữa giờ, lúc đi làm về hay trước khi ngủ. 👫 CHƠI 2 NGƯỜI Chung một điện thoại, thách đấu bạn bè, người yêu hay người thân. Hợp khi đi chơi, ngồi quán hay tụ tập. 📶 KHÔNG CẦN MẠNG Chơi offline trên xe, trên máy bay hay bất cứ đâu. 🦫 PHONG CÁCH CAPYBARA Hình vẽ tươi sáng, nhân vật đáng yêu, chạm là chơi, hợp mọi lứa tuổi. Tải Capybara Game Box và bắt đầu ván mới ngay!"
   }
 }

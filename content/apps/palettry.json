@@ -76,8 +76,8 @@
   "privacy": "content/legal/palettry-privacy.html",
   "terms": "content/legal/palettry-terms.html",
   "play_stats": {
-    "date": "2026-12-23",
-    "active_installs": 32,
+    "date": "2026-12-24",
+    "active_installs": 31,
     "total_installs": 0
   },
   "store_images": {
@@ -93,7 +93,7 @@
     ]
   },
   "installs": "50+",
-  "install_count": 67,
+  "install_count": 73,
   "category": {
     "en": "Personalization",
     "vi": "Cá nhân hóa"

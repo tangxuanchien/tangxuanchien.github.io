@@ -16,7 +16,7 @@
     ]
   },
   "installs": "100+",
-  "install_count": 111,
+  "install_count": 120,
   "tagline": {
     "en": "Trace cartoons with your camera, learn step by step, draw on paper or phone.",
     "vi": "Đồ tranh qua camera, học vẽ từng bước trên giấy hoặc ngay trên điện thoại."
@@ -79,8 +79,8 @@
     "version_code": 5
   },
   "play_stats": {
-    "date": "2026-12-23",
-    "active_installs": 40,
+    "date": "2026-12-24",
+    "active_installs": 37,
     "total_installs": 0
   },
   "privacy": "content/legal/ar-drawing-privacy.html",
