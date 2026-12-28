@@ -1,0 +1,73 @@
+{
+  "name": "Mochi: Cute Keyboard & Fonts",
+  "short": "Mochi",
+  "package": "com.txclabs.mochi.keyboard",
+  "status": "testing",
+  "order": 160,
+  "play": {
+    "track": "closed",
+    "version": "0.1.0",
+    "version_code": 3
+  },
+  "icon": "/assets/img/mochi/icon.webp",
+  "banner": "/assets/img/mochi/banner.webp",
+  "screenshots": [
+    "/assets/img/mochi/shot-1.webp",
+    "/assets/img/mochi/shot-2.webp",
+    "/assets/img/mochi/shot-3.webp",
+    "/assets/img/mochi/shot-4.webp",
+    "/assets/img/mochi/shot-5.webp",
+    "/assets/img/mochi/shot-6.webp"
+  ],
+  "landscape": false,
+  "play_images": {
+    "icon": "93a7877937f372a4f0f9fa8e926059b9d66be0c7",
+    "header": "d847a3d2180388e9b9a13889386bb00021819f80",
+    "screenshots": [
+      "a6c6ddef2bdde4674681127a4c6128b87df3e01a",
+      "f4cb6807c50316dac2b57110c10a2510443e4de4",
+      "fc9138c49aef3a9dc928730b256808c23501347c",
+      "374484ec38e199a1de4d6063ca6e5ec852617bc9",
+      "dbd58f78c21fceca454e342c22c8b00de06a78f4",
+      "901a56368a8622316bbe6c8f865828057f135d6b"
+    ]
+  },
+  "tagline": {
+    "en": "Kawaii keyboard with cute themes, cat stickers, emoji & photo background",
+    "vi": "Kawaii keyboard with cute themes, cat stickers, emoji & photo background"
+  },
+  "about": {
+    "en": "Make typing cute with Mochi! A kawaii keyboard with 100+ themes, fancy fonts, kaomoji, text art and stickers.",
+    "vi": "Make typing cute with Mochi! A kawaii keyboard with 100+ themes, fancy fonts, kaomoji, text art and stickers."
+  },
+  "features": [
+    {
+      "en": "100+ keyboard themes: soft pink, pastel, cats and more",
+      "vi": "100+ keyboard themes: soft pink, pastel, cats and more"
+    },
+    {
+      "en": "Design your own: background, your photo, key shape, pop-up, sound and effects",
+      "vi": "Design your own: background, your photo, key shape, pop-up, sound and effects"
+    },
+    {
+      "en": "Fancy text styles you can type straight into your chats",
+      "vi": "Fancy text styles you can type straight into your chats"
+    },
+    {
+      "en": "Kaomoji and text art, one tap to use",
+      "vi": "Kaomoji and text art, one tap to use"
+    },
+    {
+      "en": "Sticker packs ready to send",
+      "vi": "Sticker packs ready to send"
+    },
+    {
+      "en": "Type in English, Vietnamese (Telex), Spanish, French, German, Indonesian and Italian",
+      "vi": "Type in English, Vietnamese (Telex), Spanish, French, German, Indonesian and Italian"
+    }
+  ],
+  "note": {
+    "en": "Turn on Mochi in two steps and start typing. MOCHI PREMIUM (optional) Unlocks all themes. Choose a weekly plan (US$1.99), a monthly plan (US$4.99, with a 3-day free trial for eligible users) or a one-time lifetime purchase (US$19.99). Local prices may differ. Weekly and monthly plans renew automatically until canceled. Cancel any time in Google Play > Payments & subscriptions, at least 24 hours before the current period ends. After a free trial you are charged unless you cancel before it ends. Terms of Use: https://tangxuanchien.github.io/mochi-keyboard-privacy-policy/terms-of-use.html Privacy Policy: https://tangxuanchien.github.io/mochi-keyboard-privacy-policy/privacy-policy.html",
+    "vi": "Turn on Mochi in two steps and start typing. MOCHI PREMIUM (optional) Unlocks all themes. Choose a weekly plan (US$1.99), a monthly plan (US$4.99, with a 3-day free trial for eligible users) or a one-time lifetime purchase (US$19.99). Local prices may differ. Weekly and monthly plans renew automatically until canceled. Cancel any time in Google Play > Payments & subscriptions, at least 24 hours before the current period ends. After a free trial you are charged unless you cancel before it ends. Terms of Use: https://tangxuanchien.github.io/mochi-keyboard-privacy-policy/terms-of-use.html Privacy Policy: https://tangxuanchien.github.io/mochi-keyboard-privacy-policy/privacy-policy.html"
+  }
+}

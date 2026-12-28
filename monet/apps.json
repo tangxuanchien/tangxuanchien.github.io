@@ -42,5 +42,9 @@
   "com.chessisland.game": {
     "short": "Chess Island",
     "icon": "/assets/img/chess-island/icon.webp"
+  },
+  "com.txclabs.mochi.keyboard": {
+    "short": "Mochi",
+    "icon": "/assets/img/mochi/icon.webp"
   }
 }
