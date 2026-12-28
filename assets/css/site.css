@@ -57,7 +57,7 @@ html[lang="en"] [data-lang="vi"], html[lang="vi"] [data-lang="en"] { display: no
 .nav.scrolled { border-bottom-color: var(--line); }
 .nav-in { display: flex; align-items: center; gap: 24px; height: 72px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; letter-spacing: -.02em; }
-.logo-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #2d5bff, #7aa0ff); color: #fff; font-size: .95rem; font-weight: 800; letter-spacing: -.04em; box-shadow: 0 6px 16px -6px #3d6bff; }
+.logo-mark { width: 34px; height: 34px; border-radius: 10px; }
 .nav-links { display: none; gap: 28px; margin-left: auto; font-weight: 600; font-size: .95rem; }
 .nav-links a { color: var(--muted); transition: color .15s; display: inline-grid; justify-items: center; }
 /* Both languages share one grid cell, so each link keeps the width of its longer label and the header never shifts. */

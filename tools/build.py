@@ -276,7 +276,8 @@ def page(title: str, desc: str, body: str, path: str, image: str = "/assets/img/
 <meta property="og:url" content="{SITE}{path}">
 <meta property="og:image" content="{SITE}{image}">
 <meta name="theme-color" content="#f4f6fb">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,600..800&display=swap" rel="stylesheet">
@@ -297,7 +298,7 @@ def page(title: str, desc: str, body: str, path: str, image: str = "/assets/img/
 def nav() -> str:
     return f"""<header class="nav"><div class="progress" aria-hidden="true"></div>
   <div class="container nav-in">
-    <a class="logo" href="/" aria-label="{BRAND} home"><span class="logo-mark">tx</span><span class="logo-word">{BRAND}</span></a>
+    <a class="logo" href="/" aria-label="{BRAND} home"><img class="logo-mark" src="/assets/img/logo.png" alt="" width="34" height="34"><span class="logo-word">{BRAND}</span></a>
     <nav class="nav-links" aria-label="Main">
       <a href="/#apps">{t(("Apps", "Ứng dụng"))}</a>
       <a href="/#about">{t(("About", "Giới thiệu"))}</a>
@@ -318,7 +319,7 @@ def footer() -> str:
     return f"""<footer class="footer">
   <div class="container footer-in">
     <div>
-      <a class="logo" href="/"><span class="logo-mark">tx</span><span class="logo-word">{BRAND}</span></a>
+      <a class="logo" href="/"><img class="logo-mark" src="/assets/img/logo.png" alt="" width="34" height="34"><span class="logo-word">{BRAND}</span></a>
       <p class="muted">{t(("Independent mobile apps for people everywhere.", "Ứng dụng di động độc lập cho mọi người, ở mọi nơi."))}</p>
     </div>
     <div>
@@ -483,7 +484,7 @@ def home() -> str:
     body = f"""<div class="lu-bar" aria-hidden="true"></div>
 <div class="lu">
 <header class="lu-head">
-  <a class="lu-logo" href="/"><b>tx</b>{BRAND}</a>
+  <a class="lu-logo" href="/"><img src="/assets/img/logo.png" alt="" width="34" height="34">{BRAND}</a>
   <p class="lu-tag">{th(("Official home of TXC Labs apps.", "Trang chính thức của TXC Labs."))}</p>
   <div class="lu-pills">{lang}<a class="lu-pill dark" href="#contact">{th(("Contact", "Liên hệ"))}</a><a class="lu-pill" href="#apps">{th(("Apps", "Ứng dụng"))}</a></div>
 </header>
