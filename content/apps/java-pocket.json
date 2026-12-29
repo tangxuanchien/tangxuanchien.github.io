@@ -103,7 +103,10 @@
   "play_stats": {
     "date": "2026-12-25",
     "active_installs": 104,
-    "total_installs": 0
+    "total_installs": 0,
+    "subscribers": 1,
+    "new_subscriptions": 0,
+    "subscriptions_date": "2026-12-28"
   },
   "store_images": {
     "icon": "https://play-lh.googleusercontent.com/z6QIO7tj8RdRrdRgd7VvyRW5Xd8FOq72lNZawr2Uijo6GdA8rdeT65Fz-8aJLxD815Q25QI6ipVjuhBeY4eRRQ",
