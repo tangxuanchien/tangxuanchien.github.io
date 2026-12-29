@@ -79,14 +79,14 @@
     ]
   },
   "installs": "100+",
-  "install_count": 130,
+  "install_count": 132,
   "note": {
     "en": "Colorumi saves your progress directly on your device—no account creation required. Take a few minutes each day to create something beautiful, in your own unique way.",
     "vi": "Tiến trình lưu ngay trên máy, không cần tài khoản."
   },
   "play_stats": {
-    "date": "2026-12-24",
-    "active_installs": 39,
+    "date": "2026-12-25",
+    "active_installs": 37,
     "total_installs": 0
   }
 }

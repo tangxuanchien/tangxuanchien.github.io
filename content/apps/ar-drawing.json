@@ -1,12 +1,12 @@
 {
-  "name": "AR Art: Sketch & Paint",
+  "name": "AR Art: Drawing & Trace",
   "short": "AR Drawing",
   "package": "vn.ar.drawing",
   "status": "live",
   "order": 90,
   "store_images": {
     "icon": "https://play-lh.googleusercontent.com/F7T6iWrxiwatWs5MTtDMHaEu-mXynETEX8b1jlIzl1JQk7Y_5JTdYbhxJ8VdkB9jhrknutTTcQsq_MFiw3DX",
-    "header": "https://play-lh.googleusercontent.com/pcsb/AEecphYyPATrHEUrGB2DoAo4hkGkQ6Fj0IBUWfiDE6nBfeVaMlqZkHIP7tf5RK6TjnF_NeA-fhL1hTmgxfFdXkPOz2uRndQWIA",
+    "header": "https://play-lh.googleusercontent.com/pcsb/AEecphZocyNBsxBE86zdV25DxjUgLTwUmTRC-UYHJwtO8Fer45a3d-UcOTM5jsT0qzpbb9k2JtnjbDSg20Gziw_0-xKBLmiiiwaa",
     "screenshots": [
       "https://play-lh.googleusercontent.com/pcsb/AEecphY6IRk-coPoe6ZJqDDCjCFIboUJp_iiiRuy00l7joonrx3V66rocSDRUZ4wyM99ahheAgxSaz0jwd51rk7J-dR4wCFub44",
       "https://play-lh.googleusercontent.com/pcsb/AEecphYG7hltZ8Z1IVNwSAxuChoZxtclxj4qVmTnfiEujcAxsC-Z5cCxCBPD-Q9_dSpOnv5W9txwAT0cjMrRnBx5hHzgmNnxcQ",
@@ -16,7 +16,7 @@
     ]
   },
   "installs": "100+",
-  "install_count": 120,
+  "install_count": 121,
   "tagline": {
     "en": "Trace cartoons with your camera, learn step by step, draw on paper or phone.",
     "vi": "Đồ tranh qua camera, học vẽ từng bước trên giấy hoặc ngay trên điện thoại."
@@ -75,12 +75,12 @@
   "landscape": false,
   "play": {
     "track": "production",
-    "version": "1.0.3",
-    "version_code": 5
+    "version": "1.0.4",
+    "version_code": 6
   },
   "play_stats": {
-    "date": "2026-12-24",
-    "active_installs": 37,
+    "date": "2026-12-25",
+    "active_installs": 44,
     "total_installs": 0
   },
   "privacy": "content/legal/ar-drawing-privacy.html",
