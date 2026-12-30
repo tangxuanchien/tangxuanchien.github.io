@@ -29,8 +29,8 @@
   },
   "play": {
     "track": "closed",
-    "version": "1 (0.1.0)",
-    "version_code": 1
+    "version": "3 (0.2.0)",
+    "version_code": 3
   },
   "banner": "/assets/img/capybara-game-box/banner.webp",
   "screenshots": [
