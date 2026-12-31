@@ -189,7 +189,8 @@ def app_facts(a) -> str:
     subscribers from Play Console (tools/fetch_play_api.py). "show_stats": false hides
     the Play Console figures."""
     if is_chrome(a):
-        facts = [f'<div class="fact"><strong class="fact-sm">Chrome Web Store</strong><span>{t(("store", "cửa hàng"))}</span></div>']
+        facts = [count_fact(int(a["install_count"]), ("users", "người dùng"))] if a.get("install_count") else []
+        facts += [f'<div class="fact"><strong class="fact-sm">Chrome Web Store</strong><span>{t(("store", "cửa hàng"))}</span></div>']
         if a.get("version"):
             facts.append(f'<div class="fact"><strong class="fact-sm">{esc(a["version"])}</strong><span>{t(("version", "phiên bản"))}</span></div>')
         if a.get("fact"):
@@ -397,7 +398,7 @@ def home_card(a) -> str:
         badge = f'<span class="lu-n wait">{th(("In testing", "Đang thử"))}</span>'
     elif not is_android(a) and not a.get("store_url"):
         badge = f'<span class="lu-n wait">{th(("Coming soon", "Sắp ra mắt"))}</span>'
-    elif is_android(a) and n:
+    elif n:
         badge = f'<span class="lu-n">{DOWN_SVG}{fmt_count(n)} <span class="sr">{th(("installs", "lượt cài"))}</span></span>'
     return (f'<li class="rv" data-p="{plat(a)}"><a href="/apps/{a["slug"]}/"><span class="lu-media">{media}</span>'
             f'<span class="lu-line"><img src="{a["icon"]}" alt="" width="44" height="44" loading="lazy">'
@@ -463,7 +464,7 @@ def home() -> str:
     rest = [a for a in APPS if is_android(a) and a["status"] != "live"]
     others = [a for a in APPS if is_win(a)] + [a for a in APPS if is_chrome(a)]
     apps = live + rest + others
-    installs = sum(int(a.get("install_count") or 0) for a in live)
+    installs = sum(int(a.get("install_count") or 0) for a in live + others)
     blocks = json.dumps([{"name": a["short"], "img": a["icon"], "url": f"/apps/{a['slug']}/"} for a in apps],
                         ensure_ascii=False).replace("<", "\\u003c")
     flat = "".join(f'<a href="/apps/{a["slug"]}/"><img src="{a["icon"]}" alt="{esc(a["short"])}" loading="lazy"></a>' for a in apps)

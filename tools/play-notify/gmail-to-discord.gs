@@ -8,6 +8,7 @@
  * (the #chung webhook URL - never put it in this file), then run installTrigger once and allow Gmail access.
  */
 const SENDERS = ["no-reply-googleplay-developer@google.com", "googleplay-noreply@google.com",
+  "chromewebstore-noreply@google.com", // Chrome Web Store (review results, policy)
   "msftpc@microsoft.com"]; // last one: Microsoft Partner Center (Store certification, policy)
 const LABEL = "da-gui-discord";   // Gmail label that marks mails already posted
 const WIN_SENDERS = ["msftpc@microsoft.com"]; // mails from these go to the Windows channel when DISCORD_WEBHOOK_WIN is set
@@ -48,7 +49,8 @@ function format(msg) {
   let body = msg.getPlainBody().replace(/https?:\/\/\S+/g, "").replace(/\r/g, "").replace(/\n{2,}/g, "\n").trim();
   if (body.length > 700) body = body.slice(0, 699) + "…";
   const quoted = body.split("\n").map(l => "> " + l).join("\n");
-  const store = WIN_SENDERS.some(a => msg.getFrom().indexOf(a) >= 0) ? "Microsoft Store" : "Play Console";
+  const store = WIN_SENDERS.some(a => msg.getFrom().indexOf(a) >= 0) ? "Microsoft Store"
+    : msg.getFrom().indexOf("chromewebstore") >= 0 ? "Chrome Web Store" : "Play Console";
   return `${icon} **${store}**: ${subject}\n${quoted}`;
 }
 

@@ -2,7 +2,8 @@
   "name": "Nibble – Custom Cursors",
   "short": "Nibble",
   "platform": "chrome",
-  "status": "testing",
+  "status": "live",
+  "store_url": "https://chromewebstore.google.com/detail/bglodmeilcimnpfobaooaicjijmompji",
   "order": 150,
   "version": "1.0.0",
   "fact": {
@@ -48,5 +49,6 @@
     "/assets/img/nibble-cursors/shot-5.webp"
   ],
   "landscape": true,
-  "privacy": "content/legal/nibble-cursors-privacy.html"
+  "privacy": "content/legal/nibble-cursors-privacy.html",
+  "install_count": 2
 }

@@ -47,6 +47,10 @@ jobs:
         run: python tools/fetch_store.py
         continue-on-error: true
 
+      - name: Pull Chrome Web Store user counts
+        run: python tools/fetch_chrome.py
+        continue-on-error: true
+
       # Track, version, private store listing and (with PLAY_REPORTS_BUCKET) installs/subscribers
       # from Play Console. Skips itself when the PLAY_SERVICE_ACCOUNT secret is not set.
       - name: Pull Play Console data (Developer API)

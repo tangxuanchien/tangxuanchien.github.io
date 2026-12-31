@@ -2,7 +2,8 @@
   "name": "Adblock Zen",
   "short": "Adblock Zen",
   "platform": "chrome",
-  "status": "testing",
+  "status": "live",
+  "store_url": "https://chromewebstore.google.com/detail/gkcdcmehkloiokjeoglgiofamdlbhohk",
   "order": 140,
   "version": "0.1.0",
   "category": {
