@@ -28,8 +28,10 @@ def parse(page: str) -> dict | None:
         return None
     # the count sits in the header, before the Overview tab; similar items further down have their own
     head = " ".join(text[:text.index("Overview")] if "Overview" in text else [])
-    m = re.search(r"(?<![\d,.])([\d,]+)\+? users?\b", head)
-    return {"users": int(m.group(1).replace(",", "")) if m else None, "version": version}
+    # "187 users", and rounded from a thousand up: "1.5K users", "4M users"
+    m = re.search(r"(?<![\d,.])(\d[\d,]*(?:\.\d+)?)([KMB]?)\+? users?\b", head)
+    users = round(float(m.group(1).replace(",", "")) * {"": 1, "K": 1e3, "M": 1e6, "B": 1e9}[m.group(2)]) if m else None
+    return {"users": users, "version": version}
 
 
 def main() -> None:
