@@ -1,10 +1,11 @@
 {
-  "name": "Pixel Pet",
+  "name": "Pixel Pet Window",
   "short": "Pixel Pet",
   "platform": "windows",
-  "status": "testing",
+  "status": "live",
+  "store_url": "https://apps.microsoft.com/detail/9NXF4M8MCXBM",
   "order": 130,
-  "version": "0.3.1",
+  "version": "1.0.0",
   "requires": "Windows 10/11",
   "category": {
     "en": "Entertainment",
@@ -20,8 +21,8 @@
   },
   "features": [
     {
-      "en": "Dozens of pets, 10 scenes and 18 visitors",
-      "vi": "Hàng chục nhân vật, 10 bối cảnh và 18 khách ghé"
+      "en": "31 pets, 10 scenes and 18 visitors",
+      "vi": "31 nhân vật, 10 bối cảnh và 18 khách ghé"
     },
     {
       "en": "Send notes and .petgift gifts to friends",
@@ -33,5 +34,19 @@
     }
   ],
   "icon": "/assets/img/pixel-pet/icon.webp",
+  "note": {
+    "en": "Free, no ads. The app interface is currently in Vietnamese.",
+    "vi": "Miễn phí, không quảng cáo. Giao diện tiếng Việt."
+  },
+  "banner": "/assets/img/pixel-pet/banner.webp",
+  "screenshots": [
+    "/assets/img/pixel-pet/shot-1.webp",
+    "/assets/img/pixel-pet/shot-2.webp",
+    "/assets/img/pixel-pet/shot-3.webp",
+    "/assets/img/pixel-pet/shot-4.webp",
+    "/assets/img/pixel-pet/shot-5.webp",
+    "/assets/img/pixel-pet/shot-6.webp"
+  ],
+  "landscape": true,
   "privacy": "content/legal/pixel-pet-privacy.html"
 }
