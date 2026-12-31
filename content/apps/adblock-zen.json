@@ -42,5 +42,6 @@
     "/assets/img/adblock-zen/shot-5.webp"
   ],
   "landscape": true,
-  "privacy": "content/legal/adblock-zen-privacy.html"
+  "privacy": "content/legal/adblock-zen-privacy.html",
+  "install_count": 2
 }
